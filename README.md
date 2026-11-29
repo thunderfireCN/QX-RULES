@@ -1,0 +1,25 @@
+# QX-RULES
+
+自用的 Quantumult X 分流规则库：3 个列表，源头是 Repcz/Tool，每天自动同步更新。
+
+## 文件
+
+| 文件 | 内容 | QX 里对应的 tag / 策略 |
+|---|---|---|
+| Advertising.list | 五个去广告列表合并去重 | ⛔BlackMatrix-Ads / reject |
+| Proxy.list | Repcz Proxy.list | 🌐Proxy / Outer |
+| ChinaMax_No_IPv6.list | ChinaDomain + ChinaIP + ChinaASN 合并，不含 IPv6 | 🇨🇳China / direct |
+
+## QX 里改这 3 行就行
+
+```ini
+https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Advertising.list, tag=⛔BlackMatrix-Ads, force-policy=reject, update-interval=-1, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Proxy.list, tag=🌐Proxy, force-policy=Outer, update-interval=-1, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/ChinaMax_No_IPv6.list, tag=🇨🇳China, force-policy=direct, update-interval=-1, opt-parser=true, enabled=true
+```
+
+其余 filter_remote / rewrite_remote 不动。
+
+## 更新
+
+每天北京时间 11:00 由 GitHub Actions 自动拉取 Repcz/Tool 最新版重建，有变化才提交。手动触发：Actions 页点 Run workflow。构建脚本：scripts/update_rules.py。
