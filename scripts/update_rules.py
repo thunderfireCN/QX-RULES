@@ -122,6 +122,16 @@ OUTPUTS = [
                 "file": "apple-proxy.list",
                 "parser": "local",
             },
+            {
+                # Lyn 的本地 IBKR 规则 (filter_local # IBKR -> Outer):
+                # 3 条关键词盖住 interactivebrokers.com / ibkr.com /
+                # ibllc.com 及地区站, 另补 clientam.com / portfolioanalyst.com.
+                "name": "IBKR-local",
+                "url": "local:ibkr-proxy.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "ibkr-proxy.list",
+                "parser": "local",
+            },
         ],
         "drop_ipv6": False,
     },
