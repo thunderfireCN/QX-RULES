@@ -1,18 +1,19 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 14:58:57 UTC
-# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); Apple-local (thunderfireCN/QX-RULES)
+# UPDATED: 2026-11-29 15:10:42 UTC
+# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); Apple-local, IBKR-local (thunderfireCN/QX-RULES)
 # HOST: 42
-# HOST-KEYWORD: 45
-# HOST-SUFFIX: 13446
+# HOST-KEYWORD: 48
+# HOST-SUFFIX: 13447
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13870
+# TOTAL: 13874
 # FROM AI: 24 rules (ConnersHua/RuleGo AI.list)
 # FROM Apple-local: 11 rules (thunderfireCN/QX-RULES apple-proxy.list)
+# FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
 HOST,api.sprig.com,Proxy
@@ -79,7 +80,10 @@ HOST-KEYWORD,fbcdn,Proxy
 HOST-KEYWORD,github,Proxy
 HOST-KEYWORD,gmail,Proxy
 HOST-KEYWORD,google,Proxy
+HOST-KEYWORD,ibkr,Proxy
+HOST-KEYWORD,ibllc,Proxy
 HOST-KEYWORD,instagram,Proxy
+HOST-KEYWORD,interactivebrokers,Proxy
 HOST-KEYWORD,jooxweb-api,Proxy
 HOST-KEYWORD,leak,Proxy
 HOST-KEYWORD,netflixdnstest,Proxy
@@ -2735,6 +2739,7 @@ HOST-SUFFIX,clementine-player.org,Proxy
 HOST-SUFFIX,clemesha.org,Proxy
 HOST-SUFFIX,click-url.com,Proxy
 HOST-SUFFIX,client-api.arkoselabs.com,Proxy
+HOST-SUFFIX,clientam.com,Proxy
 HOST-SUFFIX,clincha.cn,Proxy
 HOST-SUFFIX,clinical-videos.com,Proxy
 HOST-SUFFIX,clip16.com,Proxy
@@ -6261,7 +6266,6 @@ HOST-SUFFIX,intelsoftwarenetwork.com,Proxy
 HOST-SUFFIX,intelstore.com,Proxy
 HOST-SUFFIX,inteltechnologyprovider.com,Proxy
 HOST-SUFFIX,intelvmwarecybersecurity.com,Proxy
-HOST-SUFFIX,interactivebrokers.com,Proxy
 HOST-SUFFIX,intercom.com,Proxy
 HOST-SUFFIX,intercom.io,Proxy
 HOST-SUFFIX,intercomassets.com,Proxy
@@ -9312,6 +9316,7 @@ HOST-SUFFIX,popyard.org,Proxy
 HOST-SUFFIX,porhub.com,Proxy
 HOST-SUFFIX,poringa.net,Proxy
 HOST-SUFFIX,port25.biz,Proxy
+HOST-SUFFIX,portfolioanalyst.com,Proxy
 HOST-SUFFIX,porzo.com,Proxy
 HOST-SUFFIX,porzo.tv,Proxy
 HOST-SUFFIX,positivessl.com,Proxy

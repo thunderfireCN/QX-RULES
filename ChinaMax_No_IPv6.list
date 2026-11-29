@@ -1,15 +1,15 @@
 # NAME: ChinaMax
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 14:59:03 UTC
+# UPDATED: 2026-11-29 15:10:48 UTC
 # SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool); Apple-local (thunderfireCN/QX-RULES)
 # HOST: 4
 # HOST-KEYWORD: 1
 # HOST-SUFFIX: 12796
 # IP-ASN: 5076
-# IP-CIDR: 3917
+# IP-CIDR: 3916
 # USER-AGENT: 10
-# TOTAL: 21804
+# TOTAL: 21803
 # FROM Apple-local: 3 rules (thunderfireCN/QX-RULES apple-direct.list)
 
 HOST,iosapps.itunes.apple.com,ChinaMax
@@ -18809,7 +18809,6 @@ IP-CIDR,112.132.0.0/16,ChinaMax
 IP-CIDR,112.192.0.0/14,ChinaMax
 IP-CIDR,112.224.0.0/11,ChinaMax
 IP-CIDR,112.64.0.0/14,ChinaMax
-IP-CIDR,112.73.96.0/19,ChinaMax
 IP-CIDR,112.74.0.0/16,ChinaMax
 IP-CIDR,112.80.0.0/12,ChinaMax
 IP-CIDR,112.96.0.0/13,ChinaMax
