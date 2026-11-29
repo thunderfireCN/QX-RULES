@@ -1,18 +1,18 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 15:36:41 UTC
+# UPDATED: 2026-11-29 15:39:06 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); Apple-local, IBKR-local (thunderfireCN/QX-RULES)
 # HOST: 91
 # HOST-KEYWORD: 49
-# HOST-SUFFIX: 13451
+# HOST-SUFFIX: 13452
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13928
+# TOTAL: 13929
 # FROM AI: 23 rules (ConnersHua/RuleGo AI.list)
-# FROM Apple-local: 66 rules (thunderfireCN/QX-RULES apple-proxy.list)
+# FROM Apple-local: 67 rules (thunderfireCN/QX-RULES apple-proxy.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
@@ -1150,6 +1150,7 @@ HOST-SUFFIX,appdynamics.org,Proxy
 HOST-SUFFIX,apple-cloudkit.com,Proxy
 HOST-SUFFIX,apple-dns.net,Proxy
 HOST-SUFFIX,apple-mapkit.com,Proxy
+HOST-SUFFIX,apple.com.cn,Proxy
 HOST-SUFFIX,applemusic.com,Proxy
 HOST-SUFFIX,approvedusedbmw.com,Proxy
 HOST-SUFFIX,approveit.today,Proxy
