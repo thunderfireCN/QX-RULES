@@ -72,6 +72,23 @@ OUTPUTS = [
                 "repo": "TG-Twilight/AWAvenue-Ads-Rule",
                 "file": "AWAvenue-Ads-Rule-QuantumultX.list",
             },
+            {
+                # Reukix/ukix Spotify.sgmodule: a Surge module, not a
+                # plain list — only its [Rule] section is used here
+                # (its rewrite rules go to rewrite.snippet instead).
+                # Its 2 rules: an AND rule that rejects QUIC for
+                # spotify.com (QUIC is encrypted, MITM cannot touch
+                # it — without this the Spotify rewrite scripts
+                # cannot intercept the traffic), and a reject for
+                # aet.spotify.com (telemetry; already covered by the
+                # existing HOST-SUFFIX,aet.spotify.com, so it dedupes
+                # to nothing).
+                "name": "Spotify",
+                "url": "https://raw.githubusercontent.com/Reukix/ukix/main/Script/Spotify.sgmodule",
+                "repo": "Reukix/ukix",
+                "file": "Spotify.sgmodule",
+                "parser": "sgmodule",
+            },
         ],
         "drop_ipv6": False,
     },
@@ -100,6 +117,7 @@ OUTPUTS = [
 TYPE_ORDER = [
     "HOST", "HOST-KEYWORD", "HOST-SUFFIX", "HOST-WILDCARD",
     "IP-ASN", "IP-CIDR", "IP6-CIDR", "USER-AGENT",
+    "AND", "OR",
 ]
 
 # Surge rule types mapped to the QX equivalents. Repcz lists already use
@@ -117,6 +135,38 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "QX-RULES-sync/1.0"})
     with urllib.request.urlopen(req, timeout=60) as resp:
         return resp.read().decode("utf-8", "replace")
+
+
+def parse_sgmodule_rules(text):
+    """Yield (type, value) from the [Rule] section of a Surge module.
+
+    Only the [Rule] section is read; the module's [Script], [URL
+    Rewrite], [Map Local], [Header Rewrite] and [MITM] sections belong
+    to the rewrite file, not to a filter list. AND/OR composite rules
+    keep their structure (inner Surge types are mapped to QX types);
+    the trailing policy is dropped — the output tag is applied later.
+    """
+    in_rule = False
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("["):
+            in_rule = (line == "[Rule]")
+            continue
+        if not in_rule or not line or line.startswith("#"):
+            continue
+        if line.startswith("AND,") or line.startswith("OR,"):
+            body = line.rsplit(",", 1)[0]  # drop trailing policy
+            for surge, qx in TYPE_MAP.items():
+                body = body.replace(surge, qx)
+            rtype, _, value = body.partition(",")
+            if rtype and value:
+                yield rtype.strip(), value.strip()
+            continue
+        fields = line.split(",")
+        if len(fields) < 2:
+            continue
+        rtype = TYPE_MAP.get(fields[0].strip(), fields[0].strip())
+        yield rtype, fields[1].strip()
 
 
 def parse_rules(text):
@@ -240,20 +290,24 @@ def build_output(spec, root):
     merged = {}
     dropped_ipv6 = 0
     per_source = {}
-    # (label, url, repo) for every upstream of this output. Plain names
-    # are Repcz lists under BASE; extra_sources carry their own URL.
-    upstreams = [(n, f"{BASE}/{n}.list", "Repcz/Tool")
+    # (label, url, repo, parser) for every upstream of this output.
+    # Plain names are Repcz lists under BASE; extra_sources carry their
+    # own URL; parser "sgmodule" reads only a module's [Rule] section.
+    upstreams = [(n, f"{BASE}/{n}.list", "Repcz/Tool", None)
                  for n in spec["sources"]]
     for extra in spec.get("extra_sources", []):
-        upstreams.append((extra["name"], extra["url"], extra["repo"]))
-    for label, url, repo in upstreams:
+        upstreams.append((extra["name"], extra["url"], extra["repo"],
+                          extra.get("parser")))
+    for label, url, repo, parser in upstreams:
         try:
             text = fetch(url)
         except Exception as e:
             print(f"[{spec['file']}] source {label} failed ({e}), output skipped")
             return None
         seen = set()
-        for rtype, value in parse_rules(text):
+        rules = (parse_sgmodule_rules(text) if parser == "sgmodule"
+                 else parse_rules(text))
+        for rtype, value in rules:
             if spec["drop_ipv6"] and rtype == "IP6-CIDR":
                 dropped_ipv6 += 1
                 continue
@@ -270,7 +324,7 @@ def build_output(spec, root):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     repos = []
     grouped = {}
-    for label, url, repo in upstreams:
+    for label, url, repo, _parser in upstreams:
         if repo not in repos:
             repos.append(repo)
         grouped.setdefault(repo, []).append(label)
