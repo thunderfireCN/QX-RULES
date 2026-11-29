@@ -24,9 +24,14 @@ Rules of this build (first principles, most refined set):
     are skipped to avoid two scripts fighting over one response.
   - Skipped on purpose: Block_HTTPDNS (targets apps he does not use;
     the rest of it is filter lines), Remove_ads_by_keli (heavy overlap
-    with fmz200, personal filter, mostly apps he does not use),
-    WexinMiniPrograms (139 lines, cannot verify which mini-programs
-    he uses).
+    with fmz200, personal filter, mostly apps he does not use).
+    WexinMiniPrograms WAS skipped for the same "cannot verify which
+    mini-programs he uses" reason, but the user said on 2026-11-29
+    14:43 "把微信小程序的加进去，指不定就用上了" — so it is now
+    included in full (135 rules), EXCEPT its 2 bank rules
+    （交通银行信用卡 creditcardapp.bankcomm.com, 招商银行
+    mbmodule-openapi.paas.cmbchina.com): banks stay out of the main
+    file, and the 招商银行 one already lives in rewrite-banks.snippet.
   - MITM: the fmz200 source carries ONE consolidated
     "hostname = ..." line at its very end (line 7520) listing every
     host its rules need; the per-section "# hostname" lines are only
@@ -34,7 +39,8 @@ Rules of this build (first principles, most refined set):
     it collects the hostnames from the kept sections' comments AND
     from the rewrite rules themselves (the comments miss a few hosts,
     e.g. wmapi.meituan.com), dedupes them, and appends one
-    "hostname = ..." line at the end.
+    "hostname = ..." line at the end. Bank hosts are filtered out of
+    the main file's MITM line (BANK_HOST_MARKERS).
 
 Outputs:
   - rewrite.snippet (main file, no banks/brokerages)
@@ -114,7 +120,19 @@ KELEE = [
     # WeChat official-account articles: fmz200 has no such rules.
     ("Weixin_Official_Accounts_remove_ads.snippet",
      "微信公众号（Repcz 补充）", "all", []),
+    # WeChat mini-programs: 135 rewrite rules for ~100 mini-program
+    # hosts (Starbucks, McDonald's, 12306, 携程, 美团, 拼多多...).
+    # The 2 bank rules are excluded (banks stay out of the main file;
+    # the 招商银行 one already lives in rewrite-banks.snippet).
+    ("WexinMiniPrograms_Remove_ads.snippet",
+     "微信小程序（Repcz 补充）", "exclude",
+     # 注意：规则里的域名是正则转义过的（bankcomm\\.com），
+     # 所以排除词只能用不含点的主体部分，不能写 bankcomm.com。
+     ["bankcomm", "cmbchina"]),
 ]
+
+# Bank host substrings: never in the MAIN file's MITM line.
+BANK_HOST_MARKERS = ("bankcomm.com", "cmbchina.com", "cebbank.com")
 
 OUT_PATH = "rewrite.snippet"
 BANKS_OUT_PATH = "rewrite-banks.snippet"
@@ -216,9 +234,10 @@ def hosts_from_rules(rules):
 class HostCollector:
     """Collect MITM hosts (ordered, deduped) from comments and rules."""
 
-    def __init__(self):
+    def __init__(self, exclude=()):
         self.hosts = []
         self.seen = set()
+        self.exclude = exclude
 
     def add_comment(self, comment):
         for h in hosts_from_comment(comment):
@@ -229,12 +248,27 @@ class HostCollector:
             self._add(h)
 
     def _add(self, h):
+        if any(m in h for m in self.exclude):
+            return
         if h not in self.seen:
             self.seen.add(h)
             self.hosts.append(h)
 
 
-def build_file(header_lines, sections, collector):
+def filter_comment(comment, exclude):
+    """Remove hosts containing any excluded substring from a
+    '# hostname = a, b, ...' comment (so the comment does not list
+    hosts that are not actually in the MITM line)."""
+    if not comment or not exclude:
+        return comment
+    hosts = [h for h in hosts_from_comment(comment)
+             if not any(m in h for m in exclude)]
+    if not hosts:
+        return ""
+    return "# hostname = " + ", ".join(hosts)
+
+
+def build_file(header_lines, sections, collector, exclude=()):
     """sections: list of (label, hostname_comment, rules)."""
     out = list(header_lines)
     total = 0
@@ -244,6 +278,7 @@ def build_file(header_lines, sections, collector):
         collector.add_comment(host)
         collector.add_rules(rules)
         out.append(f"# > {label}")
+        host = filter_comment(host, exclude)
         if host:
             out.append(host)
         out.extend(rules)
@@ -310,8 +345,10 @@ def main():
             continue
         main_sections.append((label, host, rules))
 
-    collector = HostCollector()
-    main_body, main_total = build_file(main_header, main_sections, collector)
+    collector = HostCollector(exclude=BANK_HOST_MARKERS)
+    main_body, main_total = build_file(
+        main_header, main_sections, collector,
+        exclude=BANK_HOST_MARKERS)
     main_changed = write_if_changed(OUT_PATH, main_body)
     print(f"{OUT_PATH}: {'written' if main_changed else 'unchanged'} "
           f"({main_total} rewrite rules, "
