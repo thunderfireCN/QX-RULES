@@ -1,17 +1,18 @@
 # NAME: Proxy
-# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo)
+# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 07:09:44 UTC
-# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo)
-# HOST: 37
+# UPDATED: 2026-11-29 14:58:57 UTC
+# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); Apple-local (thunderfireCN/QX-RULES)
+# HOST: 42
 # HOST-KEYWORD: 45
-# HOST-SUFFIX: 13442
+# HOST-SUFFIX: 13446
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13861
-# FROM AI: 26 rules (ConnersHua/RuleGo AI.list)
+# TOTAL: 13870
+# FROM AI: 24 rules (ConnersHua/RuleGo AI.list)
+# FROM Apple-local: 11 rules (thunderfireCN/QX-RULES apple-proxy.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
 HOST,api.sprig.com,Proxy
@@ -19,6 +20,7 @@ HOST,api.statsig.com,Proxy
 HOST,api.together.xyz,Proxy
 HOST,apm-misaka.biliapi.net,Proxy
 HOST,apple-relay.apple.com,Proxy
+HOST,appleid.apple.com,Proxy
 HOST,athome.fandango.com,Proxy
 HOST,bbc.mp-pxcdn.com,Proxy
 HOST,cache.video.iqiyi.com,Proxy
@@ -27,6 +29,7 @@ HOST,cbsplaylistserver.aws.syncbak.com,Proxy
 HOST,cbsservice.aws.syncbak.com,Proxy
 HOST,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,Proxy
 HOST,community.oneplus.com,Proxy
+HOST,dejavu.apple.com,Proxy
 HOST,gspe1-ssl.ls.apple.com,Proxy
 HOST,guzzoni.apple.com,Proxy
 HOST,hbolb.onwardsmg.com,Proxy
@@ -34,6 +37,7 @@ HOST,hbounify-prod.evergent.com,Proxy
 HOST,hls-amt.itunes.apple.com,Proxy
 HOST,hls.itunes.apple.com,Proxy
 HOST,http-inputs-notion.splunkcloud.com,Proxy
+HOST,idmsa.apple.com,Proxy
 HOST,l-0005.dc-msedge.net,Proxy
 HOST,l-0005.l-msedge.net,Proxy
 HOST,licdn.cn.cdn20.com,Proxy
@@ -42,6 +46,8 @@ HOST,np-edge.itunes.apple.com,Proxy
 HOST,ocvideo.apple.com,Proxy
 HOST,play-edge.itunes.apple.com,Proxy
 HOST,pplx-res.cloudinary.com,Proxy
+HOST,ropes.apple.com,Proxy
+HOST,sequoia.apple.com,Proxy
 HOST,sessions.bugsnag.com,Proxy
 HOST,store.ui.com.cn,Proxy
 HOST,tubi.tv,Proxy
@@ -1077,6 +1083,7 @@ HOST-SUFFIX,apowersoft.com,Proxy
 HOST-SUFFIX,app-dynamics.com,Proxy
 HOST-SUFFIX,app-measurement.com,Proxy
 HOST-SUFFIX,app-measurement.net,Proxy
+HOST-SUFFIX,app.apple.com,Proxy
 HOST-SUFFIX,appadvice.com,Proxy
 HOST-SUFFIX,appannie.com,Proxy
 HOST-SUFFIX,appbrain.com,Proxy
@@ -1086,10 +1093,10 @@ HOST-SUFFIX,appdownloader.net,Proxy
 HOST-SUFFIX,appdynamics.com,Proxy
 HOST-SUFFIX,appdynamics.info,Proxy
 HOST-SUFFIX,appdynamics.org,Proxy
+HOST-SUFFIX,apple-cloudkit.com,Proxy
 HOST-SUFFIX,applemusic.com,Proxy
 HOST-SUFFIX,approvedusedbmw.com,Proxy
 HOST-SUFFIX,approveit.today,Proxy
-HOST-SUFFIX,apps.mzstatic.com,Proxy
 HOST-SUFFIX,appsflyersdk.com,Proxy
 HOST-SUFFIX,appshopper.com,Proxy
 HOST-SUFFIX,appsocks.net,Proxy
@@ -4789,7 +4796,6 @@ HOST-SUFFIX,gate.io,Proxy
 HOST-SUFFIX,gatecoin.com,Proxy
 HOST-SUFFIX,gatein.org,Proxy
 HOST-SUFFIX,gateway.dev,Proxy
-HOST-SUFFIX,gateway.icloud.com,Proxy
 HOST-SUFFIX,gather.com,Proxy
 HOST-SUFFIX,gatherproxy.com,Proxy
 HOST-SUFFIX,gawker.com,Proxy
@@ -5896,6 +5902,8 @@ HOST-SUFFIX,icfcdn.com,Proxy
 HOST-SUFFIX,ichigocandy.com,Proxy
 HOST-SUFFIX,icij.org,Proxy
 HOST-SUFFIX,icl-fi.org,Proxy
+HOST-SUFFIX,icloud-content.com,Proxy
+HOST-SUFFIX,icloud.com,Proxy
 HOST-SUFFIX,icntv.xyz,Proxy
 HOST-SUFFIX,icoco.com,Proxy
 HOST-SUFFIX,iconfactory.com,Proxy
@@ -6351,6 +6359,7 @@ HOST-SUFFIX,isnssdk.com,Proxy
 HOST-SUFFIX,isohunt.com,Proxy
 HOST-SUFFIX,israbox.com,Proxy
 HOST-SUFFIX,issitedownrightnow.com,Proxy
+HOST-SUFFIX,issuer.apple.com,Proxy
 HOST-SUFFIX,issuu.com,Proxy
 HOST-SUFFIX,istarshine.com,Proxy
 HOST-SUFFIX,istatmenus.app,Proxy
@@ -10388,6 +10397,7 @@ HOST-SUFFIX,sipml5.org,Proxy
 HOST-SUFFIX,siport.com,Proxy
 HOST-SUFFIX,sipriyearbook.org,Proxy
 HOST-SUFFIX,sirenxxxstudios.com,Proxy
+HOST-SUFFIX,siri.apple.com,Proxy
 HOST-SUFFIX,sis001.com,Proxy
 HOST-SUFFIX,sisisl.com,Proxy
 HOST-SUFFIX,siska.video,Proxy

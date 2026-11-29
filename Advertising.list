@@ -1,20 +1,21 @@
 # NAME: Advertising
-# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + Reukix/ukix)
+# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + Reukix/ukix + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 07:09:43 UTC
-# SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Spotify (Reukix/ukix)
-# HOST: 1408
+# UPDATED: 2026-11-29 14:58:56 UTC
+# SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Spotify (Reukix/ukix); Apple-local (thunderfireCN/QX-RULES)
+# HOST: 1417
 # HOST-KEYWORD: 173
 # HOST-SUFFIX: 149182
 # HOST-WILDCARD: 15
 # IP-CIDR: 64
 # IP6-CIDR: 4
 # AND: 1
-# TOTAL: 150847
+# TOTAL: 150856
 # FROM Tracking: 68 rules (ConnersHua/RuleGo Tracking.list)
 # FROM Advertising: 870 rules (ConnersHua/RuleGo Advertising.list)
 # FROM AWAvenue: 392 rules (TG-Twilight/AWAvenue-Ads-Rule AWAvenue-Ads-Rule-QuantumultX.list)
 # FROM Spotify: 1 rules (Reukix/ukix Spotify.sgmodule)
+# FROM Apple-local: 12 rules (thunderfireCN/QX-RULES apple-reject.list)
 
 HOST,118.89.204.198,Advertising
 HOST,1oavsblobprodcus350.blob.core.windows.net,Advertising
@@ -356,6 +357,7 @@ HOST,app-monitor.ele.me,Advertising
 HOST,app.aplus.pptv.com,Advertising
 HOST,appcfg.v.qq.com,Advertising
 HOST,appcloud2.in.zhihu.com,Advertising
+HOST,appldnld.apple.com,Advertising
 HOST,applog-perf.uc.cn,Advertising
 HOST,applogapi.autohome.com.cn,Advertising
 HOST,applogios.uc.cn,Advertising
@@ -635,6 +637,7 @@ HOST,game.weibo.cn,Advertising
 HOST,game.weibo.com,Advertising
 HOST,game.wostore.cn,Advertising
 HOST,gas.data.pplive.com,Advertising
+HOST,gdmf.apple.com,Advertising
 HOST,gecko-hl.snssdk.com,Advertising
 HOST,gecko-lq.snssdk.com,Advertising
 HOST,geo.hicloud.com,Advertising
@@ -878,6 +881,7 @@ HOST,mclean.uk.cloud.360safe.com,Advertising
 HOST,mclick.simba.taobao.com,Advertising
 HOST,mdevstat.qqlive.qq.com,Advertising
 HOST,mdrecv.app.cntvwb.cn,Advertising
+HOST,mesu.apple.com,Advertising
 HOST,metrics.beam.cloud,Advertising
 HOST,mg.games.sina.com.cn,Advertising
 HOST,miav-cse.avlyun.com,Advertising
@@ -1233,7 +1237,11 @@ HOST,susapi.dev.surepush.cn,Advertising
 HOST,susapi.lenovomm.com,Advertising
 HOST,sv-video.play.aiseet.atianqi.com,Advertising
 HOST,sv.map.baidu.com,Advertising
+HOST,swcdn.apple.com,Advertising
+HOST,swdist.apple.com,Advertising
+HOST,swdownload.apple.com,Advertising
 HOST,switch.cup.com.cn,Advertising
+HOST,swscan.apple.com,Advertising
 HOST,syh-imp.cdnjtzy.com,Advertising
 HOST,syh.zybang.com,Advertising
 HOST,szbdyd.com,Advertising
@@ -1336,6 +1344,7 @@ HOST,union.gdtimg.com,Advertising
 HOST,up.zpic.biz,Advertising
 HOST,update.9mod.com,Advertising
 HOST,update.lejiao.tv,Advertising
+HOST,updates-http.cdn-apple.com,Advertising
 HOST,upgrade-update.hismarttv.com,Advertising
 HOST,ups.ksmobile.net,Advertising
 HOST,usage-ping.brave.com,Advertising
@@ -1402,6 +1411,7 @@ HOST,xadx.file.market.xiaomi.com,Advertising
 HOST,xblgdvrassets3010.blob.core.windows.net,Advertising
 HOST,xcx.dcad01.com,Advertising
 HOST,xladapi.izuiyou.com,Advertising
+HOST,xp.apple.com,Advertising
 HOST,xray.jebe.renren.com,Advertising
 HOST,xuv.etherscan.com,Advertising
 HOST,xycdn.com,Advertising
