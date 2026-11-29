@@ -1,7 +1,34 @@
 # Apple 本地规则 - direct
-# 来源: Lyn QX filter_local # Apple 段 (2026-11-29)
+# 来源: Lyn QX filter_local # Apple 段 (2026-11-29) + Rabbit-Spec Apple.list 盘点 (2026-11-29)
 # 并入 ChinaMax_No_IPv6.list, QX 里 tag=China, force-policy=direct
-# App Store 下载专用: 公开内容, 无账号信息, 走国内 CDN 最快
+# 公开内容、无账号、无位置: App Store 下载、商店/音乐内容、官网、系统证书
+# 敏感的已在 Proxy.list 里, QX 按 Advertising > Proxy > China 顺序, Proxy 先命中, 直连抢不走
 HOST,iosapps.itunes.apple.com
 HOST-SUFFIX,mzstatic.com
 HOST-SUFFIX,aaplimg.com
+HOST-SUFFIX,itunes.apple.com
+HOST-SUFFIX,apps.apple.com
+HOST-SUFFIX,music.apple.com
+HOST-SUFFIX,apple.com.cn
+HOST,adcdownload.apple.com
+HOST,download.developer.apple.com
+HOST,www.apple.com
+HOST,support.apple.com
+HOST,store.apple.com
+HOST,configuration.apple.com
+HOST,crl.apple.com
+HOST,ocsp.apple.com
+HOST,news-client.apple.com
+HOST,news-edge.apple.com
+HOST,news-assets.apple.com
+HOST,news-events.apple.com
+HOST,publicassets.cdn-apple.com
+HOST,communities.apple.com
+HOST,discussionschinese.apple.com
+HOST,docs-assets.developer.apple.com
+HOST,oscdn.apple.com
+HOST,weather-map.apple.com
+HOST,weather-map2.apple.com
+HOST,www.support.apple.com
+HOST,ocsp2.apple.com
+HOST,certs.apple.com
