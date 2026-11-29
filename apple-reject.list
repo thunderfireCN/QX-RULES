@@ -13,3 +13,7 @@ HOST,swdownload.apple.com
 HOST,feedbackws.icloud.com
 HOST-SUFFIX,metrics.icloud.com
 HOST-SUFFIX,metrics.mzstatic.com
+HOST,swcatalog.apple.com
+HOST,updates.cdn-apple.com
+HOST,apple.comscoreresearch.com
+HOST,cstat.cdn-apple.com
