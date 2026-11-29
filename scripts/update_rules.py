@@ -3,7 +3,7 @@
 
 Outputs (repo root, QX .list format):
 - Advertising.list        merged ad-blocking lists, tag Advertising
-- Proxy.list              Repcz Proxy.list, tag Proxy
+- Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW, tag Proxy
 - ChinaMax_No_IPv6.list   merged ChinaDomain + ChinaIP + ChinaASN, no IPv6, tag ChinaMax
 
 Usage: python3 scripts/update_rules.py   (run from the repo root)
@@ -39,7 +39,7 @@ OUTPUTS = [
     {
         "file": "Proxy.list",
         "tag": "Proxy",
-        "sources": ["Proxy"],
+        "sources": ["Proxy", "ProxyMedia", "ProxyGFW"],
         "drop_ipv6": False,
     },
     {
