@@ -1,0 +1,12 @@
+# IBKR 本地规则 - proxy
+# 来源: Lyn QX filter_local # IBKR -> Outer 段 (2026-11-29 截图)
+# 并入 Proxy.list, QX 里 tag=Proxy, force-policy=Outer
+# 券商账号流量, 全部走美区代理, 不走直连
+# 3 条关键词已盖住本地 4 条: ibkr 盖 ibkr.com, interactivebrokers 盖
+# interactivebrokers.com (含 .co.uk/.ie 等地区站、ndcdyn/gdcdyn),
+# ibllc 盖 ibllc.com; 另补 2 条 Client Portal / 报表用的集团域名
+HOST-KEYWORD,ibkr
+HOST-KEYWORD,interactivebrokers
+HOST-KEYWORD,ibllc
+HOST-SUFFIX,clientam.com
+HOST-SUFFIX,portfolioanalyst.com
