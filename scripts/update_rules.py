@@ -89,6 +89,16 @@ OUTPUTS = [
                 "file": "Spotify.sgmodule",
                 "parser": "sgmodule",
             },
+            {
+                # Lyn 的本地 Apple 规则 (filter_local # Apple 段搬过来):
+                # 防更新 9 条 + 上报拦截 3 条. 本地文件, 不走网络,
+                # 每 48 小时同步重建时一起并入, 不会被上游覆盖.
+                "name": "Apple-local",
+                "url": "local:apple-reject.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "apple-reject.list",
+                "parser": "local",
+            },
         ],
         "drop_ipv6": False,
     },
@@ -103,6 +113,15 @@ OUTPUTS = [
                 "repo": "ConnersHua/RuleGo",
                 "file": "AI.list",
             },
+            {
+                # Lyn 的本地 Apple 规则: iCloud / Apple ID / Siri /
+                # Siri AI / Apple Intelligence / PCC, 全部走代理.
+                "name": "Apple-local",
+                "url": "local:apple-proxy.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "apple-proxy.list",
+                "parser": "local",
+            },
         ],
         "drop_ipv6": False,
     },
@@ -110,6 +129,16 @@ OUTPUTS = [
         "file": "ChinaMax_No_IPv6.list",
         "tag": "ChinaMax",
         "sources": ["ChinaDomain", "ChinaIP", "ChinaASN"],
+        "extra_sources": [
+            {
+                # Lyn 的本地 Apple 规则: App Store 下载走直连.
+                "name": "Apple-local",
+                "url": "local:apple-direct.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "apple-direct.list",
+                "parser": "local",
+            },
+        ],
         "drop_ipv6": True,
     },
 ]
@@ -215,7 +244,6 @@ def parse_rules(text):
 
 def minimize_rules(merged):
     """Drop rules fully covered by another rule in the same set.
-
     QX matching semantics used here:
     - HOST-SUFFIX,d matches d itself and every *.d
     - HOST-KEYWORD,k matches every host containing k
@@ -300,7 +328,13 @@ def build_output(spec, root):
                           extra.get("parser")))
     for label, url, repo, parser in upstreams:
         try:
-            text = fetch(url)
+            if parser == "local":
+                # 本地文件, 在仓库根目录读, 不走网络.
+                with open(os.path.join(root, url.split(":", 1)[1]),
+                          encoding="utf-8") as fh:
+                    text = fh.read()
+            else:
+                text = fetch(url)
         except Exception as e:
             print(f"[{spec['file']}] source {label} failed ({e}), output skipped")
             return None
@@ -318,6 +352,20 @@ def build_output(spec, root):
     if removed:
         print(f"[{spec['file']}] minimized: removed "
               f"{sum(removed.values())} redundant rules {removed}")
+    # 跨表去重: QX 按 Advertising > Proxy > ChinaMax 的顺序先命中先生效,
+    # 所以 Proxy 里一条规则如果被 ChinaMax 的直连后缀盖住, 那条直连
+    # 对这个子域名就永远死规则. 目前只有这一条:
+    # HOST-SUFFIX,apps.mzstatic.com,Proxy (Repcz 上游) 盖住了
+    # HOST-SUFFIX,mzstatic.com,ChinaMax (Apple-local, App Store 直连),
+    # 按 Lyn 的要求 App Store 走直连, 把 Proxy 里这条删掉, 下次同步
+    # 也不会再回来. Advertising 在最前, 它的 reject 不受影响.
+    cross_drop = {
+        "Proxy.list": {("HOST-SUFFIX", "apps.mzstatic.com")},
+    }.get(spec["file"], set())
+    dropped = cross_drop & set(merged)
+    if dropped:
+        merged = set(merged) - dropped
+        print(f"[{spec['file']}] cross-list dropped: {sorted(dropped)}")
     counts = {}
     for rtype, _ in merged:
         counts[rtype] = counts.get(rtype, 0) + 1
