@@ -7,7 +7,7 @@
 | 文件 | 内容 | QX 里对应的 tag / 策略 |
 |---|---|---|
 | Advertising.list | 五个去广告列表合并去重 | ⛔BlackMatrix-Ads / reject |
-| Proxy.list | Repcz Proxy.list | 🌐Proxy / Outer |
+| Proxy.list | Repcz Proxy + ProxyMedia + ProxyGFW 合并 | 🌐Proxy / Outer |
 | ChinaMax_No_IPv6.list | ChinaDomain + ChinaIP + ChinaASN 合并，不含 IPv6 | 🇨🇳China / direct |
 
 ## QX 里改这 3 行就行
