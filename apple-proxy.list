@@ -1,0 +1,15 @@
+# Apple 本地规则 - proxy
+# 来源: Lyn QX filter_local # Apple 段 (2026-11-29)
+# 并入 Proxy.list, QX 里 tag=Proxy, force-policy=Outer
+# iCloud / Apple ID / Siri / Siri AI / Apple Intelligence / PCC, 全部走美区代理
+HOST-SUFFIX,icloud.com
+HOST-SUFFIX,icloud-content.com
+HOST-SUFFIX,apple-cloudkit.com
+HOST,appleid.apple.com
+HOST,idmsa.apple.com
+HOST-SUFFIX,siri.apple.com
+HOST,dejavu.apple.com
+HOST,sequoia.apple.com
+HOST-SUFFIX,issuer.apple.com
+HOST,ropes.apple.com
+HOST-SUFFIX,app.apple.com
