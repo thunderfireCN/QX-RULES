@@ -45,7 +45,7 @@ BASE = "https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules"
 OUTPUTS = [
     {
         "file": "Advertising.list",
-        "tag": "Advertising",
+        "tag": "Reject",
         "sources": [
             "Ads_EasyListChina",
             "Ads_EasyListPrivacy",
