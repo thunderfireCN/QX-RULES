@@ -148,6 +148,18 @@ OUTPUTS = [
                 "file": "apple-direct.list",
                 "parser": "local",
             },
+            {
+                # GEOIP,CN 兜底: 原在 Lyn filter_local 第 82 行, 2026-11-29
+                # 搬进 ChinaMax 末尾. filter_local 先于远程匹配, 放本地
+                # 会把大陆 IP 的苹果流量先截去直连, Proxy 抢不到;
+                # 放这里则 Proxy 域名规则先命中, 只有前面都没命中的
+                # 大陆 IP 才走这条直连.
+                "name": "GEOIP-CN",
+                "url": "local:geoip-cn.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "geoip-cn.list",
+                "parser": "local",
+            },
         ],
         "drop_ipv6": True,
     },
@@ -156,6 +168,7 @@ OUTPUTS = [
 TYPE_ORDER = [
     "HOST", "HOST-KEYWORD", "HOST-SUFFIX", "HOST-WILDCARD",
     "IP-ASN", "IP-CIDR", "IP6-CIDR", "USER-AGENT",
+    "GEOIP",
     "AND", "OR",
 ]
 
