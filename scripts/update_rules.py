@@ -3,6 +3,8 @@
 
 Outputs (repo root, QX .list format):
 - Advertising.list        merged ad-blocking lists, tag Advertising
+  (Repcz 5 lists + ConnersHua Tracking + ConnersHua Advertising
+  + TG-Twilight AWAvenue)
 - Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW
   + ConnersHua AI.list, tag Proxy
 - ChinaMax_No_IPv6.list   merged ChinaDomain + ChinaIP + ChinaASN, no IPv6, tag ChinaMax
@@ -42,6 +44,26 @@ OUTPUTS = [
             "AdGuardChinese",
             "Ads_SukkaW",
             "Ads_limbopro",
+        ],
+        "extra_sources": [
+            {
+                "name": "Tracking",
+                "url": "https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Tracking.list",
+                "repo": "ConnersHua/RuleGo",
+                "file": "Tracking.list",
+            },
+            {
+                "name": "Advertising",
+                "url": "https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Advertising.list",
+                "repo": "ConnersHua/RuleGo",
+                "file": "Advertising.list",
+            },
+            {
+                "name": "AWAvenue",
+                "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-QuantumultX.list",
+                "repo": "TG-Twilight/AWAvenue-Ads-Rule",
+                "file": "AWAvenue-Ads-Rule-QuantumultX.list",
+            },
         ],
         "drop_ipv6": False,
     },
@@ -95,6 +117,13 @@ def parse_rules(text):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
+        # Upstream authors sometimes annotate a rule with an inline
+        # "// ..." comment (e.g. ConnersHua Tracking.list). Strip it, but
+        # leave USER-AGENT values alone: they may legitimately contain //.
+        if " //" in line:
+            head = line.split(",", 1)[0].strip()
+            if head != "USER-AGENT":
+                line = line.split(" //", 1)[0].rstrip()
         if "," not in line:
             continue
         # QX lines end with a tag (type,value,tag); Surge lists have only
