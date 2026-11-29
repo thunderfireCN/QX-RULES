@@ -32,3 +32,13 @@ HOST,weather-map2.apple.com
 HOST,www.support.apple.com
 HOST,ocsp2.apple.com
 HOST,certs.apple.com
+HOST-SUFFIX,origin-apple.com
+HOST,app-site-association.cdn-apple.com
+HOST,mensura.cdn-apple.com
+HOST,ml.cdn-apple.com
+HOST,store.storeimages.cdn-apple.com
+HOST,devimages-cdn.apple.com
+HOST,devstreaming-cdn.apple.com
+HOST,apple-tv-plus-press.apple.com
+HOST,km.support.apple.com
+HOST,podcasts.apple.com
