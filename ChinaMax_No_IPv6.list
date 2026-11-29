@@ -1,15 +1,15 @@
 # NAME: ChinaMax
 # AUTHOR: thunderfireCN (merged from Repcz/Tool)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 05:24:07 UTC
+# UPDATED: 2026-11-29 07:09:48 UTC
 # SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool)
 # HOST: 3
 # HOST-KEYWORD: 1
 # HOST-SUFFIX: 12795
 # IP-ASN: 5076
-# IP-CIDR: 3916
+# IP-CIDR: 3917
 # USER-AGENT: 10
-# TOTAL: 21801
+# TOTAL: 21802
 
 HOST,lf16-effectcdn.byteeffecttos-g.com,ChinaMax
 HOST,lf16-pkgcdn.pitaya-clientai.com,ChinaMax
@@ -18806,6 +18806,7 @@ IP-CIDR,112.132.0.0/16,ChinaMax
 IP-CIDR,112.192.0.0/14,ChinaMax
 IP-CIDR,112.224.0.0/11,ChinaMax
 IP-CIDR,112.64.0.0/14,ChinaMax
+IP-CIDR,112.73.96.0/19,ChinaMax
 IP-CIDR,112.74.0.0/16,ChinaMax
 IP-CIDR,112.80.0.0/12,ChinaMax
 IP-CIDR,112.96.0.0/13,ChinaMax

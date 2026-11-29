@@ -1,16 +1,16 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 05:24:03 UTC
+# UPDATED: 2026-11-29 07:09:44 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo)
 # HOST: 37
 # HOST-KEYWORD: 45
-# HOST-SUFFIX: 13439
+# HOST-SUFFIX: 13442
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13858
+# TOTAL: 13861
 # FROM AI: 26 rules (ConnersHua/RuleGo AI.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
@@ -703,6 +703,7 @@ HOST-SUFFIX,ai.dev,Proxy
 HOST-SUFFIX,aiaa.org,Proxy
 HOST-SUFFIX,aibaobei.me,Proxy
 HOST-SUFFIX,aicoin.com,Proxy
+HOST-SUFFIX,aicu.cc,Proxy
 HOST-SUFFIX,aihub.top,Proxy
 HOST-SUFFIX,aimei133.com,Proxy
 HOST-SUFFIX,aimoon.com,Proxy
@@ -3123,6 +3124,7 @@ HOST-SUFFIX,danlancare.cn,Proxy
 HOST-SUFFIX,danlancare.com,Proxy
 HOST-SUFFIX,danlanlove.cn,Proxy
 HOST-SUFFIX,danlanlove.com,Proxy
+HOST-SUFFIX,danmakus.com,Proxy
 HOST-SUFFIX,danmarner.com,Proxy
 HOST-SUFFIX,dansmovies.com,Proxy
 HOST-SUFFIX,danwei.org,Proxy
@@ -10617,6 +10619,7 @@ HOST-SUFFIX,sowiki.net,Proxy
 HOST-SUFFIX,soylent.com,Proxy
 HOST-SUFFIX,soylentnews.org,Proxy
 HOST-SUFFIX,sp.cool,Proxy
+HOST-SUFFIX,spacedesk.net,Proxy
 HOST-SUFFIX,spaceexplored.com,Proxy
 HOST-SUFFIX,spacex.com,Proxy
 HOST-SUFFIX,spankbang.com,Proxy
