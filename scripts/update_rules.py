@@ -137,7 +137,7 @@ OUTPUTS = [
     },
     {
         "file": "ChinaMax_No_IPv6.list",
-        "tag": "ChinaMax",
+        "tag": "Direct",
         "sources": ["ChinaDomain", "ChinaIP", "ChinaASN"],
         "extra_sources": [
             {
