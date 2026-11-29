@@ -1,7 +1,8 @@
 # Apple 本地规则 - proxy
-# 来源: Lyn QX filter_local # Apple 段 (2026-11-29)
+# 来源: Lyn QX filter_local # Apple 段 (2026-11-29) + Rabbit-Spec Apple.list 盘点 (2026-11-29)
 # 并入 Proxy.list, QX 里 tag=Proxy, force-policy=Outer
 # iCloud / Apple ID / Siri / Siri AI / Apple Intelligence / PCC, 全部走美区代理
+# 另补敏感类: 定位、地图、天气、股票、开发者/TestFlight、购买验证、PCC 中继
 HOST-SUFFIX,icloud.com
 HOST-SUFFIX,icloud-content.com
 HOST-SUFFIX,apple-cloudkit.com
@@ -13,3 +14,23 @@ HOST,sequoia.apple.com
 HOST-SUFFIX,issuer.apple.com
 HOST,ropes.apple.com
 HOST-SUFFIX,app.apple.com
+HOST-SUFFIX,ls.apple.com
+HOST-SUFFIX,ls-apple.com
+HOST,gs-loc.apple.com
+HOST,gs-loc-cn.apple.com
+HOST-SUFFIX,apple-dns.net
+HOST,maps.apple.com
+HOST-SUFFIX,apple-mapkit.com
+HOST,weather-data.apple.com
+HOST,weatherkit.apple.com
+HOST,stocks-sparkline.apple.com
+HOST,testflight.apple.com
+HOST,developer.apple.com
+HOST,itunesconnect.apple.com
+HOST,client-api.itunes.apple.com
+HOST,inappcheck.itunes.apple.com
+HOST,appleid.cdn-apple.com
+HOST-KEYWORD,amp-api
+HOST,cn-smp-paymentservices.apple.com
+HOST,clientflow.apple.com
+HOST,lookup-api.apple.com
