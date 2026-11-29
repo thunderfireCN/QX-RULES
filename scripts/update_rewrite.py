@@ -12,8 +12,18 @@ Rules of this build (first principles, most refined set):
     user-agent lines). The user said the filter lists are finished and
     must not be touched; this file carries rewrite rules only.
   - DROP sections for apps he does not use.
+  - DROP bank / brokerage apps entirely (光大银行, 招商银行):
+    the user forbids MITM on banks and brokerages, and these rewrite
+    rules only work over MITM'd HTTPS, so the rules go with them.
   - DROP YouTube / Spotify: they stay as separate QX rewrite entries
     (ZenmoFeiShi Youtube.snippet, Reukix/ukix Spotify.sgmodule).
+  - MITM: the fmz200 source carries ONE consolidated
+    "hostname = ..." line at its very end (line 7520) listing every
+    host its rules need; the per-section "# hostname" lines are only
+    comments. This build does the same for the kept sections only:
+    it collects the hostnames from the kept sections' comments,
+    dedupes them, and appends one "hostname = ..." line at the end
+    (banks/brokerages excluded, since their sections are dropped).
   - Repcz/Kelee rules are added ONLY where they target an endpoint the
     fmz200 rules for the same app do not cover; same-endpoint rules
     are skipped to avoid two scripts fighting over one response.
@@ -48,10 +58,11 @@ KELEE_BASE = (
 # fmz200 sections to keep: his apps + generic ad-SDK sections.
 # (美团 / 云闪付 / Twitter / 广告联盟 / Waps have no rewrite rules at all,
 #  so they contribute nothing to a rewrite-only file.)
+# Banks / brokerages are EXCLUDED on purpose: no MITM on them.
 KEEP_SECTIONS = [
     "12306", "淘宝", "京东", "拼多多", "闲鱼", "大众点评", "豆瓣",
     "高德地图", "彩云天气", "航旅纵横", "携程", "华住会", "酷安",
-    "钉钉", "阿里云盘", "中国联通", "光大银行", "招商银行",
+    "钉钉", "阿里云盘", "中国联通",
     "威锋", "TruthSocial",
     "腾讯广告", "快手联盟,优量汇,穿山甲「广告联盟」",
 ]
@@ -155,6 +166,14 @@ def parse_kelee(text):
     return host, rules
 
 
+def hosts_from_comment(comment):
+    """Split a '# hostname = a, b, ...' comment into a list of hosts."""
+    if not comment:
+        return []
+    text = comment.split("=", 1)[1] if "=" in comment else ""
+    return [h.strip() for h in text.split(",") if h.strip()]
+
+
 def main():
     fmz = parse_fmz(fetch(FMZ_URL))
 
@@ -176,11 +195,21 @@ def main():
 
     total = 0
     kept_sections = []
+    mitm_hosts = []
+    seen_hosts = set()
+
+    def add_hosts(comment):
+        for h in hosts_from_comment(comment):
+            if h not in seen_hosts:
+                seen_hosts.add(h)
+                mitm_hosts.append(h)
+
     for sec in KEEP_SECTIONS:
         entry = fmz.get(sec)
         if not entry or not entry["rules"]:
             continue
         kept_sections.append(sec)
+        add_hosts(entry["hostname"])
         out.append(f"# > {sec}")
         if entry["hostname"]:
             out.append(entry["hostname"])
@@ -199,12 +228,17 @@ def main():
         if not rules:
             continue
         kept_sections.append(label)
+        add_hosts(host)
         out.append(f"# > {label}")
         if host:
             out.append(host)
         out.extend(rules)
         out.append("")
         total += len(rules)
+
+    # MITM, same as the fmz200 source: one consolidated hostname line
+    # at the very end, listing every host the kept rules need.
+    out.append("hostname = " + ", ".join(mitm_hosts))
 
     body = "\n".join(out)
     try:
@@ -219,12 +253,14 @@ def main():
 
     if old is not None and strip_updated(old) == strip_updated(body):
         print(f"rewrite.snippet unchanged "
-              f"({total} rewrite rules, {len(kept_sections)} sections)")
+              f"({total} rewrite rules, {len(kept_sections)} sections, "
+              f"{len(mitm_hosts)} MITM hosts)")
         return 0
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         f.write(body)
     print(f"rewrite.snippet written "
-          f"({total} rewrite rules, {len(kept_sections)} sections)")
+          f"({total} rewrite rules, {len(kept_sections)} sections, "
+          f"{len(mitm_hosts)} MITM hosts)")
     return 0
 
 
