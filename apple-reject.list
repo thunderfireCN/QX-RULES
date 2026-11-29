@@ -1,0 +1,15 @@
+# Apple 本地规则 - reject
+# 来源: Lyn QX filter_local # Apple 段 (2026-11-28 防更新, 2026-11-29 上报拦截)
+# 并入 Advertising.list, QX 里 tag=BlackMatrix-Ads, force-policy=reject
+HOST,mesu.apple.com
+HOST,gdmf.apple.com
+HOST,appldnld.apple.com
+HOST,xp.apple.com
+HOST,updates-http.cdn-apple.com
+HOST,swscan.apple.com
+HOST,swdist.apple.com
+HOST,swcdn.apple.com
+HOST,swdownload.apple.com
+HOST,feedbackws.icloud.com
+HOST-SUFFIX,metrics.icloud.com
+HOST-SUFFIX,metrics.mzstatic.com
