@@ -313,7 +313,7 @@ def main():
     main_header = [
         "#!name=去广告重写（精简版）",
         "#!desc=只保留在用 App + 通用规则的重写规则；"
-        "源自 fmz200/wool_scripts 与 Repcz/Tool（Kelee），每日自动同步",
+        "源自 fmz200/wool_scripts 与 Repcz/Tool（Kelee），每 48 小时自动同步",
         "#!author=thunderfireCN/QX-RULES",
         "# REPO: https://github.com/thunderfireCN/QX-RULES",
         "# SOURCES:",
