@@ -3,18 +3,27 @@
 
 Outputs (repo root, QX .list format):
 - Advertising.list        merged ad-blocking lists, tag Advertising
-- Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW, tag Proxy
+- Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW
+  + ConnersHua AI.list, tag Proxy
 - ChinaMax_No_IPv6.list   merged ChinaDomain + ChinaIP + ChinaASN, no IPv6, tag ChinaMax
 
 Usage: python3 scripts/update_rules.py   (run from the repo root)
 
-- Fetches each upstream list (Repcz/Tool, branch X) via raw.githubusercontent.com.
+- Fetches each upstream list via raw.githubusercontent.com and merges it.
+- Repcz sources live under BASE; extra_sources carry their own full URL.
+- Surge-style rule types (DOMAIN, DOMAIN-SUFFIX, DOMAIN-KEYWORD,
+  DOMAIN-WILDCARD, IP-CIDR6) are mapped to the QX equivalents (HOST,
+  HOST-SUFFIX, HOST-KEYWORD, HOST-WILDCARD, IP6-CIDR). Two-field lines
+  (type,value, no tag) are accepted as well as three-field QX lines.
 - Merges with dedupe on (rule type, value); every line is retagged to the
   output tag, so QX shows a single tag per list.
+- The header names every upstream and, for extra sources, marks how many
+  of its rules are in the merged file (the "# FROM ..." line).
 - ChinaMax drops all IP6-CIDR lines (the file is No_IPv6 by name).
-- Writes a file only when its content differs. Safe to re-run: no change,
-  no rewrite. If any source of one output fails to fetch, that output is
-  skipped (old file kept) and the others still build.
+- Writes a file only when its content differs apart from the UPDATED
+  timestamp. Safe to re-run: no change, no rewrite. If any source of one
+  output fails to fetch, that output is skipped (old file kept) and the
+  others still build.
 """
 
 import os
@@ -40,6 +49,14 @@ OUTPUTS = [
         "file": "Proxy.list",
         "tag": "Proxy",
         "sources": ["Proxy", "ProxyMedia", "ProxyGFW"],
+        "extra_sources": [
+            {
+                "name": "AI",
+                "url": "https://raw.githubusercontent.com/ConnersHua/RuleGo/refs/heads/master/Surge/Ruleset/Extra/AI.list",
+                "repo": "ConnersHua/RuleGo",
+                "file": "AI.list",
+            },
+        ],
         "drop_ipv6": False,
     },
     {
@@ -54,6 +71,16 @@ TYPE_ORDER = [
     "HOST", "HOST-KEYWORD", "HOST-SUFFIX", "HOST-WILDCARD",
     "IP-ASN", "IP-CIDR", "IP6-CIDR", "USER-AGENT",
 ]
+
+# Surge rule types mapped to the QX equivalents. Repcz lists already use
+# the QX names, so the map is a no-op for them.
+TYPE_MAP = {
+    "DOMAIN": "HOST",
+    "DOMAIN-SUFFIX": "HOST-SUFFIX",
+    "DOMAIN-KEYWORD": "HOST-KEYWORD",
+    "DOMAIN-WILDCARD": "HOST-WILDCARD",
+    "IP-CIDR6": "IP6-CIDR",
+}
 
 
 def fetch(url):
@@ -70,57 +97,92 @@ def parse_rules(text):
             continue
         if "," not in line:
             continue
-        # Tag is the last comma-separated field; the value itself may
-        # contain commas (e.g. USER-AGENT), so split from the right.
-        key = line.rsplit(",", 1)[0]
-        rtype, _, value = key.partition(",")
+        # QX lines end with a tag (type,value,tag); Surge lists have only
+        # (type,value). The value itself may contain commas (e.g.
+        # USER-AGENT), so strip the tag from the right when the line has
+        # more than two fields.
+        fields = line.split(",")
+        if len(fields) > 2:
+            key = line.rsplit(",", 1)[0]
+            rtype, _, value = key.partition(",")
+        else:
+            rtype, _, value = line.partition(",")
         if not rtype or not value:
             continue
-        yield rtype.strip(), value.strip()
+        rtype = TYPE_MAP.get(rtype.strip(), rtype.strip())
+        yield rtype, value.strip()
 
 
 def build_output(spec, root):
     merged = {}
     dropped_ipv6 = 0
-    for name in spec["sources"]:
-        url = f"{BASE}/{name}.list"
+    per_source = {}
+    # (label, url, repo) for every upstream of this output. Plain names
+    # are Repcz lists under BASE; extra_sources carry their own URL.
+    upstreams = [(n, f"{BASE}/{n}.list", "Repcz/Tool")
+                 for n in spec["sources"]]
+    for extra in spec.get("extra_sources", []):
+        upstreams.append((extra["name"], extra["url"], extra["repo"]))
+    for label, url, repo in upstreams:
         try:
             text = fetch(url)
         except Exception as e:
-            print(f"[{spec['file']}] source {name} failed ({e}), output skipped")
+            print(f"[{spec['file']}] source {label} failed ({e}), output skipped")
             return None
+        seen = set()
         for rtype, value in parse_rules(text):
             if spec["drop_ipv6"] and rtype == "IP6-CIDR":
                 dropped_ipv6 += 1
                 continue
             merged[(rtype, value)] = True
+            seen.add((rtype, value))
+        per_source[label] = seen
     counts = {}
     for rtype, _ in merged:
         counts[rtype] = counts.get(rtype, 0) + 1
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    repos = []
+    grouped = {}
+    for label, url, repo in upstreams:
+        if repo not in repos:
+            repos.append(repo)
+        grouped.setdefault(repo, []).append(label)
+    source_line = "; ".join(
+        f"{', '.join(names)} ({repo})" for repo, names in grouped.items()
+    )
     header = [
         f"# NAME: {spec['tag']}",
-        "# AUTHOR: thunderfireCN (merged from Repcz/Tool)",
+        f"# AUTHOR: thunderfireCN (merged from {' + '.join(repos)})",
         "# REPO: https://github.com/thunderfireCN/QX-RULES",
         f"# UPDATED: {now} UTC",
-        "# SOURCE: " + ", ".join(spec["sources"]) + " (Repcz/Tool)",
+        f"# SOURCE: {source_line}",
     ]
     for t in TYPE_ORDER:
         if t in counts:
             header.append(f"# {t}: {counts[t]}")
     header.append(f"# TOTAL: {len(merged)}")
+    for extra in spec.get("extra_sources", []):
+        label = extra["name"]
+        n = len(set(merged) & per_source.get(label, set()))
+        header.append(f"# FROM {label}: {n} rules "
+                      f"({extra['repo']} {extra['file']})")
     rule_lines = [f"{rtype},{value},{spec['tag']}" for (rtype, value) in merged]
     path = os.path.join(root, spec["file"])
-    # Compare rule lines only: the header carries a fresh timestamp, so a
-    # whole-file compare would rewrite (and re-commit) on every run.
+    new_lines = header + [""] + rule_lines
+    # Compare everything except the UPDATED timestamp: the header carries a
+    # fresh timestamp, so a whole-file compare would rewrite (and
+    # re-commit) on every run.
+    comparable = [ln.strip() for ln in new_lines
+                  if ln.strip() and not ln.strip().startswith("# UPDATED:")]
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
-            existing_rules = [ln.strip() for ln in fh
-                              if ln.strip() and not ln.strip().startswith("#")]
-        if existing_rules == rule_lines:
+            existing = [ln.strip() for ln in fh
+                        if ln.strip()
+                        and not ln.strip().startswith("# UPDATED:")]
+        if existing == comparable:
             print(f"[{spec['file']}] unchanged ({len(merged)} rules)")
             return False
-    body = "\n".join(header + [""] + rule_lines) + "\n"
+    body = "\n".join(new_lines) + "\n"
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(body)
     print(f"[{spec['file']}] wrote {len(merged)} rules"
