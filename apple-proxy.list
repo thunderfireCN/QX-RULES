@@ -34,6 +34,7 @@ HOST-KEYWORD,amp-api
 HOST,cn-smp-paymentservices.apple.com
 HOST,clientflow.apple.com
 HOST,lookup-api.apple.com
+HOST-SUFFIX,apple.com.cn
 HOST,cl1.apple.com
 HOST,cl2.apple.com
 HOST,cl3.apple.com
