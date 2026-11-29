@@ -1,6 +1,6 @@
 # QX-RULES
 
-自用的 Quantumult X 分流规则库：3 个列表，源头是 Repcz/Tool，每天自动同步更新。合并去重之后，还会去掉被其它规则完全覆盖的冗余规则（子域名被父后缀覆盖、被关键词覆盖、IP 被更大网段覆盖），拦截范围不变，只留最精炼的集合。
+自用的 Quantumult X 分流规则库：3 个分流列表 + 1 个精简重写，源头是 Repcz/Tool、fmz200/wool_scripts，每天自动同步更新。合并去重之后，还会去掉被其它规则完全覆盖的冗余规则（子域名被父后缀覆盖、被关键词覆盖、IP 被更大网段覆盖），拦截范围不变，只留最精炼的集合。
 
 ## 文件
 
@@ -9,6 +9,7 @@
 | Advertising.list | Repcz 五个去广告列表 + ConnersHua Tracking / Advertising + AWAvenue 合并去重 | ⛔BlackMatrix-Ads / reject |
 | Proxy.list | Repcz Proxy + ProxyMedia + ProxyGFW + ConnersHua AI.list 合并 | 🌐Proxy / Outer |
 | ChinaMax_No_IPv6.list | ChinaDomain + ChinaIP + ChinaASN 合并，不含 IPv6 | 🇨🇳China / direct |
+| rewrite.snippet | 精简版去广告重写：只留 20 个在用 App + 通用广告联盟的重写规则（238 条），源头 fmz200 + Repcz/Kelee | 👍Nice-Rewrite / 重写 |
 
 AI.list 已并入 Proxy.list，QX 里原来单独引用的那条 AI（💡AI / Outer）可以删了。Proxy.list 文件头有 `# FROM AI: N rules` 一行，标着这次合并进来多少条 AI 规则。
 
@@ -22,8 +23,16 @@ https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Proxy.list, tag=�
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/ChinaMax_No_IPv6.list, tag=🇨🇳China, force-policy=direct, update-interval=-1, opt-parser=true, enabled=true
 ```
 
-其余 filter_remote / rewrite_remote 不动。
+其余 filter_remote / rewrite_remote 不动。重写那行只换地址，其他不动：
+
+```ini
+https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/rewrite.snippet
+```
+
+YouTube（📺YouTube）和 Spotify（🎵Spotify）不在这个合集里，QX 里继续单独引用原来的两条。
 
 ## 更新
 
-每天北京时间 11:00 由 GitHub Actions 自动拉取各家上游（Repcz/Tool、ConnersHua/RuleGo、TG-Twilight/AWAvenue-Ads-Rule）最新版重建，有变化才提交。手动触发：Actions 页点 Run workflow。构建脚本：scripts/update_rules.py。
+每天北京时间 11:00 由 GitHub Actions 自动拉取各家上游（Repcz/Tool、ConnersHua/RuleGo、TG-Twilight/AWAvenue-Ads-Rule、fmz200/wool_scripts）最新版重建，有变化才提交。手动触发：Actions 页点 Run workflow。构建脚本：scripts/update_rules.py（分流）、scripts/update_rewrite.py（重写）。
+
+重写精简的原则：只留重写规则（`... url ...`），分流规则不在此文件；只留 20 个在用 App（12306、淘宝、京东、拼多多、闲鱼、大众点评、豆瓣、高德地图、彩云天气、航旅纵横、携程、华住会、酷安、钉钉、阿里云盘、中国联通、光大银行、招商银行、威锋、TruthSocial）+ 通用广告联盟（腾讯广告、快手联盟/优量汇/穿山甲）；Repcz/Kelee 的规则只在 fmz200 没覆盖到的接口上补充，同接口的直接跳过、不让两个脚本打架。原 fmz200 文件 7,521 行、730 个 App，精简后 340 行、238 条规则。
