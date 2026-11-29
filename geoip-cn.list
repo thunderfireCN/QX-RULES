@@ -1,0 +1,6 @@
+# GEOIP 兜底 - 原在 Lyn QX filter_local 第 82 行, 2026-11-29 搬进 ChinaMax
+# 原因: filter_local 先于远程分流匹配, GEOIP,CN 会把 IP 在大陆的苹果流量
+# (iCloud / Siri 等走大陆 CDN 节点时) 先截去直连, 远程 Proxy 规则抢不到.
+# 搬到 ChinaMax 末尾后, Advertising > Proxy > ChinaMax 的顺序不变,
+# Proxy 的域名规则先命中, 只有前面都没命中的大陆 IP 才走这条直连.
+GEOIP,CN
