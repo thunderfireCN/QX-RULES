@@ -6,7 +6,7 @@
 #   fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet
 #   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet
 # RULES: 只留重写规则（... url ...），分流规则不在此文件；YouTube / Spotify 不在此文件（QX 里单独引用）
-# UPDATED: 2026-11-29 06:19 UTC
+# UPDATED: 2026-11-29 06:33 UTC
 
 # > 12306
 # hostname = ad.12306.cn
@@ -152,15 +152,6 @@
 ^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js) url reject-img
 ^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3} url reject-img
 ^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= url reject-img
-
-# > 光大银行
-# hostname = mobile.cebbank.com, yghsh.cebbank.com
-^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList url reject-200
-
-# > 招商银行
-# hostname = webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com
-^https?:\/\/webappcfg\.paas\.cmbchina\.com\/v\d\/func\/getmarketconfig url reject-200
-^https?:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic url reject-dict
 
 # > 威锋
 # hostname = api.wfdata.club
@@ -338,3 +329,5 @@
 # hostname = mp.weixin.qq.com
 (?i)^https://mp\.weixin\.qq\.com/mp/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\? url reject-dict
 (?i)^https://mp\.weixin\.qq\.com/mp/relatedsearchword url reject-dict
+
+hostname = ad.12306.cn, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, dns.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, acs.m.goofish.com, g-acs.m.goofish.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.douban.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, api.coolapk.com, gw.alicdn.com, img.alicdn.com, api.alipan.com, member.alipan.com, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, api.wfdata.club, truthsocial.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, api-access.pangolin-sdk-toutiao.com, open.e.kuaishou.com, m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com, m.pinduoduo.net, heic.alicdn.com, 114.115.217.129, mobile.12306.cn, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, mp.weixin.qq.com
