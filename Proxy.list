@@ -1,15 +1,17 @@
 # NAME: Proxy
-# AUTHOR: thunderfireCN (merged from Repcz/Tool)
+# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 02:46:43 UTC
-# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool)
-# HOST: 111
-# HOST-KEYWORD: 47
-# HOST-SUFFIX: 18553
+# UPDATED: 2026-11-29 02:54:26 UTC
+# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo)
+# HOST: 135
+# HOST-KEYWORD: 51
+# HOST-SUFFIX: 18570
+# HOST-WILDCARD: 1
 # IP-CIDR: 428
 # IP6-CIDR: 96
 # USER-AGENT: 53
-# TOTAL: 19288
+# TOTAL: 19334
+# FROM AI: 77 rules (ConnersHua/RuleGo AI.list)
 
 HOST,api.avax.network,Proxy
 HOST,api.sprig.com,Proxy
@@ -19299,3 +19301,49 @@ IP-CIDR,54.242.0.0/15,Proxy
 IP-CIDR,69.171.235.0/16,Proxy
 IP-CIDR,75.126.150.0/16,Proxy
 IP-CIDR,91.108.0.0/16,Proxy
+HOST-SUFFIX,smoot.apple.com,Proxy
+HOST,apple-relay.apple.com,Proxy
+HOST,apple-relay.cloudflare.com,Proxy
+HOST,apple-relay.fastly-edge.com,Proxy
+HOST-SUFFIX,gateway.icloud.com,Proxy
+HOST,cp4.cloudflare.com,Proxy
+HOST,guzzoni.apple.com,Proxy
+HOST,gspe1-ssl.ls.apple.com,Proxy
+HOST-SUFFIX,apps.mzstatic.com,Proxy
+HOST-SUFFIX,claudemcpclient.com,Proxy
+HOST,anthropic.auth0.com,Proxy
+HOST,anthropic.com.cdn.cloudflare.net,Proxy
+HOST,anthropic-com.ghost.io,Proxy
+HOST,servd-anthropic-website.b-cdn.net,Proxy
+HOST-SUFFIX,livekit.cloud,Proxy
+HOST,api.statsig.com,Proxy
+HOST,api-iam.intercom.io,Proxy
+HOST,o33249.ingest.sentry.io,Proxy
+HOST,openaiapi-site.azureedge.net,Proxy
+HOST-KEYWORD,openaiapi,Proxy
+HOST-KEYWORD,openaicom,Proxy
+HOST-SUFFIX,openrouter.ai,Proxy
+HOST,gateway.ai.cloudflare.com,Proxy
+HOST-SUFFIX,cursor-cdn.com,Proxy
+HOST-SUFFIX,cursorapi.com,Proxy
+HOST-SUFFIX,zed.dev,Proxy
+HOST-SUFFIX,generativeai.google,Proxy
+HOST,alkalicore-pa.clients6.google.com,Proxy
+HOST,alkalimakersuite-pa.clients6.google.com,Proxy
+HOST,antigravity.google,Proxy
+HOST,antigravity-unleash.goog,Proxy
+HOST-SUFFIX,deepmind.google,Proxy
+HOST-SUFFIX,proactivebackend-pa.googleapis.com,Proxy
+HOST-SUFFIX,geller-pa.googleapis.com,Proxy
+HOST-SUFFIX,generativelanguage.googleapis.com,Proxy
+HOST-KEYWORD,notebooklm.google,Proxy
+HOST-KEYWORD,labs.google,Proxy
+HOST-SUFFIX,groq.com,Proxy
+HOST-WILDCARD,scontent-*.xx.fbcdn.net,Proxy
+HOST,graph.facebook.com,Proxy
+HOST,imagine.meta.com,Proxy
+HOST,copilot.microsoft.com,Proxy
+HOST,www.bing.com,Proxy
+HOST-SUFFIX,pplx.ai,Proxy
+HOST,pplx-res.cloudinary.com,Proxy
+HOST-SUFFIX,dola.com,Proxy
