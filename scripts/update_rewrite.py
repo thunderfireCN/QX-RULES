@@ -4,6 +4,7 @@
 Sources (fetched fresh on every run):
   - fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet (main)
   - Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet (complementary only)
+  - Reukix/ukix Script/Spotify.sgmodule (Spotify section)
 
 Rules of this build (first principles, most refined set):
   - Keep ONLY rewrite rules (lines containing " url ") for Lyn's apps
@@ -17,8 +18,14 @@ Rules of this build (first principles, most refined set):
     brokerages, and these rewrite rules only work over MITM'd HTTPS.
     They go into a SEPARATE file (rewrite-banks.snippet) instead,
     which he adopts at his own discretion.
-  - DROP YouTube / Spotify: they stay as separate QX rewrite entries
-    (ZenmoFeiShi Youtube.snippet, Reukix/ukix Spotify.sgmodule).
+  - DROP YouTube: it stays as a separate QX rewrite entry
+    (ZenmoFeiShi Youtube.snippet). Spotify used to be separate too
+    (Reukix/ukix Spotify.sgmodule), but the user asked on 2026-11-29
+    to merge it in: its [Rule] filter lines go to Advertising.list
+    (see update_rules.py), its [URL Rewrite] / [Map Local] / [Script]
+    rules go here, and its [Header Rewrite] rule is skipped (QX has
+    no header-del rewrite directive; the proto script still works on
+    every fresh config fetch).
   - Repcz/Kelee rules are added ONLY where they target an endpoint the
     fmz200 rules for the same app do not cover; same-endpoint rules
     are skipped to avoid two scripts fighting over one response.
@@ -62,6 +69,10 @@ FMZ_URL = (
 KELEE_BASE = (
     "https://raw.githubusercontent.com/Repcz/Tool/X/"
     "QuantumultX/Rewrite/Kelee/"
+)
+SPOTIFY_URL = (
+    "https://raw.githubusercontent.com/Reukix/ukix/main/"
+    "Script/Spotify.sgmodule"
 )
 
 # fmz200 sections to keep in the MAIN file: his apps + generic ad-SDK
@@ -148,6 +159,68 @@ def fetch(url):
 
 def is_rewrite_rule(line):
     return " url " in line
+
+
+def parse_spotify(text):
+    """Parse Reukix/ukix Spotify.sgmodule into QX rewrite rules.
+
+    Returns (hostname_comment, [QX rewrite rules]).
+    - [URL Rewrite] "^pattern - reject" -> "^pattern url reject"
+    - [Map Local] "^pattern data-type=... status-code=200 ..."
+      -> "^pattern url reject-200" (empty 200 body, same effect)
+    - [Script] "name = type=http-response,pattern=...,script-path=..."
+      -> "^pattern url script-response-body <url>"; the script URL is
+      normalized (drop "refs/heads/" and the "?v=" cache-buster) so it
+      always fetches the latest script from main. The module's
+      {{{Lyrics}}}/{{{Translate}}}/{{{TargetLanguage}}} arguments are
+      NOT carried over: the lyrics script defaults to Lyrics on,
+      Translate on, TargetLanguage zh-CN when no argument is passed,
+      which is exactly the module's own default.
+    - [Header Rewrite] is SKIPPED on purpose: it deletes the
+      if-none-match header so the config endpoints never answer 304,
+      but QX rewrite has no header-del directive; the proto script
+      still works on every fresh (non-304) config fetch.
+    - [Rule] is NOT read here: those are filter rules and belong to
+      Advertising.list (see update_rules.py).
+    """
+    section = None
+    host = ""
+    rules = []
+    for ln in text.splitlines():
+        s = ln.strip()
+        if s.startswith("["):
+            section = s
+            continue
+        if not s or s.startswith("#") or section is None:
+            continue
+        if section == "[MITM]":
+            if s.startswith("hostname"):
+                hosts = s.split("=", 1)[1].replace("%APPEND%", "")
+                hosts = [h.strip() for h in hosts.split(",") if h.strip()]
+                host = "# hostname = " + ", ".join(hosts)
+            continue
+        if section == "[URL Rewrite]":
+            if s.endswith(" - reject"):
+                rules.append(s[:-len(" - reject")] + " url reject")
+            continue
+        if section == "[Map Local]":
+            pat = s.split(" data-type=")[0]
+            rules.append(pat + " url reject-200")
+            continue
+        if section == "[Script]":
+            m = re.search(
+                r"pattern=(.+?),(?:requires-body|binary-body-mode"
+                r"|max-size|script-path|timeout|argument)=", s)
+            u = re.search(r"script-path=(https?://[^\s,]+)", s)
+            if not m or not u:
+                continue
+            url = u.group(1)
+            url = url.replace("/refs/heads/", "/").split("?")[0]
+            rules.append(
+                m.group(1) + " url script-response-body " + url)
+            continue
+        # [Rule] and [Header Rewrite] are deliberately ignored here.
+    return host, rules
 
 
 def parse_fmz(text):
@@ -320,8 +393,9 @@ def main():
         "#   fmz200/wool_scripts "
         "QuantumultX/rewrite/rewrite.snippet",
         "#   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet",
+        "#   Reukix/ukix Script/Spotify.sgmodule",
         "# RULES: 只留重写规则（... url ...），分流规则不在此文件；"
-        "YouTube / Spotify 不在此文件（QX 里单独引用）；"
+        "YouTube 不在此文件（QX 里单独引用）；"
         "银行、券商类 App 不在此文件（见 rewrite-banks.snippet）",
         "# UPDATED: " + updated,
         "",
@@ -344,6 +418,12 @@ def main():
         if not rules:
             continue
         main_sections.append((label, host, rules))
+
+    # Spotify (Reukix/ukix): URL rewrites + Map Local + scripts.
+    # Its [Rule] filter lines live in Advertising.list instead.
+    spot_host, spot_rules = parse_spotify(fetch(SPOTIFY_URL))
+    if spot_rules:
+        main_sections.append(("Spotify", spot_host, spot_rules))
 
     collector = HostCollector(exclude=BANK_HOST_MARKERS)
     main_body, main_total = build_file(
