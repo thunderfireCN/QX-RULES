@@ -1,0 +1,19 @@
+#!name=去广告重写（银行/券商·单独）
+#!desc=银行、券商类 App 的重写规则，单独成文件，自行酌情采用；启用它意味着对下列银行域名做 MITM
+#!author=thunderfireCN/QX-RULES
+# REPO: https://github.com/thunderfireCN/QX-RULES
+# SOURCES:
+#   fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet
+# RULES: 只留重写规则（... url ...）；银行、券商类 App 不进主文件，只在这里；用不用由你定
+# UPDATED: 2026-11-29 06:40 UTC
+
+# > 光大银行
+# hostname = mobile.cebbank.com, yghsh.cebbank.com
+^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList url reject-200
+
+# > 招商银行
+# hostname = webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com
+^https?:\/\/webappcfg\.paas\.cmbchina\.com\/v\d\/func\/getmarketconfig url reject-200
+^https?:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic url reject-dict
+
+hostname = mobile.cebbank.com, yghsh.cebbank.com, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com
