@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the pruned QX rewrite snippet for Lyn's apps.
+"""Build the pruned QX rewrite snippets for Lyn's apps.
 
 Sources (fetched fresh on every run):
   - fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet (main)
@@ -12,18 +12,13 @@ Rules of this build (first principles, most refined set):
     user-agent lines). The user said the filter lists are finished and
     must not be touched; this file carries rewrite rules only.
   - DROP sections for apps he does not use.
-  - DROP bank / brokerage apps entirely (光大银行, 招商银行):
-    the user forbids MITM on banks and brokerages, and these rewrite
-    rules only work over MITM'd HTTPS, so the rules go with them.
+  - DROP bank / brokerage apps from the MAIN file entirely
+    (光大银行, 招商银行): the user forbids MITM on banks and
+    brokerages, and these rewrite rules only work over MITM'd HTTPS.
+    They go into a SEPARATE file (rewrite-banks.snippet) instead,
+    which he adopts at his own discretion.
   - DROP YouTube / Spotify: they stay as separate QX rewrite entries
     (ZenmoFeiShi Youtube.snippet, Reukix/ukix Spotify.sgmodule).
-  - MITM: the fmz200 source carries ONE consolidated
-    "hostname = ..." line at its very end (line 7520) listing every
-    host its rules need; the per-section "# hostname" lines are only
-    comments. This build does the same for the kept sections only:
-    it collects the hostnames from the kept sections' comments,
-    dedupes them, and appends one "hostname = ..." line at the end
-    (banks/brokerages excluded, since their sections are dropped).
   - Repcz/Kelee rules are added ONLY where they target an endpoint the
     fmz200 rules for the same app do not cover; same-endpoint rules
     are skipped to avoid two scripts fighting over one response.
@@ -32,12 +27,20 @@ Rules of this build (first principles, most refined set):
     with fmz200, personal filter, mostly apps he does not use),
     WexinMiniPrograms (139 lines, cannot verify which mini-programs
     he uses).
+  - MITM: the fmz200 source carries ONE consolidated
+    "hostname = ..." line at its very end (line 7520) listing every
+    host its rules need; the per-section "# hostname" lines are only
+    comments. This build does the same for the kept sections only:
+    it collects the hostnames from the kept sections' comments AND
+    from the rewrite rules themselves (the comments miss a few hosts,
+    e.g. wmapi.meituan.com), dedupes them, and appends one
+    "hostname = ..." line at the end.
 
-Output: rewrite.snippet in the repo root, same plain format as the
-fmz200 source (header comments + "# > Section" + "# hostname" comments
-+ rewrite rules), so QX treats it exactly like the original.
+Outputs:
+  - rewrite.snippet (main file, no banks/brokerages)
+  - rewrite-banks.snippet (banks/brokerages only, opt-in)
 Idempotent: re-running with unchanged upstreams reports "unchanged"
-and does not rewrite the file (the UPDATED line is ignored in the
+and does not rewrite the files (the UPDATED line is ignored in the
 comparison).
 """
 
@@ -55,17 +58,22 @@ KELEE_BASE = (
     "QuantumultX/Rewrite/Kelee/"
 )
 
-# fmz200 sections to keep: his apps + generic ad-SDK sections.
-# (美团 / 云闪付 / Twitter / 广告联盟 / Waps have no rewrite rules at all,
-#  so they contribute nothing to a rewrite-only file.)
-# Banks / brokerages are EXCLUDED on purpose: no MITM on them.
+# fmz200 sections to keep in the MAIN file: his apps + generic ad-SDK
+# sections. (美团 / 云闪付 / Twitter / 广告联盟 / Waps have no ACTIVE
+# rewrite rules at all — 美团's rules live in "美团 & 美团外卖",
+# 云闪付's two rules are commented out in the source — so they
+# contribute nothing to a rewrite-only file.)
+# Banks / brokerages are EXCLUDED here on purpose: no MITM on them.
 KEEP_SECTIONS = [
     "12306", "淘宝", "京东", "拼多多", "闲鱼", "大众点评", "豆瓣",
     "高德地图", "彩云天气", "航旅纵横", "携程", "华住会", "酷安",
-    "钉钉", "阿里云盘", "中国联通",
+    "钉钉", "阿里云盘", "中国联通", "美团 & 美团外卖",
     "威锋", "TruthSocial",
     "腾讯广告", "快手联盟,优量汇,穿山甲「广告联盟」",
 ]
+
+# Bank / brokerage sections: separate opt-in file, NOT in the main one.
+BANK_SECTIONS = ["光大银行", "招商银行"]
 
 # Kelee files to merge. mode:
 #   "all"     -> include every rewrite rule in the file
@@ -109,6 +117,7 @@ KELEE = [
 ]
 
 OUT_PATH = "rewrite.snippet"
+BANKS_OUT_PATH = "rewrite-banks.snippet"
 
 
 def fetch(url):
@@ -174,48 +183,120 @@ def hosts_from_comment(comment):
     return [h.strip() for h in text.split(",") if h.strip()]
 
 
+def hosts_from_rules(rules):
+    """Extract MITM hostnames from rewrite-rule URL regexes.
+
+    Rules look like: ^https?:\\/\\/wmapi\\.meituan\\.com\\/api\\/... url ...
+    Unescape \\/ -> / and \\. -> ., then take the host after :// up
+    to the next /, expanding (a|b) alternations. Only hosts made of
+    [A-Za-z0-9.*-] are kept (wildcards allowed). The per-section
+    '# hostname' comments miss a few hosts (e.g. wmapi.meituan.com),
+    so the rules themselves are the second source of truth.
+    """
+    out = set()
+    for r in rules:
+        t = r.replace("\\/", "/")
+        # host 在 :// 之后（规则写的是 https?://，? 是正则量词不是字面字符）
+        m = re.search(r"://([^/]+)", t)
+        if not m:
+            continue
+        h = m.group(1).replace("\\.", ".")
+        mm = re.match(r"^(.*)\(([^)]+)\)(.*)$", h)
+        if mm:
+            for alt in mm.group(2).split("|"):
+                cand = mm.group(1) + alt + mm.group(3)
+                if re.fullmatch(r"[A-Za-z0-9.*-]+", cand):
+                    out.add(cand)
+            continue
+        if re.fullmatch(r"[A-Za-z0-9.*-]+", h):
+            out.add(h)
+    return sorted(out)
+
+
+class HostCollector:
+    """Collect MITM hosts (ordered, deduped) from comments and rules."""
+
+    def __init__(self):
+        self.hosts = []
+        self.seen = set()
+
+    def add_comment(self, comment):
+        for h in hosts_from_comment(comment):
+            self._add(h)
+
+    def add_rules(self, rules):
+        for h in hosts_from_rules(rules):
+            self._add(h)
+
+    def _add(self, h):
+        if h not in self.seen:
+            self.seen.add(h)
+            self.hosts.append(h)
+
+
+def build_file(header_lines, sections, collector):
+    """sections: list of (label, hostname_comment, rules)."""
+    out = list(header_lines)
+    total = 0
+    for label, host, rules in sections:
+        if not rules:
+            continue
+        collector.add_comment(host)
+        collector.add_rules(rules)
+        out.append(f"# > {label}")
+        if host:
+            out.append(host)
+        out.extend(rules)
+        out.append("")
+        total += len(rules)
+    out.append("hostname = " + ", ".join(collector.hosts))
+    return "\n".join(out), total
+
+
+def write_if_changed(path, body):
+    def strip_updated(text):
+        return "\n".join(
+            ln for ln in text.splitlines()
+            if not ln.startswith("# UPDATED:"))
+
+    try:
+        old = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        old = None
+    if old is not None and strip_updated(old) == strip_updated(body):
+        return False
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(body)
+    return True
+
+
 def main():
     fmz = parse_fmz(fetch(FMZ_URL))
+    updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    out = []
-    out.append("#!name=去广告重写（精简版）")
-    out.append("#!desc=只保留在用 App + 通用规则的重写规则；"
-               "源自 fmz200/wool_scripts 与 Repcz/Tool（Kelee），每日自动同步")
-    out.append("#!author=thunderfireCN/QX-RULES")
-    out.append("# REPO: https://github.com/thunderfireCN/QX-RULES")
-    out.append("# SOURCES:")
-    out.append("#   fmz200/wool_scripts "
-               "QuantumultX/rewrite/rewrite.snippet")
-    out.append("#   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet")
-    out.append("# RULES: 只留重写规则（... url ...），分流规则不在此文件；"
-               "YouTube / Spotify 不在此文件（QX 里单独引用）")
-    out.append("# UPDATED: " +
-               datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
-    out.append("")
-
-    total = 0
-    kept_sections = []
-    mitm_hosts = []
-    seen_hosts = set()
-
-    def add_hosts(comment):
-        for h in hosts_from_comment(comment):
-            if h not in seen_hosts:
-                seen_hosts.add(h)
-                mitm_hosts.append(h)
-
+    # ---- main file ----
+    main_header = [
+        "#!name=去广告重写（精简版）",
+        "#!desc=只保留在用 App + 通用规则的重写规则；"
+        "源自 fmz200/wool_scripts 与 Repcz/Tool（Kelee），每日自动同步",
+        "#!author=thunderfireCN/QX-RULES",
+        "# REPO: https://github.com/thunderfireCN/QX-RULES",
+        "# SOURCES:",
+        "#   fmz200/wool_scripts "
+        "QuantumultX/rewrite/rewrite.snippet",
+        "#   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet",
+        "# RULES: 只留重写规则（... url ...），分流规则不在此文件；"
+        "YouTube / Spotify 不在此文件（QX 里单独引用）；"
+        "银行、券商类 App 不在此文件（见 rewrite-banks.snippet）",
+        "# UPDATED: " + updated,
+        "",
+    ]
+    main_sections = []
     for sec in KEEP_SECTIONS:
         entry = fmz.get(sec)
         if not entry or not entry["rules"]:
             continue
-        kept_sections.append(sec)
-        add_hosts(entry["hostname"])
-        out.append(f"# > {sec}")
-        if entry["hostname"]:
-            out.append(entry["hostname"])
-        out.extend(entry["rules"])
-        out.append("")
-        total += len(entry["rules"])
+        main_sections.append((sec, entry["hostname"], entry["rules"]))
 
     for fname, label, mode, words in KELEE:
         host, rules = parse_kelee(fetch(KELEE_BASE + fname))
@@ -227,40 +308,46 @@ def main():
                      if any(w in r for w in words)]
         if not rules:
             continue
-        kept_sections.append(label)
-        add_hosts(host)
-        out.append(f"# > {label}")
-        if host:
-            out.append(host)
-        out.extend(rules)
-        out.append("")
-        total += len(rules)
+        main_sections.append((label, host, rules))
 
-    # MITM, same as the fmz200 source: one consolidated hostname line
-    # at the very end, listing every host the kept rules need.
-    out.append("hostname = " + ", ".join(mitm_hosts))
+    collector = HostCollector()
+    main_body, main_total = build_file(main_header, main_sections, collector)
+    main_changed = write_if_changed(OUT_PATH, main_body)
+    print(f"{OUT_PATH}: {'written' if main_changed else 'unchanged'} "
+          f"({main_total} rewrite rules, "
+          f"{len([s for s in main_sections if s[2]])} sections, "
+          f"{len(collector.hosts)} MITM hosts)")
 
-    body = "\n".join(out)
-    try:
-        old = open(OUT_PATH, encoding="utf-8").read()
-    except FileNotFoundError:
-        old = None
+    # ---- banks / brokerages file (opt-in, separate) ----
+    banks_header = [
+        "#!name=去广告重写（银行/券商·单独）",
+        "#!desc=银行、券商类 App 的重写规则，单独成文件，自行酌情采用；"
+        "启用它意味着对下列银行域名做 MITM",
+        "#!author=thunderfireCN/QX-RULES",
+        "# REPO: https://github.com/thunderfireCN/QX-RULES",
+        "# SOURCES:",
+        "#   fmz200/wool_scripts "
+        "QuantumultX/rewrite/rewrite.snippet",
+        "# RULES: 只留重写规则（... url ...）；银行、券商类 App 不进主文件，"
+        "只在这里；用不用由你定",
+        "# UPDATED: " + updated,
+        "",
+    ]
+    banks_sections = []
+    for sec in BANK_SECTIONS:
+        entry = fmz.get(sec)
+        if not entry or not entry["rules"]:
+            continue
+        banks_sections.append((sec, entry["hostname"], entry["rules"]))
 
-    def strip_updated(text):
-        return "\n".join(
-            ln for ln in text.splitlines()
-            if not ln.startswith("# UPDATED:"))
-
-    if old is not None and strip_updated(old) == strip_updated(body):
-        print(f"rewrite.snippet unchanged "
-              f"({total} rewrite rules, {len(kept_sections)} sections, "
-              f"{len(mitm_hosts)} MITM hosts)")
-        return 0
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        f.write(body)
-    print(f"rewrite.snippet written "
-          f"({total} rewrite rules, {len(kept_sections)} sections, "
-          f"{len(mitm_hosts)} MITM hosts)")
+    banks_collector = HostCollector()
+    banks_body, banks_total = build_file(
+        banks_header, banks_sections, banks_collector)
+    banks_changed = write_if_changed(BANKS_OUT_PATH, banks_body)
+    print(f"{BANKS_OUT_PATH}: {'written' if banks_changed else 'unchanged'} "
+          f"({banks_total} rewrite rules, "
+          f"{len([s for s in banks_sections if s[2]])} sections, "
+          f"{len(banks_collector.hosts)} MITM hosts)")
     return 0
 
 
