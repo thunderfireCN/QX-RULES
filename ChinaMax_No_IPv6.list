@@ -1,27 +1,34 @@
 # NAME: ChinaMax
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 15:34:05 UTC
+# UPDATED: 2026-11-29 15:36:45 UTC
 # SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool); Apple-local (thunderfireCN/QX-RULES)
-# HOST: 25
+# HOST: 34
 # HOST-KEYWORD: 1
-# HOST-SUFFIX: 12800
+# HOST-SUFFIX: 12801
 # IP-ASN: 5076
 # IP-CIDR: 3916
 # USER-AGENT: 10
-# TOTAL: 21828
-# FROM Apple-local: 28 rules (thunderfireCN/QX-RULES apple-direct.list)
+# TOTAL: 21838
+# FROM Apple-local: 38 rules (thunderfireCN/QX-RULES apple-direct.list)
 
 HOST,adcdownload.apple.com,ChinaMax
+HOST,app-site-association.cdn-apple.com,ChinaMax
+HOST,apple-tv-plus-press.apple.com,ChinaMax
 HOST,certs.apple.com,ChinaMax
 HOST,communities.apple.com,ChinaMax
 HOST,configuration.apple.com,ChinaMax
 HOST,crl.apple.com,ChinaMax
+HOST,devimages-cdn.apple.com,ChinaMax
+HOST,devstreaming-cdn.apple.com,ChinaMax
 HOST,discussionschinese.apple.com,ChinaMax
 HOST,docs-assets.developer.apple.com,ChinaMax
 HOST,download.developer.apple.com,ChinaMax
+HOST,km.support.apple.com,ChinaMax
 HOST,lf16-effectcdn.byteeffecttos-g.com,ChinaMax
 HOST,lf16-pkgcdn.pitaya-clientai.com,ChinaMax
+HOST,mensura.cdn-apple.com,ChinaMax
+HOST,ml.cdn-apple.com,ChinaMax
 HOST,news-assets.apple.com,ChinaMax
 HOST,news-client.apple.com,ChinaMax
 HOST,news-edge.apple.com,ChinaMax
@@ -29,8 +36,10 @@ HOST,news-events.apple.com,ChinaMax
 HOST,ocsp.apple.com,ChinaMax
 HOST,ocsp2.apple.com,ChinaMax
 HOST,oscdn.apple.com,ChinaMax
+HOST,podcasts.apple.com,ChinaMax
 HOST,publicassets.cdn-apple.com,ChinaMax
 HOST,store.apple.com,ChinaMax
+HOST,store.storeimages.cdn-apple.com,ChinaMax
 HOST,support.apple.com,ChinaMax
 HOST,trae-api-sg.mchost.guru,ChinaMax
 HOST,weather-map.apple.com,ChinaMax
@@ -7699,6 +7708,7 @@ HOST-SUFFIX,oracle-tencent.org,ChinaMax
 HOST-SUFFIX,orange-ci.net,ChinaMax
 HOST-SUFFIX,oray.com,ChinaMax
 HOST-SUFFIX,oray.net,ChinaMax
+HOST-SUFFIX,origin-apple.com,ChinaMax
 HOST-SUFFIX,originpic.com,ChinaMax
 HOST-SUFFIX,ortc.cc,ChinaMax
 HOST-SUFFIX,orvaegao.com,ChinaMax

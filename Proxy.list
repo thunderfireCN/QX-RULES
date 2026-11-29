@@ -1,21 +1,22 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 15:34:02 UTC
+# UPDATED: 2026-11-29 15:36:41 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); Apple-local, IBKR-local (thunderfireCN/QX-RULES)
-# HOST: 56
+# HOST: 91
 # HOST-KEYWORD: 49
 # HOST-SUFFIX: 13451
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13893
+# TOTAL: 13928
 # FROM AI: 23 rules (ConnersHua/RuleGo AI.list)
-# FROM Apple-local: 31 rules (thunderfireCN/QX-RULES apple-proxy.list)
+# FROM Apple-local: 66 rules (thunderfireCN/QX-RULES apple-proxy.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
+HOST,api.smoot.apple.cn,Proxy
 HOST,api.sprig.com,Proxy
 HOST,api.statsig.com,Proxy
 HOST,api.together.xyz,Proxy
@@ -29,13 +30,25 @@ HOST,cache.video.iqiyi.com,Proxy
 HOST,cbsi.live.ott.irdeto.com,Proxy
 HOST,cbsplaylistserver.aws.syncbak.com,Proxy
 HOST,cbsservice.aws.syncbak.com,Proxy
+HOST,cds.apple.com,Proxy
+HOST,cdsassets.apple.com,Proxy
 HOST,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,Proxy
+HOST,cl1.apple.com,Proxy
+HOST,cl2-cn.apple.com,Proxy
+HOST,cl2.apple.com,Proxy
+HOST,cl3.apple.com,Proxy
+HOST,cl4-cn.apple.com,Proxy
+HOST,cl4.apple.com,Proxy
+HOST,cl5.apple.com,Proxy
 HOST,client-api.itunes.apple.com,Proxy
 HOST,clientflow.apple.com,Proxy
 HOST,cn-smp-paymentservices.apple.com,Proxy
 HOST,community.oneplus.com,Proxy
+HOST,cstat.apple.com,Proxy
 HOST,dejavu.apple.com,Proxy
 HOST,developer.apple.com,Proxy
+HOST,experiments.apple.com,Proxy
+HOST,fides-pol.apple.com,Proxy
 HOST,gs-loc-cn.apple.com,Proxy
 HOST,gs-loc.apple.com,Proxy
 HOST,guzzoni.apple.com,Proxy
@@ -46,6 +59,14 @@ HOST,hls.itunes.apple.com,Proxy
 HOST,http-inputs-notion.splunkcloud.com,Proxy
 HOST,idmsa.apple.com,Proxy
 HOST,inappcheck.itunes.apple.com,Proxy
+HOST,init-kt.apple.com,Proxy
+HOST,init-p01md.apple.com,Proxy
+HOST,init-p01st.push.apple.com,Proxy
+HOST,init-s01st.push.apple.com,Proxy
+HOST,init.ess.apple.com,Proxy
+HOST,init.gc.apple.com,Proxy
+HOST,ipcdn.apple.com,Proxy
+HOST,iphone-ld.apple.com,Proxy
 HOST,itunesconnect.apple.com,Proxy
 HOST,l-0005.dc-msedge.net,Proxy
 HOST,l-0005.l-msedge.net,Proxy
@@ -55,17 +76,31 @@ HOST,lookup-api.apple.com,Proxy
 HOST,maps.apple.com,Proxy
 HOST,np-edge.itunes.apple.com,Proxy
 HOST,ocvideo.apple.com,Proxy
+HOST,pancake.apple.com,Proxy
+HOST,pba0.apple.com,Proxy
 HOST,play-edge.itunes.apple.com,Proxy
 HOST,pplx-res.cloudinary.com,Proxy
 HOST,ropes.apple.com,Proxy
 HOST,sequoia.apple.com,Proxy
 HOST,sessions.bugsnag.com,Proxy
+HOST,sh-pod1-smp-device.apple.com,Proxy
+HOST,sh-pod2-smp-device.apple.com,Proxy
+HOST,sh-pod3-smp-device.apple.com,Proxy
+HOST,shazam-insights.cdn-apple.com,Proxy
+HOST,smp-device-content.apple.com,Proxy
+HOST,static.gc.apple.com,Proxy
 HOST,stocks-sparkline.apple.com,Proxy
 HOST,store.ui.com.cn,Proxy
+HOST,swallow.apple.com,Proxy
+HOST,sylvan.apple.com,Proxy
 HOST,testflight.apple.com,Proxy
+HOST,tj-pod1-smp-device.apple.com,Proxy
+HOST,tj-pod2-smp-device.apple.com,Proxy
+HOST,tj-pod3-smp-device.apple.com,Proxy
 HOST,tubi.tv,Proxy
 HOST,tubitv.com,Proxy
 HOST,uts-api.itunes.apple.com,Proxy
+HOST,valid.apple.com,Proxy
 HOST,vudu.com,Proxy
 HOST,weather-data.apple.com,Proxy
 HOST,weatherkit.apple.com,Proxy
