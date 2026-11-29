@@ -1,18 +1,18 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 15:10:42 UTC
+# UPDATED: 2026-11-29 15:34:02 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); Apple-local, IBKR-local (thunderfireCN/QX-RULES)
-# HOST: 42
-# HOST-KEYWORD: 48
-# HOST-SUFFIX: 13447
+# HOST: 56
+# HOST-KEYWORD: 49
+# HOST-SUFFIX: 13451
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13874
-# FROM AI: 24 rules (ConnersHua/RuleGo AI.list)
-# FROM Apple-local: 11 rules (thunderfireCN/QX-RULES apple-proxy.list)
+# TOTAL: 13893
+# FROM AI: 23 rules (ConnersHua/RuleGo AI.list)
+# FROM Apple-local: 31 rules (thunderfireCN/QX-RULES apple-proxy.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
@@ -22,6 +22,7 @@ HOST,api.together.xyz,Proxy
 HOST,apm-misaka.biliapi.net,Proxy
 HOST,apple-relay.apple.com,Proxy
 HOST,appleid.apple.com,Proxy
+HOST,appleid.cdn-apple.com,Proxy
 HOST,athome.fandango.com,Proxy
 HOST,bbc.mp-pxcdn.com,Proxy
 HOST,cache.video.iqiyi.com,Proxy
@@ -29,9 +30,14 @@ HOST,cbsi.live.ott.irdeto.com,Proxy
 HOST,cbsplaylistserver.aws.syncbak.com,Proxy
 HOST,cbsservice.aws.syncbak.com,Proxy
 HOST,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,Proxy
+HOST,client-api.itunes.apple.com,Proxy
+HOST,clientflow.apple.com,Proxy
+HOST,cn-smp-paymentservices.apple.com,Proxy
 HOST,community.oneplus.com,Proxy
 HOST,dejavu.apple.com,Proxy
-HOST,gspe1-ssl.ls.apple.com,Proxy
+HOST,developer.apple.com,Proxy
+HOST,gs-loc-cn.apple.com,Proxy
+HOST,gs-loc.apple.com,Proxy
 HOST,guzzoni.apple.com,Proxy
 HOST,hbolb.onwardsmg.com,Proxy
 HOST,hbounify-prod.evergent.com,Proxy
@@ -39,10 +45,14 @@ HOST,hls-amt.itunes.apple.com,Proxy
 HOST,hls.itunes.apple.com,Proxy
 HOST,http-inputs-notion.splunkcloud.com,Proxy
 HOST,idmsa.apple.com,Proxy
+HOST,inappcheck.itunes.apple.com,Proxy
+HOST,itunesconnect.apple.com,Proxy
 HOST,l-0005.dc-msedge.net,Proxy
 HOST,l-0005.l-msedge.net,Proxy
 HOST,licdn.cn.cdn20.com,Proxy
 HOST,linear.tv.apple.com,Proxy
+HOST,lookup-api.apple.com,Proxy
+HOST,maps.apple.com,Proxy
 HOST,np-edge.itunes.apple.com,Proxy
 HOST,ocvideo.apple.com,Proxy
 HOST,play-edge.itunes.apple.com,Proxy
@@ -50,17 +60,22 @@ HOST,pplx-res.cloudinary.com,Proxy
 HOST,ropes.apple.com,Proxy
 HOST,sequoia.apple.com,Proxy
 HOST,sessions.bugsnag.com,Proxy
+HOST,stocks-sparkline.apple.com,Proxy
 HOST,store.ui.com.cn,Proxy
+HOST,testflight.apple.com,Proxy
 HOST,tubi.tv,Proxy
 HOST,tubitv.com,Proxy
 HOST,uts-api.itunes.apple.com,Proxy
 HOST,vudu.com,Proxy
+HOST,weather-data.apple.com,Proxy
+HOST,weatherkit.apple.com,Proxy
 HOST,www.tubi.tv,Proxy
 HOST,www.tubitv.com,Proxy
 HOST-KEYWORD,-tiktokcdn-com,Proxy
 HOST-KEYWORD,1drv,Proxy
 HOST-KEYWORD,1e100,Proxy
 HOST-KEYWORD,abema,Proxy
+HOST-KEYWORD,amp-api,Proxy
 HOST-KEYWORD,anthropic,Proxy
 HOST-KEYWORD,antigravity,Proxy
 HOST-KEYWORD,apiproxy-device-prod-nlb-,Proxy
@@ -1098,6 +1113,8 @@ HOST-SUFFIX,appdynamics.com,Proxy
 HOST-SUFFIX,appdynamics.info,Proxy
 HOST-SUFFIX,appdynamics.org,Proxy
 HOST-SUFFIX,apple-cloudkit.com,Proxy
+HOST-SUFFIX,apple-dns.net,Proxy
+HOST-SUFFIX,apple-mapkit.com,Proxy
 HOST-SUFFIX,applemusic.com,Proxy
 HOST-SUFFIX,approvedusedbmw.com,Proxy
 HOST-SUFFIX,approveit.today,Proxy
@@ -7277,6 +7294,8 @@ HOST-SUFFIX,lpsnmedia.net,Proxy
 HOST-SUFFIX,lqh0bon3.xyz,Proxy
 HOST-SUFFIX,lrfz.com,Proxy
 HOST-SUFFIX,lrip.org,Proxy
+HOST-SUFFIX,ls-apple.com,Proxy
+HOST-SUFFIX,ls.apple.com,Proxy
 HOST-SUFFIX,lsawards.com,Proxy
 HOST-SUFFIX,lsforum.net,Proxy
 HOST-SUFFIX,lsj2.shop,Proxy
