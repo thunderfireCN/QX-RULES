@@ -1,6 +1,6 @@
 # QX-RULES
 
-自用的 Quantumult X 分流规则库：3 个分流列表 + 1 个精简重写，源头是 Repcz/Tool、fmz200/wool_scripts，每天自动同步更新。合并去重之后，还会去掉被其它规则完全覆盖的冗余规则（子域名被父后缀覆盖、被关键词覆盖、IP 被更大网段覆盖），拦截范围不变，只留最精炼的集合。
+自用的 Quantumult X 分流规则库：3 个分流列表 + 1 个精简重写，源头是 Repcz/Tool、fmz200/wool_scripts，每 48 小时自动同步更新。合并去重之后，还会去掉被其它规则完全覆盖的冗余规则（子域名被父后缀覆盖、被关键词覆盖、IP 被更大网段覆盖），拦截范围不变，只留最精炼的集合。
 
 ## 文件
 
@@ -34,6 +34,6 @@ YouTube（📺YouTube）和 Spotify（🎵Spotify）不在这个合集里，QX �
 
 ## 更新
 
-每天北京时间 11:00 由 GitHub Actions 自动拉取各家上游（Repcz/Tool、ConnersHua/RuleGo、TG-Twilight/AWAvenue-Ads-Rule、fmz200/wool_scripts）最新版重建，有变化才提交。手动触发：Actions 页点 Run workflow。构建脚本：scripts/update_rules.py（分流）、scripts/update_rewrite.py（重写）。
+每 48 小时（隔天北京时间 11:00）由 GitHub Actions 自动拉取各家上游（Repcz/Tool、ConnersHua/RuleGo、TG-Twilight/AWAvenue-Ads-Rule、fmz200/wool_scripts）最新版重建，有变化才提交。手动触发：Actions 页点 Run workflow。构建脚本：scripts/update_rules.py（分流）、scripts/update_rewrite.py（重写）。
 
 重写精简的原则：只留重写规则（`... url ...`），分流规则不在此文件；只留 19 个在用 App（12306、淘宝、京东、拼多多、闲鱼、大众点评、豆瓣、高德地图、彩云天气、航旅纵横、携程、华住会、酷安、钉钉、阿里云盘、中国联通、美团、威锋、TruthSocial）+ 通用广告联盟（腾讯广告、快手联盟/优量汇/穿山甲）+ 微信公众号、微信小程序；Repcz/Kelee 的规则只在 fmz200 没覆盖到的接口上补充，同接口的直接跳过、不让两个脚本打架。微信小程序是他 2026-11-29 亲定加进来的（133 条，135 条里扣掉 2 条银行规则：交通银行信用卡、招商银行——银行不进主文件，招商那条已在 rewrite-banks.snippet 里）。原 fmz200 文件 7,521 行、730 个 App，精简后 478 行、375 条规则、31 个分区。MITM：文件末尾有一条 `hostname = ...` 行（176 个主机，只覆盖留下的 App），主机名一半取自各节的 `# hostname` 注释、一半从重写规则本身提取（注释漏了几个，比如 wmapi.meituan.com），和原 fmz200 文件末尾那条的写法一致；银行、券商类 App 不进这个文件（光大银行、招商银行已挪到 rewrite-banks.snippet 单独放），不做 MITM。银行合集 rewrite-banks.snippet 只有他两个银行的规则（光大 1 条、招商 2 条），用不用由他定，启用就意味着对那 4 个银行域名做 MITM。
