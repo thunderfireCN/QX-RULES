@@ -1,0 +1,7 @@
+# Apple 本地规则 - direct
+# 来源: Lyn QX filter_local # Apple 段 (2026-11-29)
+# 并入 ChinaMax_No_IPv6.list, QX 里 tag=China, force-policy=direct
+# App Store 下载专用: 公开内容, 无账号信息, 走国内 CDN 最快
+HOST,iosapps.itunes.apple.com
+HOST-SUFFIX,mzstatic.com
+HOST-SUFFIX,aaplimg.com
