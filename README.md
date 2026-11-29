@@ -9,7 +9,7 @@
 | Advertising.list | Repcz 五个去广告列表 + ConnersHua Tracking / Advertising + AWAvenue 合并去重 | ⛔BlackMatrix-Ads / reject |
 | Proxy.list | Repcz Proxy + ProxyMedia + ProxyGFW + ConnersHua AI.list 合并 | 🌐Proxy / Outer |
 | ChinaMax_No_IPv6.list | ChinaDomain + ChinaIP + ChinaASN 合并，不含 IPv6 | 🇨🇳China / direct |
-| rewrite.snippet | 精简版去广告重写：只留 19 个在用 App + 通用广告联盟的重写规则（375 条），文件末尾带一条 MITM hostname 行（176 个主机，银行/券商已排除），源头 fmz200 + Repcz/Kelee | 👍Nice-Rewrite / 重写 |
+| rewrite.snippet | 精简版去广告重写：只留 19 个在用 App + 通用广告联盟 + Spotify 的重写规则（386 条），文件末尾带一条 MITM hostname 行（179 个主机，银行/券商已排除），源头 fmz200 + Repcz/Kelee + Reukix/ukix | 👍Nice-Rewrite / 重写 |
 | rewrite-banks.snippet | 银行、券商类 App 的重写规则，单独成文件（3 条：光大银行 1、招商银行 2），自行酌情采用；启用它意味着对这 4 个银行域名做 MITM | 另建一条 rewrite_remote，自定 tag |
 
 AI.list 已并入 Proxy.list，QX 里原来单独引用的那条 AI（💡AI / Outer）可以删了。Proxy.list 文件头有 `# FROM AI: N rules` 一行，标着这次合并进来多少条 AI 规则。
@@ -30,10 +30,10 @@ https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/ChinaMax_No_IPv6.l
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/rewrite.snippet
 ```
 
-YouTube（📺YouTube）和 Spotify（🎵Spotify）不在这个合集里，QX 里继续单独引用原来的两条。
+YouTube（📺YouTube）不在这个合集里，QX 里继续单独引用原来那条。Spotify（🎵Spotify）已于 2026-11-29 并进合集：分流规则（禁 QUIC + aet.spotify.com）进了 Advertising.list，重写规则（3 条 URL 拦截 + 1 条 Map Local + 7 条脚本）进了 rewrite.snippet 的 Spotify 分区，QX 里原来那条单独的 Spotify 可以删了。
 
 ## 更新
 
-每 48 小时（隔天早上 7:00 北京时间）由 GitHub Actions 自动拉取各家上游（Repcz/Tool、ConnersHua/RuleGo、TG-Twilight/AWAvenue-Ads-Rule、fmz200/wool_scripts）最新版重建，有变化才提交。手动触发：Actions 页点 Run workflow。构建脚本：scripts/update_rules.py（分流）、scripts/update_rewrite.py（重写）。
+每 48 小时（隔天早上 7:00 北京时间）由 GitHub Actions 自动拉取各家上游（Repcz/Tool、ConnersHua/RuleGo、TG-Twilight/AWAvenue-Ads-Rule、fmz200/wool_scripts、Reukix/ukix）最新版重建，有变化才提交。手动触发：Actions 页点 Run workflow。构建脚本：scripts/update_rules.py（分流）、scripts/update_rewrite.py（重写）。
 
-重写精简的原则：只留重写规则（`... url ...`），分流规则不在此文件；只留 19 个在用 App（12306、淘宝、京东、拼多多、闲鱼、大众点评、豆瓣、高德地图、彩云天气、航旅纵横、携程、华住会、酷安、钉钉、阿里云盘、中国联通、美团、威锋、TruthSocial）+ 通用广告联盟（腾讯广告、快手联盟/优量汇/穿山甲）+ 微信公众号、微信小程序；Repcz/Kelee 的规则只在 fmz200 没覆盖到的接口上补充，同接口的直接跳过、不让两个脚本打架。微信小程序是他 2026-11-29 亲定加进来的（133 条，135 条里扣掉 2 条银行规则：交通银行信用卡、招商银行——银行不进主文件，招商那条已在 rewrite-banks.snippet 里）。原 fmz200 文件 7,521 行、730 个 App，精简后 478 行、375 条规则、31 个分区。MITM：文件末尾有一条 `hostname = ...` 行（176 个主机，只覆盖留下的 App），主机名一半取自各节的 `# hostname` 注释、一半从重写规则本身提取（注释漏了几个，比如 wmapi.meituan.com），和原 fmz200 文件末尾那条的写法一致；银行、券商类 App 不进这个文件（光大银行、招商银行已挪到 rewrite-banks.snippet 单独放），不做 MITM。银行合集 rewrite-banks.snippet 只有他两个银行的规则（光大 1 条、招商 2 条），用不用由他定，启用就意味着对那 4 个银行域名做 MITM。
+重写精简的原则：只留重写规则（`... url ...`），分流规则不在此文件；只留 19 个在用 App（12306、淘宝、京东、拼多多、闲鱼、大众点评、豆瓣、高德地图、彩云天气、航旅纵横、携程、华住会、酷安、钉钉、阿里云盘、中国联通、美团、威锋、TruthSocial）+ 通用广告联盟（腾讯广告、快手联盟/优量汇/穿山甲）+ 微信公众号、微信小程序 + Spotify；Repcz/Kelee 的规则只在 fmz200 没覆盖到的接口上补充，同接口的直接跳过、不让两个脚本打架。微信小程序是他 2026-11-29 亲定加进来的（133 条，135 条里扣掉 2 条银行规则：交通银行信用卡、招商银行——银行不进主文件，招商那条已在 rewrite-banks.snippet 里）。Spotify 是他 2026-11-29 亲定并进来的（11 条：3 条 URL 拦截 + 1 条 Map Local + 7 条脚本，源头 Reukix/ukix Spotify.sgmodule；[Header Rewrite] 那条去 if-none-match 的没法并，QX 重写没有 header-del 这种写法；分流那 2 条进了 Advertising.list）。原 fmz200 文件 7,521 行、730 个 App，精简后 493 行、386 条规则、32 个分区。MITM：文件末尾有一条 `hostname = ...` 行（179 个主机，只覆盖留下的 App），主机名一半取自各节的 `# hostname` 注释、一半从重写规则本身提取（注释漏了几个，比如 wmapi.meituan.com），和原 fmz200 文件末尾那条的写法一致；银行、券商类 App 不进这个文件（光大银行、招商银行已挪到 rewrite-banks.snippet 单独放），不做 MITM。银行合集 rewrite-banks.snippet 只有他两个银行的规则（光大 1 条、招商 2 条），用不用由他定，启用就意味着对那 4 个银行域名做 MITM。
