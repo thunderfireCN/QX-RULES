@@ -92,6 +92,21 @@ KEEP_SECTIONS = [
 # Bank / brokerage sections: separate opt-in file, NOT in the main one.
 BANK_SECTIONS = ["光大银行", "招商银行"]
 
+# Static LOCAL rules: Lyn's own [rewrite_local] entries that live in
+# his QX config, merged here so they are managed in one place (he can
+# delete them from the local config once they are in this file).
+# Each entry is (section label, "# hostname = ..." comment, [rules]).
+# The MITM hosts here are exactly the ones from his config — do not
+# add more without asking (e.g. the Google rule below matches
+# google.cn / www.google.cn / g.cn / www.g.cn, but his MITM only
+# lists www.google.cn, and that is what he uses).
+LOCAL_SECTIONS = [
+    ("Google",
+     "# hostname = www.google.cn",
+     ["^https?:\\/\\/(www\\.)?(g|google)\\.cn url 302 "
+      "https://www.google.com"]),
+]
+
 # Kelee files to merge. mode:
 #   "all"     -> include every rewrite rule in the file
 #   "exclude" -> include all except rules containing any of the substrings
@@ -424,6 +439,10 @@ def main():
     spot_host, spot_rules = parse_spotify(fetch(SPOTIFY_URL))
     if spot_rules:
         main_sections.append(("Spotify", spot_host, spot_rules))
+
+    # Lyn's own local rules (from his QX [rewrite_local]).
+    for label, host, rules in LOCAL_SECTIONS:
+        main_sections.append((label, host, rules))
 
     collector = HostCollector(exclude=BANK_HOST_MARKERS)
     main_body, main_total = build_file(
