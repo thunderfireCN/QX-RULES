@@ -19,6 +19,13 @@ Usage: python3 scripts/update_rules.py   (run from the repo root)
   (type,value, no tag) are accepted as well as three-field QX lines.
 - Merges with dedupe on (rule type, value); every line is retagged to the
   output tag, so QX shows a single tag per list.
+- Then minimizes the merged set: any rule fully covered by another rule
+  in the same set is dropped (a HOST/HOST-SUFFIX covered by a broader
+  HOST-SUFFIX or by a HOST-KEYWORD substring, a keyword covered by a
+  shorter keyword, an IP-CIDR covered by a broader CIDR with the same
+  flags). Coverage is transitive, so what the list blocks does not
+  change — the set just gets smaller. Smallest set that still blocks
+  exactly the same hosts.
 - The header names every upstream and, for extra sources, marks how many
   of its rules are in the merged file (the "# FROM ..." line).
 - ChinaMax drops all IP6-CIDR lines (the file is No_IPv6 by name).
@@ -28,6 +35,7 @@ Usage: python3 scripts/update_rules.py   (run from the repo root)
   others still build.
 """
 
+import ipaddress
 import os
 import urllib.request
 from datetime import datetime, timezone
@@ -139,7 +147,93 @@ def parse_rules(text):
         if not rtype or not value:
             continue
         rtype = TYPE_MAP.get(rtype.strip(), rtype.strip())
-        yield rtype, value.strip()
+        value = value.strip()
+        # Canonicalize IP networks: upstream lists sometimes write a
+        # non-normalized form (e.g. 174.37.243.0/16, which is really
+        # 174.37.0.0/16). Without this, two spellings of the same network
+        # survive dedupe and make the output order-dependent.
+        if rtype in ("IP-CIDR", "IP6-CIDR"):
+            net, _, flags = value.partition(",")
+            try:
+                value = str(ipaddress.ip_network(net, strict=False))
+                if flags:
+                    value = value + "," + flags
+            except ValueError:
+                pass
+        yield rtype, value
+
+
+def minimize_rules(merged):
+    """Drop rules fully covered by another rule in the same set.
+
+    QX matching semantics used here:
+    - HOST-SUFFIX,d matches d itself and every *.d
+    - HOST-KEYWORD,k matches every host containing k
+    - IP-CIDR covers its subnet (same flags only)
+    Coverage is transitive, so a rule removed for being covered by X is
+    still covered by whatever covers X, down to a rule that is kept.
+    Returns (kept_set, removed_by_reason dict).
+    """
+    removed = {}
+    suffixes = {v for (t, v) in merged if t == "HOST-SUFFIX"}
+    keywords = {v for (t, v) in merged if t == "HOST-KEYWORD"}
+    kw_sorted = sorted(keywords, key=len)
+    redundant_kw = set()
+    for i, k in enumerate(kw_sorted):
+        for shorter in kw_sorted[:i]:
+            if shorter in k:
+                redundant_kw.add(k)
+                break
+    kept = set()
+    for (t, v) in merged:
+        if t == "HOST-KEYWORD" and v in redundant_kw:
+            removed["keyword-covered-by-shorter-keyword"] = \
+                removed.get("keyword-covered-by-shorter-keyword", 0) + 1
+            continue
+        if t in ("HOST", "HOST-SUFFIX") and any(k in v for k in keywords):
+            removed["covered-by-keyword"] = \
+                removed.get("covered-by-keyword", 0) + 1
+            continue
+        if t == "HOST":
+            if v in suffixes:
+                removed["host-covered-by-suffix"] = \
+                    removed.get("host-covered-by-suffix", 0) + 1
+                continue
+            parts = v.split(".")
+            if any(".".join(parts[i:]) in suffixes
+                   for i in range(1, len(parts))):
+                removed["host-covered-by-parent-suffix"] = \
+                    removed.get("host-covered-by-parent-suffix", 0) + 1
+                continue
+        if t == "HOST-SUFFIX":
+            parts = v.split(".")
+            if any(".".join(parts[i:]) in suffixes
+                   for i in range(1, len(parts))):
+                removed["suffix-covered-by-parent-suffix"] = \
+                    removed.get("suffix-covered-by-parent-suffix", 0) + 1
+                continue
+        kept.add((t, v))
+    # IP subsumption (same flags only)
+    nets = {}
+    for rule in list(kept):
+        t, v = rule
+        if t in ("IP-CIDR", "IP6-CIDR"):
+            net, _, flags = v.partition(",")
+            try:
+                nets.setdefault((t, flags), []).append(
+                    (ipaddress.ip_network(net, strict=False), rule))
+            except ValueError:
+                pass
+    for (t, flags), lst in nets.items():
+        lst.sort(key=lambda x: x[0].prefixlen)
+        for i, (net, rule) in enumerate(lst):
+            for broader, _ in lst[:i]:
+                if net.subnet_of(broader):
+                    kept.discard(rule)
+                    removed["ip-covered-by-broader-cidr"] = \
+                        removed.get("ip-covered-by-broader-cidr", 0) + 1
+                    break
+    return kept, removed
 
 
 def build_output(spec, root):
@@ -166,6 +260,10 @@ def build_output(spec, root):
             merged[(rtype, value)] = True
             seen.add((rtype, value))
         per_source[label] = seen
+    merged, removed = minimize_rules(merged)
+    if removed:
+        print(f"[{spec['file']}] minimized: removed "
+              f"{sum(removed.values())} redundant rules {removed}")
     counts = {}
     for rtype, _ in merged:
         counts[rtype] = counts.get(rtype, 0) + 1
@@ -195,7 +293,12 @@ def build_output(spec, root):
         n = len(set(merged) & per_source.get(label, set()))
         header.append(f"# FROM {label}: {n} rules "
                       f"({extra['repo']} {extra['file']})")
-    rule_lines = [f"{rtype},{value},{spec['tag']}" for (rtype, value) in merged]
+    # Sort deterministically: minimize_rules returns a set, whose
+    # iteration order varies per process (hash randomization). Without a
+    # fixed order the file would be rewritten on every run.
+    rule_lines = [f"{rtype},{value},{spec['tag']}" for (rtype, value) in
+                  sorted(merged, key=lambda rv: (TYPE_ORDER.index(rv[0]),
+                                                 rv[1]))]
     path = os.path.join(root, spec["file"])
     new_lines = header + [""] + rule_lines
     # Compare everything except the UPDATED timestamp: the header carries a
