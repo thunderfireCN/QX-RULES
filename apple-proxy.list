@@ -25,6 +25,7 @@ HOST-SUFFIX,apple-mapkit.com
 HOST,weather-data.apple.com
 HOST,weatherkit.apple.com
 HOST,stocks-sparkline.apple.com
+HOST,stocks-edge.apple.com
 HOST,testflight.apple.com
 HOST,developer.apple.com
 HOST,itunesconnect.apple.com
