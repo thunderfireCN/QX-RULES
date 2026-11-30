@@ -6,6 +6,7 @@
 HOST-SUFFIX,icloud.com
 HOST-SUFFIX,icloud-content.com
 HOST-SUFFIX,apple-cloudkit.com
+HOST-SUFFIX,mail.me.com
 HOST,appleid.apple.com
 HOST,idmsa.apple.com
 HOST-SUFFIX,siri.apple.com
