@@ -47,6 +47,17 @@ Usage: python3 scripts/update_rules.py   (run from the repo root)
   of its rules are in the merged file (the "# FROM ..." line).
 - China.list drops all IP6-CIDR lines (still no IPv6, despite the
   shorter name).
+- Verifies each built list before writing it (see verify_output /
+  verify_apple_list): rule types all known, total in a sane range,
+  every upstream actually contributed, no Apple rule leaked into the
+  three lists, China.list has no IPv6 and ends with GEOIP,CN, local
+  rules and Apple canaries still effective. If any check fails the
+  file is NOT written (old file kept) and the script exits 1, so the
+  GitHub Actions run fails instead of pushing a bad list. These
+  checks are mechanical only — they cannot judge whether a new
+  upstream domain belongs in Direct or Proxy; that part still needs
+  a human (Muse) to review from time to time, and the fixed canary
+  lists must be updated when Lyn changes one of those rules.
 - Writes a file only when its content differs apart from the UPDATED
   timestamp. Safe to re-run: no change, no rewrite. If any source of one
   output fails to fetch, that output is skipped (old file kept) and the
@@ -113,6 +124,18 @@ OUTPUTS = [
             # 本表只留非 Apple 规则, 不重复.
         ],
         "drop_ipv6": False,
+        # 自检 (verify_output): 条数区间 + 每家上游实际并进来的下限,
+        # 2026-11-30 实测在库量的一半左右取整, 留足波动余量.
+        "verify": {
+            "total_range": (100000, 250000),
+            "no_apple": True,
+            "from_min": {
+                "Ads_EasyListChina": 2500, "Ads_EasyListPrivacy": 15000,
+                "AdGuardChinese": 2500, "Ads_SukkaW": 70000,
+                "Ads_limbopro": 200, "Tracking": 30, "Advertising": 300,
+                "AWAvenue": 100, "Twitter": 5,
+            },
+        },
     },
     {
         "file": "Proxy.list",
@@ -147,6 +170,16 @@ OUTPUTS = [
             },
         ],
         "drop_ipv6": False,
+        # 自检: 条数区间 + 上游下限 + 本地补充规则 (IBKR / 自定义) 必须还在.
+        "verify": {
+            "total_range": (10000, 30000),
+            "no_apple": True,
+            "local_files": ["ibkr-proxy.list", "custom-proxy.list"],
+            "from_min": {
+                "Proxy": 6000, "ProxyMedia": 100, "ProxyGFW": 3000,
+                "AI": 10,
+            },
+        },
     },
     {
         "file": "China.list",
@@ -186,6 +219,17 @@ OUTPUTS = [
             },
         ],
         "drop_ipv6": True,
+        # 自检: 条数区间 + 底子必须在 + 不含 IPv6 + GEOIP 在最后.
+        "verify": {
+            "total_range": (100000, 200000),
+            "no_apple": True,
+            "no_ipv6": True,
+            "geoip_last": True,
+            "from_min": {
+                "ChinaMax-base": 100000, "ChinaDomain": 5000,
+                "ChinaIP": 700, "ChinaASN": 2500,
+            },
+        },
     },
 ]
 
@@ -444,6 +488,133 @@ def minimize_rules(merged):
     return kept, removed
 
 
+# --- 自检 (2026-11-30, Lyn 亲定: 核对写进脚本, 省 token) ---
+# 只能是机械检查: 类型名都认识、条数在合理区间、每家上游实际并进来
+# 了、Apple 没漏、China 不含 IPv6 且 GEOIP 在最后、本地规则和哨兵还
+# 在. 它判断不了"这条新域名该走直连还是代理"这种需要人判断的事,
+# 也看不出上游某条规则本身对不对; 那部分仍靠 Muse 定期复核.
+# 哨兵 (APPLE_CANARIES) 是 Lyn 亲手定的关键规则, 他以后改了其中
+# 一条, 这里也要跟着改, 否则会误报、卡住同步. 校验失败时不写文件、
+# 旧表留着, 脚本退出码 1, Actions 那步失败、不提交不推送.
+class VerifyError(Exception):
+    pass
+
+
+KNOWN_TYPES = {
+    "HOST", "HOST-KEYWORD", "HOST-SUFFIX", "HOST-WILDCARD",
+    "IP-ASN", "IP-CIDR", "IP6-CIDR", "USER-AGENT", "GEOIP",
+}
+
+
+def rule_effective(rtype, value, rules):
+    """True if this rule's effect survives in `rules`: present, or
+    covered by a broader rule in the same set (same semantics as
+    minimize_rules — coverage is transitive)."""
+    if (rtype, value) in rules:
+        return True
+    if rtype == "HOST-KEYWORD":
+        return any(k in value for (t, k) in rules
+                   if t == "HOST-KEYWORD")
+    if rtype in ("HOST", "HOST-SUFFIX"):
+        suffixes = {v for (t, v) in rules if t == "HOST-SUFFIX"}
+        keywords = {v for (t, v) in rules if t == "HOST-KEYWORD"}
+        return bool(_covered_by(rtype, value, suffixes, keywords))
+    return False
+
+
+def verify_output(spec, merged, per_source, root):
+    """Mechanical self-checks on a built list, before it is written.
+    Raises VerifyError on the first failure."""
+    fname = spec["file"]
+    v = spec.get("verify", {})
+    # 1. 类型名都认识 (上游返回错误页/垃圾时会冒出怪类型).
+    bad = sorted({t for (t, _) in merged if t not in KNOWN_TYPES})
+    if bad:
+        raise VerifyError(f"{fname}: unknown rule types {bad}")
+    # 2. 条数在合理区间 (底子没拉到 / 合并失控都会露馅).
+    total = len(merged)
+    lo, hi = v.get("total_range", (1, 10 ** 9))
+    if not (lo <= total <= hi):
+        raise VerifyError(f"{fname}: TOTAL {total} outside [{lo}, {hi}]")
+    # 3. Apple 规则没漏进来.
+    if v.get("no_apple"):
+        leaks = [r for r in merged if is_apple_rule(*r)]
+        if leaks:
+            raise VerifyError(f"{fname}: {len(leaks)} Apple rules leaked, "
+                              f"e.g. {sorted(leaks)[:3]}")
+    # 4. China.list: 不含 IPv6, GEOIP 在最后.
+    if v.get("no_ipv6"):
+        bad6 = [r for r in merged if r[0] == "IP6-CIDR"]
+        if bad6:
+            raise VerifyError(f"{fname}: {len(bad6)} IP6-CIDR lines survived")
+    if v.get("geoip_last"):
+        lines = sorted(merged, key=lambda rv: (TYPE_ORDER.index(rv[0]),
+                                                rv[1]))
+        if not lines or lines[-1] != ("GEOIP", "CN"):
+            raise VerifyError(f"{fname}: last rule is not GEOIP,CN "
+                              f"(got {lines[-1] if lines else None})")
+    # 5. 每家上游实际并进来了 (拉到空文件/截断会露馅).
+    for label, minimum in v.get("from_min", {}).items():
+        n = len(set(merged) & per_source.get(label, set()))
+        if n < minimum:
+            raise VerifyError(f"{fname}: FROM {label} only {n} rules "
+                              f"(< {minimum})")
+    # 6. 本地补充规则还在 (被精简掉也算在, 只要效果还在).
+    for lfile in v.get("local_files", []):
+        with open(os.path.join(root, lfile), encoding="utf-8") as fh:
+            for rtype, value in parse_rules(fh.read()):
+                if not rule_effective(rtype, value, merged):
+                    raise VerifyError(f"{fname}: local rule {rtype},{value} "
+                                      f"from {lfile} lost")
+
+
+# Apple.list 哨兵: Lyn 亲手定的关键规则, 丢了任何一条都说明构建出问题.
+# (内部 tag 名: Proxy 在文件里写成 Outer, 见 APPLE_OUTPUT_TAG.)
+APPLE_CANARIES = [
+    ("Reject", "HOST", "mesu.apple.com"),        # 防更新
+    ("Proxy", "HOST", "ppq.apple.com"),          # 侧载证书验证
+    ("Proxy", "HOST-SUFFIX", "push.apple.com"),  # APNs 推送
+    ("Proxy", "HOST", "appleid.apple.com"),      # Apple ID
+    ("Direct", "HOST", "amp-api.apps.apple.com"),  # App Store 刷新
+    ("Direct", "HOST-SUFFIX", "mzstatic.com"),   # App Store 下载
+    ("Direct", "HOST-SUFFIX", "aaplimg.com"),    # App Store 下载
+]
+
+
+def verify_apple_list(kept, root):
+    """Self-checks on the built Apple.list, before it is written."""
+    total = sum(len(v) for v in kept.values())
+    if not (100 <= total <= 300):
+        raise VerifyError(f"Apple.list: TOTAL {total} outside [100, 300]")
+    for tag in APPLE_TAG_ORDER:
+        if not kept.get(tag):
+            raise VerifyError(f"Apple.list: {tag} section is empty")
+    # 本地 Apple 文件的规则全都在 (本节被更高策略盖住也算在).
+    tag_of_file = {"apple-reject.list": "Reject",
+                   "apple-proxy.list": "Proxy",
+                   "apple-direct.list": "Direct"}
+    for fname, tag in tag_of_file.items():
+        with open(os.path.join(root, fname), encoding="utf-8") as fh:
+            for rtype, value in parse_rules(fh.read()):
+                if (rtype, value) in APPLE_EXCLUDE:
+                    continue
+                if rule_effective(rtype, value, kept[tag]):
+                    continue
+                higher = APPLE_TAG_ORDER[:APPLE_TAG_ORDER.index(tag)]
+                hsuffix = {v for ht in higher for (t, v) in kept[ht]
+                           if t == "HOST-SUFFIX"}
+                hkey = {v for ht in higher for (t, v) in kept[ht]
+                        if t == "HOST-KEYWORD"}
+                if _covered_by(rtype, value, hsuffix, hkey):
+                    continue
+                raise VerifyError(f"Apple.list: local rule {rtype},{value} "
+                                  f"from {fname} lost")
+    for tag, rtype, value in APPLE_CANARIES:
+        if not rule_effective(rtype, value, kept[tag]):
+            raise VerifyError(f"Apple.list: canary {rtype},{value} "
+                              f"({tag}) missing")
+
+
 def build_output(spec, root, apple_pool=None):
     merged = {}
     dropped_ipv6 = 0
@@ -507,6 +678,13 @@ def build_output(spec, root, apple_pool=None):
     if dropped:
         merged = set(merged) - dropped
         print(f"[{spec['file']}] cross-list dropped: {sorted(dropped)}")
+    # 写文件前自检: 不通过就不写、旧表留着 (见 verify_output).
+    try:
+        verify_output(spec, merged, per_source, root)
+    except VerifyError as e:
+        print(f"[{spec['file']}] VERIFY FAIL: {e} — output skipped, "
+              "old file kept")
+        return None
     counts = {}
     for rtype, _ in merged:
         counts[rtype] = counts.get(rtype, 0) + 1
@@ -614,6 +792,13 @@ def build_apple_list(apple_pool, root):
             print(f"[Apple.list/{tag}] cross-policy dropped (shadowed by "
                   f"higher tag): {sorted(drop)}")
     total = sum(len(v) for v in kept.values())
+    # 写文件前自检: 不通过就不写、旧表留着 (见 verify_apple_list).
+    try:
+        verify_apple_list(kept, root)
+    except VerifyError as e:
+        print(f"[Apple.list] VERIFY FAIL: {e} — output skipped, "
+              "old file kept")
+        return None
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     header = [
         "# NAME: Apple",
@@ -678,12 +863,16 @@ def main():
             failed.append(spec["file"])
         elif result:
             changed.append(spec["file"])
-    if build_apple_list(apple_pool, root):
+    apple_result = build_apple_list(apple_pool, root)
+    if apple_result is None:
+        failed.append("Apple.list")
+    elif apple_result:
         changed.append("Apple.list")
     print("changed:", changed if changed else "none")
     if failed:
-        print("skipped (source fetch failed):", failed)
-    return 0
+        print("skipped (source fetch failed or verification failed):",
+              failed)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
