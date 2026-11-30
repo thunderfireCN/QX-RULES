@@ -1,6 +1,6 @@
 /**
  * 来源：fmz200/wool_scripts（QuantumultX/scripts/server_info.js）
- * 改动（2026-11-30）：只改一处——末尾 font-weight: lighter 改为 bold，弹窗字体加粗；其余原样。
+ * 改动（2026-11-30）：只改一处——末尾 font-weight: lighter 改为 thin，与流媒体查询脚本（KOP-XIAO）一致：标题、正文粗细一致；其余原样。
  * 上游更新不会自动跟进，如需同步请重新取上游文件再改这一行。
  */
 /**
@@ -95,7 +95,7 @@ function json2info(data1, data) {
   message += "</br><b>时区 : </b>" + data.timezone + "</br>";
   message += "------------------------------" + "</br>"
   message += "<font color=#6959CD><b>节点</b> ➟ " + $environment.params + "</font>";
-  message = `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: bold">` + message + `</p>`;
+  message = `<p style="text-align: center; font-family: -apple-system; font-size: large; font-weight: thin">` + message + `</p>`;
   console.log("\n" + message);
 }
 
