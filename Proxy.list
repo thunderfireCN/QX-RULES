@@ -1,18 +1,19 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 02:04:12 UTC
-# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); IBKR-local (thunderfireCN/QX-RULES)
+# UPDATED: 2026-11-30 04:51:05 UTC
+# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); IBKR-local, Custom-local (thunderfireCN/QX-RULES)
 # HOST: 27
 # HOST-KEYWORD: 48
-# HOST-SUFFIX: 13439
+# HOST-SUFFIX: 13441
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13851
+# TOTAL: 13853
 # FROM AI: 20 rules (ConnersHua/RuleGo AI.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
+# FROM Custom-local: 2 rules (thunderfireCN/QX-RULES custom-proxy.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
 HOST,api.sprig.com,Proxy
@@ -9876,6 +9877,7 @@ HOST-SUFFIX,rule34.world,Proxy
 HOST-SUFFIX,rule34.xyz,Proxy
 HOST-SUFFIX,rule34h.com,Proxy
 HOST-SUFFIX,rule34video.com,Proxy
+HOST-SUFFIX,rumble.cloud,Proxy
 HOST-SUFFIX,rumble.com,Proxy
 HOST-SUFFIX,run.app,Proxy
 HOST-SUFFIX,runbtx.com,Proxy
@@ -11528,6 +11530,7 @@ HOST-SUFFIX,trustwave.com,Proxy
 HOST-SUFFIX,truthontour.org,Proxy
 HOST-SUFFIX,truthordarepics.com,Proxy
 HOST-SUFFIX,truthsocial.com,Proxy
+HOST-SUFFIX,truthsocial.tv,Proxy
 HOST-SUFFIX,truveo.com,Proxy
 HOST-SUFFIX,truyen-hentai.com,Proxy
 HOST-SUFFIX,truyen18.xyz,Proxy
