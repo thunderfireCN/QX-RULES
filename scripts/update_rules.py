@@ -88,23 +88,12 @@ OUTPUTS = [
                 "repo": "TG-Twilight/AWAvenue-Ads-Rule",
                 "file": "AWAvenue-Ads-Rule-QuantumultX.list",
             },
-            {
-                # Reukix/ukix Spotify.sgmodule: a Surge module, not a
-                # plain list — only its [Rule] section is used here
-                # (its rewrite rules go to rewrite.snippet instead).
-                # Its 2 rules: an AND rule that rejects QUIC for
-                # spotify.com (QUIC is encrypted, MITM cannot touch
-                # it — without this the Spotify rewrite scripts
-                # cannot intercept the traffic), and a reject for
-                # aet.spotify.com (telemetry; already covered by the
-                # existing HOST-SUFFIX,aet.spotify.com, so it dedupes
-                # to nothing).
-                "name": "Spotify",
-                "url": "https://raw.githubusercontent.com/Reukix/ukix/main/Script/Spotify.sgmodule",
-                "repo": "Reukix/ukix",
-                "file": "Spotify.sgmodule",
-                "parser": "sgmodule",
-            },
+            # Spotify (Reukix/ukix) 已于 2026-11-30 移除: 它的 [Rule] 只
+            # 有两条, 一条 AND 规则 (禁 spotify.com 的 QUIC) QX 原生
+            # 不支持、解析器也是直接丢弃, 另一条 aet.spotify.com 早被
+            # 现有 HOST-SUFFIX 覆盖、去重后等于零. 况且 QUIC 已由 QX
+            # 的 udp_drop_list 全局拦掉, 这条 AND 本来就没起作用.
+            # Spotify 的重写规则不受影响, 仍在 rewrite.snippet 里.
             {
                 # fmz200 Twitter.snippet: only its 6 host-suffix reject
                 # lines (Twitter ad/tracking domains). The file's one
@@ -304,15 +293,12 @@ def parse_sgmodule_rules(text):
         if not in_rule or not line or line.startswith("#"):
             continue
         if line.startswith("AND,") or line.startswith("OR,"):
-            body = line.rsplit(",", 1)[0]  # drop trailing policy
-            for surge, qx in TYPE_MAP.items():
-                body = body.replace(surge, qx)
-            # QX 原生解析器不接受复合规则里的空格 (如 "(HOST-SUFFIX,
-            # spotify.com)"); 以前是 resource-parser 悄悄去掉的, 现在
-            # opt-parser=false, 必须在构建时就输出无空格的写法, 否则
-            # QX 报 "Invalid Line" (2026-11-30 Spotify 那条就是这么坏的).
-            body = body.replace(" ", "")
-            rtype, _, value = body.partition(",")
+            # QX 原生不支持 AND/OR/NOT 复合规则 (resource-parser
+            # 也是直接丢弃这行, 见其 "逻辑组合规则无法直接转换"); 留
+            # 在表里 QX 更新时就报 "Invalid Line" (2026-11-30 Spotify
+            # 那条: 解析器开着能更新就是因为它把这行丢了, 不是因为
+            # 空格——空格的说法是错的). 直接跳过, 不输出.
+            continue
             if rtype and value:
                 yield rtype.strip(), value.strip()
             continue
