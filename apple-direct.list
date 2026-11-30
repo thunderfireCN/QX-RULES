@@ -43,3 +43,11 @@ HOST,apple-tv-plus-press.apple.com
 HOST,km.support.apple.com
 HOST,podcasts.apple.com
 HOST-SUFFIX,health.apple.com
+HOST,client-api.itunes.apple.com
+HOST,lookup-api.apple.com
+HOST,uts-api.itunes.apple.com
+HOST,hls.itunes.apple.com
+HOST,hls-amt.itunes.apple.com
+HOST,amp-api.apps.apple.com
+HOST,amp-api-edge.apps.apple.com
+HOST,bag.itunes.apple.com
