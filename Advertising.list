@@ -1,7 +1,7 @@
 # NAME: Reject
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + Reukix/ukix + fmz200/wool_scripts)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 08:14:25 UTC
+# UPDATED: 2026-11-30 10:10:44 UTC
 # SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Spotify (Reukix/ukix); Twitter (fmz200/wool_scripts)
 # HOST: 1402
 # HOST-KEYWORD: 173
@@ -150908,4 +150908,4 @@ IP6-CIDR,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,Reject
 IP6-CIDR,2402:4e00:1900:1700:0:9554:1ad9:c3a/128,Reject
 IP6-CIDR,2402:db40:5100:1011::5/128,Reject
 IP6-CIDR,240e:928:1400:10::25/128,Reject
-AND,((HOST-SUFFIX, spotify.com), (PROTOCOL, QUIC)),Reject
+AND,((HOST-SUFFIX,spotify.com),(PROTOCOL,QUIC)),Reject
