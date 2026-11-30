@@ -1,21 +1,21 @@
 # NAME: Direct
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + blackmatrix7/ios_rule_script + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 15:22:44 UTC
+# UPDATED: 2026-11-30 15:34:57 UTC
 # SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool); ChinaMax-base (blackmatrix7/ios_rule_script); GEOIP-CN, Custom-local (thunderfireCN/QX-RULES)
 # NOTE: Base: blackmatrix7 ChinaMax_No_IPv6.list (118,802 rules, frozen since 2026-10-28) + Repcz ChinaDomain + ChinaIP + ChinaASN merged in, deduped + minimized. Coverage first: the China list is kept big on purpose (Lyn 2026-11-30).
 # HOST: 270
-# HOST-KEYWORD: 15
-# HOST-SUFFIX: 111230
+# HOST-KEYWORD: 14
+# HOST-SUFFIX: 111232
 # HOST-WILDCARD: 1
 # IP-ASN: 5076
 # IP-CIDR: 8274
 # USER-AGENT: 65
 # GEOIP: 1
-# TOTAL: 124932
-# FROM ChinaMax-base: 118457 rules (blackmatrix7/ios_rule_script ChinaMax_No_IPv6.list)
+# TOTAL: 124933
+# FROM ChinaMax-base: 118459 rules (blackmatrix7/ios_rule_script ChinaMax_No_IPv6.list)
 # FROM GEOIP-CN: 1 rules (thunderfireCN/QX-RULES geoip-cn.list)
-# FROM Custom-local: 1 rules (thunderfireCN/QX-RULES custom-direct.list)
+# FROM Custom-local: 0 rules (thunderfireCN/QX-RULES custom-direct.list)
 
 HOST,1-fss24-s0.streamhoster.com,Direct
 HOST,14033.live.streamtheworld.com,Direct
@@ -301,7 +301,6 @@ HOST-KEYWORD,qiyi,Direct
 HOST-KEYWORD,stripe,Direct
 HOST-KEYWORD,taobao,Direct
 HOST-KEYWORD,weibo,Direct
-HOST-KEYWORD,yzzy,Direct
 HOST-SUFFIX,0.zone,Direct
 HOST-SUFFIX,00.net,Direct
 HOST-SUFFIX,000.link,Direct
@@ -16161,6 +16160,7 @@ HOST-SUFFIX,bjjr-tencentclb.net,Direct
 HOST-SUFFIX,bjjr-tencentclb.work,Direct
 HOST-SUFFIX,bjjsj.com,Direct
 HOST-SUFFIX,bjjsschool.net,Direct
+HOST-SUFFIX,bjjstyyzzyy.com,Direct
 HOST-SUFFIX,bjjsyy.com,Direct
 HOST-SUFFIX,bjjszyyy.com,Direct
 HOST-SUFFIX,bjjtat.com,Direct
@@ -46056,6 +46056,7 @@ HOST-SUFFIX,hnyyws.com,Direct
 HOST-SUFFIX,hnyyyfsyy.com,Direct
 HOST-SUFFIX,hnyyyz.com,Direct
 HOST-SUFFIX,hnyzfwlkj.com,Direct
+HOST-SUFFIX,hnyzzy.com,Direct
 HOST-SUFFIX,hnzfcgxh.com,Direct
 HOST-SUFFIX,hnzfgjj.com,Direct
 HOST-SUFFIX,hnzhaobiao.com,Direct
