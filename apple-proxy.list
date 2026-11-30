@@ -44,7 +44,6 @@ HOST,cl5.apple.com
 HOST,cds.apple.com
 HOST,cdsassets.apple.com
 HOST-SUFFIX,ess.apple.com
-HOST,init.gc.apple.com
 HOST,init-p01md.apple.com
 HOST,init-p01st.push.apple.com
 HOST,init-s01st.push.apple.com
@@ -70,4 +69,4 @@ HOST,shazam-insights.cdn-apple.com
 HOST,cl2-cn.apple.com
 HOST,cl4-cn.apple.com
 HOST,init-kt.apple.com
-HOST,static.gc.apple.com
+HOST-SUFFIX,gc.apple.com
