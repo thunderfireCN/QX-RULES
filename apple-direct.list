@@ -1,6 +1,6 @@
 # Apple 本地规则 - direct
 # 来源: Lyn QX filter_local # Apple 段 (2026-11-29) + Rabbit-Spec Apple.list 盘点 (2026-11-29)
-# 并入 ChinaMax_No_IPv6.list, QX 里 tag=China, force-policy=direct
+# 并入 Apple.list (2026-11-30 起, 不再进 China.list), QX 里 tag=China, force-policy=direct
 # 公开内容、无账号、无位置: App Store 下载、商店/音乐内容、官网、系统证书
 # 敏感的已在 Proxy.list 里, QX 按 Advertising > Proxy > China 顺序, Proxy 先命中, 直连抢不走
 HOST,iosapps.itunes.apple.com
