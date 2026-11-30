@@ -5,9 +5,8 @@ Sources (fetched fresh on every run):
   - fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet (main)
   - Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet (complementary only)
   - Reukix/ukix Script/Spotify.sgmodule (Spotify section)
-  - carlleilzj/Meta_AdBlock_QX conf/Instagram_AdBlock.conf
-    (Instagram section; Facebook from the same repo is NOT included —
-    he does not use the Facebook app)
+  (Instagram was REMOVED 2026-11-30: its MITM broke the app — see
+  the note at the Instagram removal site below; do not re-add.)
 
 Rules of this build (first principles, most refined set):
   - Keep ONLY rewrite rules (lines containing " url ") for Lyn's apps
@@ -76,10 +75,6 @@ KELEE_BASE = (
 SPOTIFY_URL = (
     "https://raw.githubusercontent.com/Reukix/ukix/main/"
     "Script/Spotify.sgmodule"
-)
-INSTAGRAM_URL = (
-    "https://raw.githubusercontent.com/carlleilzj/Meta_AdBlock_QX/"
-    "main/conf/Instagram_AdBlock.conf"
 )
 
 # fmz200 sections to keep in the MAIN file: his apps + generic ad-SDK
@@ -181,45 +176,6 @@ def fetch(url):
 
 def is_rewrite_rule(line):
     return " url " in line
-
-
-def parse_instagram(text):
-    """Parse carlleilzj/Meta_AdBlock_QX Instagram_AdBlock.conf.
-
-    The file is a QX config with [rewrite_local] + [mitm] sections.
-    Returns (hostname_comment, [QX rewrite rules]).
-    - [rewrite_local]: every " url " line is already a QX rewrite
-      rule (script-response-body on feed/timeline, reels, discover,
-      graphql endpoints, plus reject/reject-dict on the ad endpoints).
-      They are taken as-is; the script URL they reference is the
-      upstream Instagram_AdBlock.js (verified: it only rewrites the
-      local JSON response, makes no network requests).
-    - [mitm]: the "hostname = ..." line becomes the section comment;
-      the hosts join the file's MITM line via HostCollector.
-    - No filter lines in this file (rewrite-only), so nothing is
-      dropped here.
-    """
-    section = None
-    host = ""
-    rules = []
-    for ln in text.splitlines():
-        s = ln.strip()
-        if s.startswith("["):
-            section = s
-            continue
-        if not s or s.startswith("#") or section is None:
-            continue
-        if section == "[mitm]":
-            if s.startswith("hostname"):
-                hosts = [h.strip() for h in s.split("=", 1)[1].split(",")
-                         if h.strip()]
-                host = "# hostname = " + ", ".join(hosts)
-            continue
-        if section == "[rewrite_local]" and is_rewrite_rule(s):
-            rules.append(s)
-            continue
-        # Any other section is ignored (there is none in this file).
-    return host, rules
 
 
 def parse_spotify(text):
@@ -455,7 +411,6 @@ def main():
         "QuantumultX/rewrite/rewrite.snippet",
         "#   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet",
         "#   Reukix/ukix Script/Spotify.sgmodule",
-        "#   carlleilzj/Meta_AdBlock_QX conf/Instagram_AdBlock.conf",
         "# RULES: 只留重写规则（... url ...），分流规则不在此文件；"
         "YouTube 不在此文件（QX 里单独引用）；"
         "银行、券商类 App 不在此文件（见 rewrite-banks.snippet）",
@@ -487,17 +442,11 @@ def main():
     if spot_rules:
         main_sections.append(("Spotify", spot_host, spot_rules))
 
-    # Instagram (carlleilzj/Meta_AdBlock_QX): script-response-body on
-    # feed/timeline, reels, discover, graphql + reject on ad endpoints.
-    # The repo is small (0 stars, last updated 2026-07-22) and
-    # unmaintained — the script targets Instagram API responses, which
-    # change often, so it may stop working without warning. The script
-    # itself was checked: it only rewrites the local JSON response
-    # (no network requests). Facebook from the same repo is NOT
-    # included (he does not use the Facebook app).
-    ig_host, ig_rules = parse_instagram(fetch(INSTAGRAM_URL))
-    if ig_rules:
-        main_sections.append(("Instagram", ig_host, ig_rules))
+    # Instagram REMOVED 2026-11-30: carlleilzj/Meta_AdBlock_QX
+    # (0 stars, unmaintained since 2026-07-22) broke the Instagram
+    # app — its MITM on i.instagram.com hit cert pinning, all API
+    # requests returned 0 bytes and the feed went blank. Instagram
+    # ad-blocking via MITM does not work; do not re-add.
 
     # Lyn's own local rules (from his QX [rewrite_local]).
     for label, host, rules in LOCAL_SECTIONS:
