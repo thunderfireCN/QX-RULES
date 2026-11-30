@@ -9,7 +9,7 @@
 | Apple.list | 全部 Apple 公司域名规则，从上面三张表里提出来单放：本地 apple-reject/proxy/direct.list + 上游真 Apple 域名（Repcz/ConnersHua 里混进来的），混合策略 Reject/Proxy/Direct 各行自带，QX 里这条**不要设 force-policy**（设了会把全部规则强制成一个策略），放分流最上面 | 🍎Apple / 混合（Reject/Proxy/Direct） |
 | Advertising.list | Repcz 五个去广告列表 + ConnersHua Tracking / Advertising + AWAvenue 合并去重 | ⛔BlackMatrix-Ads / reject |
 | Proxy.list | Repcz Proxy + ProxyMedia + ProxyGFW + ConnersHua AI.list 合并 | 🌐Proxy / Outer |
-| ChinaMax_No_IPv6.list | ChinaDomain + ChinaIP + ChinaASN 合并，不含 IPv6 | 🇨🇳China / direct |
+| China.list | ChinaDomain + ChinaIP + ChinaASN 合并，不含 IPv6（2026-11-30 由 ChinaMax_No_IPv6.list 改名，内容不变） | 🇨🇳China / direct |
 | rewrite.snippet | 精简版去广告重写：只留 19 个在用 App + 通用广告联盟 + Spotify + 本地 Google 跳转的重写规则（387 条），文件末尾带一条 MITM hostname 行（180 个主机，银行/券商已排除），源头 fmz200 + Repcz/Kelee + Reukix/ukix + 本地 | 👍Nice-Rewrite / 重写 |
 | rewrite-banks.snippet | 银行、券商类 App 的重写规则，单独成文件（3 条：光大银行 1、招商银行 2），自行酌情采用；启用它意味着对这 4 个银行域名做 MITM | 另建一条 rewrite_remote，自定 tag |
 
@@ -23,7 +23,7 @@ Advertising.list 又并入了 ConnersHua 的 Tracking.list、Advertising.list �
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Apple.list, tag=🍎Apple, update-interval=-1, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Advertising.list, tag=⛔BlackMatrix-Ads, force-policy=reject, update-interval=-1, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Proxy.list, tag=🌐Proxy, force-policy=Outer, update-interval=-1, opt-parser=true, enabled=true
-https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/ChinaMax_No_IPv6.list, tag=🇨🇳China, force-policy=direct, update-interval=-1, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/China.list, tag=🇨🇳China, force-policy=direct, update-interval=-1, opt-parser=true, enabled=true
 ```
 
 Apple.list 必须放最上面（在 Advertising 之前），且不要 force-policy——它是混合策略的表，每条规则自带 Reject/Proxy/Direct，force-policy 会把整张表强制成一个策略。Apple 的规则已从下面三张表里全部删去、不重复，抓包查 Apple 流量只看这一张表就行。
