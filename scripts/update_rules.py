@@ -7,9 +7,11 @@ Outputs (repo root, QX .list format):
   + TG-Twilight AWAvenue)
 - Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW
   + ConnersHua AI.list, tag Proxy
-- China.list              merged ChinaDomain + ChinaIP + ChinaASN, no IPv6,
-  tag Direct (renamed 2026-11-30 from ChinaMax_No_IPv6.list — same
-  content, shorter name)
+- China.list              blackmatrix7 ChinaMax_No_IPv6.list 为底子
+  (118,802 条), 再并入 Repcz ChinaDomain + ChinaIP + ChinaASN
+  (21,801 条) 去重精简, tag Direct. Lyn 2026-11-30 亲定: China 表
+  不怕多、就怕不够多, 覆盖优先于精简; 新出现、漏网的域名以后走
+  FINAL 日志慢慢补. 仍不含 IPv6.
 - Apple.list              ALL Apple-Inc rules extracted from the three
   lists above (local apple-*.list + upstream true-Apple domains),
   mixed tags Reject/Outer/Direct, in that order. QX entry for this
@@ -149,13 +151,26 @@ OUTPUTS = [
     {
         "file": "China.list",
         "tag": "Direct",
-        # Renamed 2026-11-30 from ChinaMax_No_IPv6.list (Lyn: old name
-        # too long). Content unchanged: still drops all IPv6.
-        "note": "Renamed 2026-11-30 from ChinaMax_No_IPv6.list — same "
-                "content (ChinaDomain + ChinaIP + ChinaASN, no IPv6), "
-                "only the name is shorter.",
+        # 2026-11-30 Lyn 亲定改造: 以 blackmatrix7 ChinaMax_No_IPv6.list
+        # 为底子 (118,802 条), 再把原来 Repcz 的三张表并进来去重精简.
+        # China 表不怕多、就怕不够多: 覆盖优先于精简, IP-CIDR 也全留
+        # (GEOIP,CN 仍在末尾兜底). 新出现、漏网的域名以后走 FINAL
+        # 日志慢慢补. 仍不含 IPv6.
+        "note": "Base: blackmatrix7 ChinaMax_No_IPv6.list (118,802 rules, "
+                "frozen since 2026-10-28) + Repcz ChinaDomain + ChinaIP + "
+                "ChinaASN merged in, deduped + minimized. Coverage first: "
+                "the China list is kept big on purpose (Lyn 2026-11-30).",
         "sources": ["ChinaDomain", "ChinaIP", "ChinaASN"],
         "extra_sources": [
+            {
+                # 底子: blackmatrix7 的 ChinaMax (No_IPv6 版). 2026-10-28
+                # 后没再更新, 是死的, 但 11 万条 HOST-SUFFIX 是目前
+                # 最全的中国域名集合; Repcz 的 21,801 条并进来补新域名.
+                "name": "ChinaMax-base",
+                "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list",
+                "repo": "blackmatrix7/ios_rule_script",
+                "file": "ChinaMax_No_IPv6.list",
+            },
             # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list.
             {
                 # GEOIP,CN 兜底: 原在 Lyn filter_local 第 82 行, 2026-11-29
