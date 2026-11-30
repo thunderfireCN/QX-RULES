@@ -1,116 +1,50 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 15:46:40 UTC
-# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); Apple-local, IBKR-local (thunderfireCN/QX-RULES)
-# HOST: 91
-# HOST-KEYWORD: 49
-# HOST-SUFFIX: 13451
+# UPDATED: 2026-11-30 02:04:12 UTC
+# SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); IBKR-local (thunderfireCN/QX-RULES)
+# HOST: 27
+# HOST-KEYWORD: 48
+# HOST-SUFFIX: 13439
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13928
-# FROM AI: 23 rules (ConnersHua/RuleGo AI.list)
-# FROM Apple-local: 66 rules (thunderfireCN/QX-RULES apple-proxy.list)
+# TOTAL: 13851
+# FROM AI: 20 rules (ConnersHua/RuleGo AI.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
 
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
-HOST,api.smoot.apple.cn,Proxy
 HOST,api.sprig.com,Proxy
 HOST,api.statsig.com,Proxy
 HOST,api.together.xyz,Proxy
 HOST,apm-misaka.biliapi.net,Proxy
-HOST,apple-relay.apple.com,Proxy
-HOST,appleid.apple.com,Proxy
-HOST,appleid.cdn-apple.com,Proxy
 HOST,athome.fandango.com,Proxy
 HOST,bbc.mp-pxcdn.com,Proxy
 HOST,cache.video.iqiyi.com,Proxy
 HOST,cbsi.live.ott.irdeto.com,Proxy
 HOST,cbsplaylistserver.aws.syncbak.com,Proxy
 HOST,cbsservice.aws.syncbak.com,Proxy
-HOST,cds.apple.com,Proxy
-HOST,cdsassets.apple.com,Proxy
 HOST,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,Proxy
-HOST,cl1.apple.com,Proxy
-HOST,cl2-cn.apple.com,Proxy
-HOST,cl2.apple.com,Proxy
-HOST,cl3.apple.com,Proxy
-HOST,cl4-cn.apple.com,Proxy
-HOST,cl4.apple.com,Proxy
-HOST,cl5.apple.com,Proxy
-HOST,client-api.itunes.apple.com,Proxy
-HOST,clientflow.apple.com,Proxy
-HOST,cn-smp-paymentservices.apple.com,Proxy
 HOST,community.oneplus.com,Proxy
-HOST,cstat.apple.com,Proxy
-HOST,dejavu.apple.com,Proxy
-HOST,developer.apple.com,Proxy
-HOST,experiments.apple.com,Proxy
-HOST,fides-pol.apple.com,Proxy
-HOST,gs-loc-cn.apple.com,Proxy
-HOST,gs-loc.apple.com,Proxy
-HOST,guzzoni.apple.com,Proxy
 HOST,hbolb.onwardsmg.com,Proxy
 HOST,hbounify-prod.evergent.com,Proxy
-HOST,hls-amt.itunes.apple.com,Proxy
-HOST,hls.itunes.apple.com,Proxy
 HOST,http-inputs-notion.splunkcloud.com,Proxy
-HOST,idmsa.apple.com,Proxy
-HOST,inappcheck.itunes.apple.com,Proxy
-HOST,init-kt.apple.com,Proxy
-HOST,init-p01md.apple.com,Proxy
-HOST,init-p01st.push.apple.com,Proxy
-HOST,init-s01st.push.apple.com,Proxy
-HOST,init.ess.apple.com,Proxy
-HOST,init.gc.apple.com,Proxy
-HOST,ipcdn.apple.com,Proxy
-HOST,iphone-ld.apple.com,Proxy
-HOST,itunesconnect.apple.com,Proxy
 HOST,l-0005.dc-msedge.net,Proxy
 HOST,l-0005.l-msedge.net,Proxy
 HOST,licdn.cn.cdn20.com,Proxy
-HOST,linear.tv.apple.com,Proxy
-HOST,lookup-api.apple.com,Proxy
-HOST,maps.apple.com,Proxy
-HOST,np-edge.itunes.apple.com,Proxy
-HOST,ocvideo.apple.com,Proxy
-HOST,pancake.apple.com,Proxy
-HOST,pba0.apple.com,Proxy
-HOST,play-edge.itunes.apple.com,Proxy
 HOST,pplx-res.cloudinary.com,Proxy
-HOST,ropes.apple.com,Proxy
-HOST,sequoia.apple.com,Proxy
 HOST,sessions.bugsnag.com,Proxy
-HOST,sh-pod1-smp-device.apple.com,Proxy
-HOST,sh-pod2-smp-device.apple.com,Proxy
-HOST,sh-pod3-smp-device.apple.com,Proxy
-HOST,shazam-insights.cdn-apple.com,Proxy
-HOST,smp-device-content.apple.com,Proxy
-HOST,static.gc.apple.com,Proxy
-HOST,stocks-sparkline.apple.com,Proxy
 HOST,store.ui.com.cn,Proxy
-HOST,swallow.apple.com,Proxy
-HOST,sylvan.apple.com,Proxy
-HOST,testflight.apple.com,Proxy
-HOST,tj-pod1-smp-device.apple.com,Proxy
-HOST,tj-pod2-smp-device.apple.com,Proxy
-HOST,tj-pod3-smp-device.apple.com,Proxy
 HOST,tubi.tv,Proxy
 HOST,tubitv.com,Proxy
-HOST,uts-api.itunes.apple.com,Proxy
-HOST,valid.apple.com,Proxy
 HOST,vudu.com,Proxy
-HOST,weather-data.apple.com,Proxy
-HOST,weatherkit.apple.com,Proxy
 HOST,www.tubi.tv,Proxy
 HOST,www.tubitv.com,Proxy
 HOST-KEYWORD,-tiktokcdn-com,Proxy
 HOST-KEYWORD,1drv,Proxy
 HOST-KEYWORD,1e100,Proxy
 HOST-KEYWORD,abema,Proxy
-HOST-KEYWORD,amp-api,Proxy
 HOST-KEYWORD,anthropic,Proxy
 HOST-KEYWORD,antigravity,Proxy
 HOST-KEYWORD,apiproxy-device-prod-nlb-,Proxy
@@ -1137,7 +1071,6 @@ HOST-SUFFIX,apowersoft.com,Proxy
 HOST-SUFFIX,app-dynamics.com,Proxy
 HOST-SUFFIX,app-measurement.com,Proxy
 HOST-SUFFIX,app-measurement.net,Proxy
-HOST-SUFFIX,app.apple.com,Proxy
 HOST-SUFFIX,appadvice.com,Proxy
 HOST-SUFFIX,appannie.com,Proxy
 HOST-SUFFIX,appbrain.com,Proxy
@@ -1147,10 +1080,6 @@ HOST-SUFFIX,appdownloader.net,Proxy
 HOST-SUFFIX,appdynamics.com,Proxy
 HOST-SUFFIX,appdynamics.info,Proxy
 HOST-SUFFIX,appdynamics.org,Proxy
-HOST-SUFFIX,apple-cloudkit.com,Proxy
-HOST-SUFFIX,apple-dns.net,Proxy
-HOST-SUFFIX,apple-mapkit.com,Proxy
-HOST-SUFFIX,applemusic.com,Proxy
 HOST-SUFFIX,approvedusedbmw.com,Proxy
 HOST-SUFFIX,approveit.today,Proxy
 HOST-SUFFIX,appsflyersdk.com,Proxy
@@ -5959,8 +5888,6 @@ HOST-SUFFIX,icfcdn.com,Proxy
 HOST-SUFFIX,ichigocandy.com,Proxy
 HOST-SUFFIX,icij.org,Proxy
 HOST-SUFFIX,icl-fi.org,Proxy
-HOST-SUFFIX,icloud-content.com,Proxy
-HOST-SUFFIX,icloud.com,Proxy
 HOST-SUFFIX,icntv.xyz,Proxy
 HOST-SUFFIX,icoco.com,Proxy
 HOST-SUFFIX,iconfactory.com,Proxy
@@ -6415,7 +6342,6 @@ HOST-SUFFIX,isnssdk.com,Proxy
 HOST-SUFFIX,isohunt.com,Proxy
 HOST-SUFFIX,israbox.com,Proxy
 HOST-SUFFIX,issitedownrightnow.com,Proxy
-HOST-SUFFIX,issuer.apple.com,Proxy
 HOST-SUFFIX,issuu.com,Proxy
 HOST-SUFFIX,istarshine.com,Proxy
 HOST-SUFFIX,istatmenus.app,Proxy
@@ -7329,8 +7255,6 @@ HOST-SUFFIX,lpsnmedia.net,Proxy
 HOST-SUFFIX,lqh0bon3.xyz,Proxy
 HOST-SUFFIX,lrfz.com,Proxy
 HOST-SUFFIX,lrip.org,Proxy
-HOST-SUFFIX,ls-apple.com,Proxy
-HOST-SUFFIX,ls.apple.com,Proxy
 HOST-SUFFIX,lsawards.com,Proxy
 HOST-SUFFIX,lsforum.net,Proxy
 HOST-SUFFIX,lsj2.shop,Proxy
@@ -10456,7 +10380,6 @@ HOST-SUFFIX,sipml5.org,Proxy
 HOST-SUFFIX,siport.com,Proxy
 HOST-SUFFIX,sipriyearbook.org,Proxy
 HOST-SUFFIX,sirenxxxstudios.com,Proxy
-HOST-SUFFIX,siri.apple.com,Proxy
 HOST-SUFFIX,sis001.com,Proxy
 HOST-SUFFIX,sisisl.com,Proxy
 HOST-SUFFIX,siska.video,Proxy
@@ -10547,7 +10470,6 @@ HOST-SUFFIX,smchbooks.com,Proxy
 HOST-SUFFIX,smhric.org,Proxy
 HOST-SUFFIX,smm99999.com,Proxy
 HOST-SUFFIX,smn.news,Proxy
-HOST-SUFFIX,smoot.apple.com,Proxy
 HOST-SUFFIX,smutcam.com,Proxy
 HOST-SUFFIX,smutindia.com,Proxy
 HOST-SUFFIX,smutty.com,Proxy

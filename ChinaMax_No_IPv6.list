@@ -1,53 +1,21 @@
 # NAME: Direct
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 15:59:24 UTC
-# SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool); Apple-local, GEOIP-CN (thunderfireCN/QX-RULES)
-# HOST: 34
+# UPDATED: 2026-11-30 02:04:18 UTC
+# SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool); GEOIP-CN (thunderfireCN/QX-RULES)
+# HOST: 3
 # HOST-KEYWORD: 1
-# HOST-SUFFIX: 12801
+# HOST-SUFFIX: 12794
 # IP-ASN: 5076
 # IP-CIDR: 3916
 # USER-AGENT: 10
 # GEOIP: 1
-# TOTAL: 21839
-# FROM Apple-local: 38 rules (thunderfireCN/QX-RULES apple-direct.list)
+# TOTAL: 21801
 # FROM GEOIP-CN: 1 rules (thunderfireCN/QX-RULES geoip-cn.list)
 
-HOST,adcdownload.apple.com,Direct
-HOST,app-site-association.cdn-apple.com,Direct
-HOST,apple-tv-plus-press.apple.com,Direct
-HOST,certs.apple.com,Direct
-HOST,communities.apple.com,Direct
-HOST,configuration.apple.com,Direct
-HOST,crl.apple.com,Direct
-HOST,devimages-cdn.apple.com,Direct
-HOST,devstreaming-cdn.apple.com,Direct
-HOST,discussionschinese.apple.com,Direct
-HOST,docs-assets.developer.apple.com,Direct
-HOST,download.developer.apple.com,Direct
-HOST,km.support.apple.com,Direct
 HOST,lf16-effectcdn.byteeffecttos-g.com,Direct
 HOST,lf16-pkgcdn.pitaya-clientai.com,Direct
-HOST,mensura.cdn-apple.com,Direct
-HOST,ml.cdn-apple.com,Direct
-HOST,news-assets.apple.com,Direct
-HOST,news-client.apple.com,Direct
-HOST,news-edge.apple.com,Direct
-HOST,news-events.apple.com,Direct
-HOST,ocsp.apple.com,Direct
-HOST,ocsp2.apple.com,Direct
-HOST,oscdn.apple.com,Direct
-HOST,podcasts.apple.com,Direct
-HOST,publicassets.cdn-apple.com,Direct
-HOST,store.apple.com,Direct
-HOST,store.storeimages.cdn-apple.com,Direct
-HOST,support.apple.com,Direct
 HOST,trae-api-sg.mchost.guru,Direct
-HOST,weather-map.apple.com,Direct
-HOST,weather-map2.apple.com,Direct
-HOST,www.apple.com,Direct
-HOST,www.support.apple.com,Direct
 HOST-KEYWORD,-tiktokcdn-com,Direct
 HOST-SUFFIX,001dl.cn,Direct
 HOST-SUFFIX,001wifi.com,Direct
@@ -1051,7 +1019,6 @@ HOST-SUFFIX,a8.com,Direct
 HOST-SUFFIX,a9vg.com,Direct
 HOST-SUFFIX,aa5d.com,Direct
 HOST-SUFFIX,aamyoe.com,Direct
-HOST-SUFFIX,aaplimg.com,Direct
 HOST-SUFFIX,aardio.com,Direct
 HOST-SUFFIX,aaread.club,Direct
 HOST-SUFFIX,aarkpbkc.com,Direct
@@ -1569,10 +1536,8 @@ HOST-SUFFIX,appgo.cn,Direct
 HOST-SUFFIX,appgrub.com,Direct
 HOST-SUFFIX,appinn.com,Direct
 HOST-SUFFIX,appjiagu.com,Direct
-HOST-SUFFIX,apple.com.cn,Direct
 HOST-SUFFIX,applinzi.com,Direct
 HOST-SUFFIX,applk.cn,Direct
-HOST-SUFFIX,apps.apple.com,Direct
 HOST-SUFFIX,appsecurity.top,Direct
 HOST-SUFFIX,appshike.com,Direct
 HOST-SUFFIX,appsimg.com,Direct
@@ -5747,7 +5712,6 @@ HOST-SUFFIX,itrus.net.cn,Direct
 HOST-SUFFIX,itruscloud.com,Direct
 HOST-SUFFIX,itrusign.cn,Direct
 HOST-SUFFIX,itrusign.com,Direct
-HOST-SUFFIX,itunes.apple.com,Direct
 HOST-SUFFIX,iuban.com,Direct
 HOST-SUFFIX,iuhtg8.com,Direct
 HOST-SUFFIX,iujkm.com,Direct
@@ -7317,7 +7281,6 @@ HOST-SUFFIX,mulightapp.com,Direct
 HOST-SUFFIX,multimodalmatch.com,Direct
 HOST-SUFFIX,muscdn.com,Direct
 HOST-SUFFIX,museum.ac.cn,Direct
-HOST-SUFFIX,music.apple.com,Direct
 HOST-SUFFIX,musical.ly,Direct
 HOST-SUFFIX,musicd.cc,Direct
 HOST-SUFFIX,musicplusradio.cn,Direct
@@ -7406,7 +7369,6 @@ HOST-SUFFIX,mzksgmex.com,Direct
 HOST-SUFFIX,mznznj.com,Direct
 HOST-SUFFIX,mzres.com,Direct
 HOST-SUFFIX,mzssp.cn,Direct
-HOST-SUFFIX,mzstatic.com,Direct
 HOST-SUFFIX,mzsvn.com,Direct
 HOST-SUFFIX,mzyispmc.com,Direct
 HOST-SUFFIX,n0808.com,Direct
@@ -7710,7 +7672,6 @@ HOST-SUFFIX,oracle-tencent.org,Direct
 HOST-SUFFIX,orange-ci.net,Direct
 HOST-SUFFIX,oray.com,Direct
 HOST-SUFFIX,oray.net,Direct
-HOST-SUFFIX,origin-apple.com,Direct
 HOST-SUFFIX,originpic.com,Direct
 HOST-SUFFIX,ortc.cc,Direct
 HOST-SUFFIX,orvaegao.com,Direct

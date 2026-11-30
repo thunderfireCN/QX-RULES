@@ -1,21 +1,20 @@
 # NAME: Reject
-# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + Reukix/ukix + thunderfireCN/QX-RULES)
+# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + Reukix/ukix)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-29 16:01:20 UTC
-# SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Spotify (Reukix/ukix); Apple-local (thunderfireCN/QX-RULES)
-# HOST: 1421
+# UPDATED: 2026-11-30 02:04:11 UTC
+# SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Spotify (Reukix/ukix)
+# HOST: 1402
 # HOST-KEYWORD: 173
-# HOST-SUFFIX: 149247
+# HOST-SUFFIX: 149228
 # HOST-WILDCARD: 15
 # IP-CIDR: 64
 # IP6-CIDR: 4
 # AND: 1
-# TOTAL: 150925
-# FROM Tracking: 68 rules (ConnersHua/RuleGo Tracking.list)
+# TOTAL: 150887
+# FROM Tracking: 67 rules (ConnersHua/RuleGo Tracking.list)
 # FROM Advertising: 870 rules (ConnersHua/RuleGo Advertising.list)
-# FROM AWAvenue: 392 rules (TG-Twilight/AWAvenue-Ads-Rule AWAvenue-Ads-Rule-QuantumultX.list)
+# FROM AWAvenue: 391 rules (TG-Twilight/AWAvenue-Ads-Rule AWAvenue-Ads-Rule-QuantumultX.list)
 # FROM Spotify: 1 rules (Reukix/ukix Spotify.sgmodule)
-# FROM Apple-local: 16 rules (thunderfireCN/QX-RULES apple-reject.list)
 
 HOST,118.89.204.198,Reject
 HOST,1oavsblobprodcus350.blob.core.windows.net,Reject
@@ -38,7 +37,6 @@ HOST,abtest.alibaba.com,Reject
 HOST,abyss.cyapi.cn,Reject
 HOST,ac.dun.163yun.com,Reject
 HOST,ac3.msn.com,Reject
-HOST,acfeedbackws.icloud.com,Reject
 HOST,ackee.tangly1024.com,Reject
 HOST,acr0.samsungcloudsolution.com,Reject
 HOST,acs.56.com,Reject
@@ -357,8 +355,6 @@ HOST,app-monitor.ele.me,Reject
 HOST,app.aplus.pptv.com,Reject
 HOST,appcfg.v.qq.com,Reject
 HOST,appcloud2.in.zhihu.com,Reject
-HOST,appldnld.apple.com,Reject
-HOST,apple.comscoreresearch.com,Reject
 HOST,applog-perf.uc.cn,Reject
 HOST,applogapi.autohome.com.cn,Reject
 HOST,applogios.uc.cn,Reject
@@ -481,7 +477,6 @@ HOST,credits.bz.mgtv.com,Reject
 HOST,credits2.bz.mgtv.com,Reject
 HOST,credits3.bz.mgtv.com,Reject
 HOST,crsoptimizer.conversionrate.store,Reject
-HOST,cstat.cdn-apple.com,Reject
 HOST,ct.niu.xunlei.com,Reject
 HOST,ctr.hd.sohu.com,Reject
 HOST,cwa.html.zone,Reject
@@ -590,7 +585,6 @@ HOST,emoticon.sns.iqiyi.com,Reject
 HOST,encounter.bz.mgtv.com,Reject
 HOST,engine.dcad01.com,Reject
 HOST,err.taobao.com,Reject
-HOST,events-analytics.apple.com,Reject
 HOST,events.jianshu.io,Reject
 HOST,events.observablehq.com,Reject
 HOST,eventv1.leidong.rayenergytech.com,Reject
@@ -608,7 +602,6 @@ HOST,fclick.baidu.com,Reject
 HOST,feed-image.baidu.com,Reject
 HOST,feedback.search.microsoft.com,Reject
 HOST,feedback.windows.com,Reject
-HOST,feedbackws.icloud.com,Reject
 HOST,file.daihuo.qq.com,Reject
 HOST,fkp.samsungcloudsolution.com,Reject
 HOST,fkp.samsungcloudsolution.net,Reject
@@ -639,7 +632,6 @@ HOST,game.weibo.cn,Reject
 HOST,game.weibo.com,Reject
 HOST,game.wostore.cn,Reject
 HOST,gas.data.pplive.com,Reject
-HOST,gdmf.apple.com,Reject
 HOST,gecko-hl.snssdk.com,Reject
 HOST,gecko-lq.snssdk.com,Reject
 HOST,geo.hicloud.com,Reject
@@ -809,7 +801,6 @@ HOST,ks.ferlytc.com,Reject
 HOST,kuaikan.netmon.360safe.com,Reject
 HOST,kwpush.kuwo.cn,Reject
 HOST,l6urqh27.sina.cn,Reject
-HOST,launch.apple.com,Reject
 HOST,launcher.smart-tv.cn,Reject
 HOST,launcherimg.smart-tv.cn,Reject
 HOST,layer.bz.mgtv.com,Reject
@@ -883,7 +874,6 @@ HOST,mclean.uk.cloud.360safe.com,Reject
 HOST,mclick.simba.taobao.com,Reject
 HOST,mdevstat.qqlive.qq.com,Reject
 HOST,mdrecv.app.cntvwb.cn,Reject
-HOST,mesu.apple.com,Reject
 HOST,metrics.beam.cloud,Reject
 HOST,mg.games.sina.com.cn,Reject
 HOST,miav-cse.avlyun.com,Reject
@@ -1028,7 +1018,6 @@ HOST,preview.msn.com,Reject
 HOST,prod.nexusrules.live.com,Reject
 HOST,prom-sdkv2.jysper.net,Reject
 HOST,promote.biz.weibo.cn,Reject
-HOST,proxy.advp.apple.com,Reject
 HOST,proxyhog.prisma-data.net,Reject
 HOST,ps.map.baidu.com,Reject
 HOST,psb.djyde.com,Reject
@@ -1239,12 +1228,7 @@ HOST,susapi.dev.surepush.cn,Reject
 HOST,susapi.lenovomm.com,Reject
 HOST,sv-video.play.aiseet.atianqi.com,Reject
 HOST,sv.map.baidu.com,Reject
-HOST,swcatalog.apple.com,Reject
-HOST,swcdn.apple.com,Reject
-HOST,swdist.apple.com,Reject
-HOST,swdownload.apple.com,Reject
 HOST,switch.cup.com.cn,Reject
-HOST,swscan.apple.com,Reject
 HOST,syh-imp.cdnjtzy.com,Reject
 HOST,syh.zybang.com,Reject
 HOST,szbdyd.com,Reject
@@ -1290,7 +1274,6 @@ HOST,tnc3-alisc1.zijieapi.com,Reject
 HOST,tnc3-bjlgy.bytedance.com,Reject
 HOST,tnc3-bjlgy.zijieapi.com,Reject
 HOST,tob-cms.bj.bcebos.com,Reject
-HOST,token.safebrowsing.apple,Reject
 HOST,tongji.0571ai.cn,Reject
 HOST,tongji.linezing.com,Reject
 HOST,toolbar.msn.com,Reject
@@ -1347,8 +1330,6 @@ HOST,union.gdtimg.com,Reject
 HOST,up.zpic.biz,Reject
 HOST,update.9mod.com,Reject
 HOST,update.lejiao.tv,Reject
-HOST,updates-http.cdn-apple.com,Reject
-HOST,updates.cdn-apple.com,Reject
 HOST,upgrade-update.hismarttv.com,Reject
 HOST,ups.ksmobile.net,Reject
 HOST,usage-ping.brave.com,Reject
@@ -1415,7 +1396,6 @@ HOST,xadx.file.market.xiaomi.com,Reject
 HOST,xblgdvrassets3010.blob.core.windows.net,Reject
 HOST,xcx.dcad01.com,Reject
 HOST,xladapi.izuiyou.com,Reject
-HOST,xp.apple.com,Reject
 HOST,xray.jebe.renren.com,Reject
 HOST,xuv.etherscan.com,Reject
 HOST,xycdn.com,Reject
@@ -7015,7 +6995,6 @@ HOST-SUFFIX,advertiseserve.com,Reject
 HOST-SUFFIX,advertising-cdn.com,Reject
 HOST-SUFFIX,advertising-cdn.dpgmedia.cloud,Reject
 HOST-SUFFIX,advertising.amazon.dev,Reject
-HOST-SUFFIX,advertising.apple.com,Reject
 HOST-SUFFIX,advertising.com,Reject
 HOST-SUFFIX,advertising.goldseek.com,Reject
 HOST-SUFFIX,advertising.speed.cdn.vip.xunlei.com,Reject
@@ -8933,7 +8912,6 @@ HOST-SUFFIX,analytics-dev.mimiyowa.com,Reject
 HOST-SUFFIX,analytics-egain.com,Reject
 HOST-SUFFIX,analytics-em.netlify.app,Reject
 HOST-SUFFIX,analytics-event.com,Reject
-HOST-SUFFIX,analytics-events.apple.com,Reject
 HOST-SUFFIX,analytics-events.inshorts.com,Reject
 HOST-SUFFIX,analytics-fe.digital-cloud-prem.medallia.com,Reject
 HOST-SUFFIX,analytics-fe.digital-cloud-prem.medallia.eu,Reject
@@ -31856,7 +31834,6 @@ HOST-SUFFIX,data.seamless-convert.de,Reject
 HOST-SUFFIX,data.sec.intl.miui.com,Reject
 HOST-SUFFIX,data.sec.miui.com,Reject
 HOST-SUFFIX,data.sector7.com,Reject
-HOST-SUFFIX,data.securemetrics-apple.com,Reject
 HOST-SUFFIX,data.seesight-tours.com,Reject
 HOST-SUFFIX,data.segugio.it,Reject
 HOST-SUFFIX,data.sejfy-antywlamaniowe.pl,Reject
@@ -34924,7 +34901,6 @@ HOST-SUFFIX,druhu.amerisleep.com,Reject
 HOST-SUFFIX,drumfills.com,Reject
 HOST-SUFFIX,drupalcms-sgtm-staging.1800gotjunk.com,Reject
 HOST-SUFFIX,drupalcms-sgtm.1800gotjunk.com,Reject
-HOST-SUFFIX,drupalmetrics.ppg.apple.com,Reject
 HOST-SUFFIX,druxxo.com,Reject
 HOST-SUFFIX,druzja.canmart.co.kr,Reject
 HOST-SUFFIX,drvczg.levtech.jp,Reject
@@ -46193,7 +46169,6 @@ HOST-SUFFIX,graduate59.com,Reject
 HOST-SUFFIX,graduateamazingly.com,Reject
 HOST-SUFFIX,gradwcntoprvn.online,Reject
 HOST-SUFFIX,grafana-agent.cuboxx.io,Reject
-HOST-SUFFIX,graffiti-tags.apple.com,Reject
 HOST-SUFFIX,grain.ekvintagewood.com,Reject
 HOST-SUFFIX,grainmass.com,Reject
 HOST-SUFFIX,grainsglints.cfd,Reject
@@ -55111,14 +55086,10 @@ HOST-SUFFIX,iad-05.braze.com,Reject
 HOST-SUFFIX,iad-06.braze.com,Reject
 HOST-SUFFIX,iad-08.braze.com,Reject
 HOST-SUFFIX,iad.anm.co.uk,Reject
-HOST-SUFFIX,iad.apple.com,Reject
-HOST-SUFFIX,iadcontent.apple.com,Reject
-HOST-SUFFIX,iadmoo.apple.com,Reject
 HOST-SUFFIX,iads.unity3d.com,Reject
 HOST-SUFFIX,iads.unitychina.cn,Reject
 HOST-SUFFIX,iads.xinmin.cn,Reject
 HOST-SUFFIX,iadsvbox2.com,Reject
-HOST-SUFFIX,iadworkbench.apple.com,Reject
 HOST-SUFFIX,iaefd.katespade.com,Reject
 HOST-SUFFIX,iaets.kodiakcakes.com,Reject
 HOST-SUFFIX,iagol.spotonfence.com,Reject
@@ -77902,7 +77873,6 @@ HOST-SUFFIX,metrics-api.librato.com,Reject
 HOST-SUFFIX,metrics-broker.prod.p.tf1.fr,Reject
 HOST-SUFFIX,metrics-cbslocal-com.cdn.ampproject.org,Reject
 HOST-SUFFIX,metrics-cns.panasonic.com,Reject
-HOST-SUFFIX,metrics-config.icloud.com,Reject
 HOST-SUFFIX,metrics-content.duckduckgo.com,Reject
 HOST-SUFFIX,metrics-fe-na1.hubspot.com,Reject
 HOST-SUFFIX,metrics-ieeexplore.ieee.org,Reject
@@ -78147,7 +78117,6 @@ HOST-SUFFIX,metrics.api.drift.com,Reject
 HOST-SUFFIX,metrics.api.yle.fi,Reject
 HOST-SUFFIX,metrics.apia.com.au,Reject
 HOST-SUFFIX,metrics.aplus.net,Reject
-HOST-SUFFIX,metrics.apple.com,Reject
 HOST-SUFFIX,metrics.apps.ge.com,Reject
 HOST-SUFFIX,metrics.aptaclub.co.uk,Reject
 HOST-SUFFIX,metrics.aquacadabra.com,Reject
@@ -79287,7 +79256,6 @@ HOST-SUFFIX,metrics.ibis-budget-bremen.com,Reject
 HOST-SUFFIX,metrics.ibis-styles-nagold.com,Reject
 HOST-SUFFIX,metrics.ice.gov,Reject
 HOST-SUFFIX,metrics.icemakerdirect.com,Reject
-HOST-SUFFIX,metrics.icloud.com,Reject
 HOST-SUFFIX,metrics.iconfitness.com,Reject
 HOST-SUFFIX,metrics.idealisalvas.hu,Reject
 HOST-SUFFIX,metrics.identityguard.com,Reject
@@ -79830,7 +79798,6 @@ HOST-SUFFIX,metrics.mysynchrony.com,Reject
 HOST-SUFFIX,metrics.mytributes.com.au,Reject
 HOST-SUFFIX,metrics.myvi.in,Reject
 HOST-SUFFIX,metrics.myyellow.com,Reject
-HOST-SUFFIX,metrics.mzstatic.com,Reject
 HOST-SUFFIX,metrics.n-tv.de,Reject
 HOST-SUFFIX,metrics.nab.com.au,Reject
 HOST-SUFFIX,metrics.nabbroker.com.au,Reject
@@ -84303,13 +84270,10 @@ HOST-SUFFIX,newosama.com,Reject
 HOST-SUFFIX,newperspective.americanexpress.com,Reject
 HOST-SUFFIX,newrevive.detik.com,Reject
 HOST-SUFFIX,newrotatormarch23.bid,Reject
-HOST-SUFFIX,news-app-events.apple.com,Reject
 HOST-SUFFIX,news-cdn.site,Reject
-HOST-SUFFIX,news-events.apple.com,Reject
 HOST-SUFFIX,news-headlines.co,Reject
 HOST-SUFFIX,news-img.site,Reject
 HOST-SUFFIX,news-info.gcgfinancial.com,Reject
-HOST-SUFFIX,news-sports-events.apple.com,Reject
 HOST-SUFFIX,news.aeromarkltd.co.uk,Reject
 HOST-SUFFIX,news.azcapitoltimes.com,Reject
 HOST-SUFFIX,news.batimat.com,Reject
@@ -99508,8 +99472,6 @@ HOST-SUFFIX,secureforms.xperthr.nl,Reject
 HOST-SUFFIX,securegfm.com,Reject
 HOST-SUFFIX,securehostdns.com,Reject
 HOST-SUFFIX,secureinfo.edc.ca,Reject
-HOST-SUFFIX,securemetrics-z.v.aaplimg.com,Reject
-HOST-SUFFIX,securemvt.apple.com,Reject
 HOST-SUFFIX,securestats.callawaygolf.com,Reject
 HOST-SUFFIX,securestats.dagensmedia.se,Reject
 HOST-SUFFIX,securestats.odysseygolf.com,Reject
@@ -128695,7 +128657,6 @@ HOST-SUFFIX,support.ricoh.fr,Reject
 HOST-SUFFIX,support2.flex.com,Reject
 HOST-SUFFIX,support3.flex.com,Reject
 HOST-SUFFIX,supportiveinvoicevarnish.com,Reject
-HOST-SUFFIX,supportmetrics.apple.com,Reject
 HOST-SUFFIX,supports.amputee-coalition.org,Reject
 HOST-SUFFIX,supportsentparticle.com,Reject
 HOST-SUFFIX,supportwaves.com,Reject
