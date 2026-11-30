@@ -1,12 +1,12 @@
 # NAME: Apple
 # AUTHOR: thunderfireCN (Apple rules extracted from Advertising.list + Proxy.list + China.list)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 02:07:57 UTC
+# UPDATED: 2026-11-30 03:18:57 UTC
 # SOURCE: local apple-reject.list + apple-proxy.list + apple-direct.list (thunderfireCN/QX-RULES); upstream true-Apple domains from Repcz/Tool + ConnersHua/RuleGo (see is_apple_rule)
-# NOTE: mixed tags — Reject/Proxy/Direct per rule, do NOT set force-policy on the QX entry for this file (it would override all rules to one policy). Place this list FIRST in QX filter_remote, above Advertising / Proxy / ChinaMax.
+# NOTE: mixed tags — Reject/Outer/Direct per rule, do NOT set force-policy on the QX entry for this file (it would override all rules to one policy). Place this list FIRST in QX filter_remote, above Advertising / Proxy / ChinaMax.
 # TOTAL: 158
 # Reject: 44
-# Proxy: 77
+# Outer: 77
 # Direct: 37
 
 # --- Reject: 防更新 (mesu/gdmf/appldnld/...) + 上报拦截 (feedback/metrics/...) ---
@@ -55,84 +55,84 @@ HOST-SUFFIX,securemetrics-z.v.aaplimg.com,Reject
 HOST-SUFFIX,securemvt.apple.com,Reject
 HOST-SUFFIX,supportmetrics.apple.com,Reject
 
-# --- Proxy: iCloud / Apple ID / Siri / Siri AI / PCC / 定位 / 地图 / 天气 / 股票 / 开发者 / TestFlight / 购买验证 ---
-HOST,api.smoot.apple.cn,Proxy
-HOST,apple-relay.apple.com,Proxy
-HOST,appleid.apple.com,Proxy
-HOST,appleid.cdn-apple.com,Proxy
-HOST,cds.apple.com,Proxy
-HOST,cdsassets.apple.com,Proxy
-HOST,cl1.apple.com,Proxy
-HOST,cl2-cn.apple.com,Proxy
-HOST,cl2.apple.com,Proxy
-HOST,cl3.apple.com,Proxy
-HOST,cl4-cn.apple.com,Proxy
-HOST,cl4.apple.com,Proxy
-HOST,cl5.apple.com,Proxy
-HOST,client-api.itunes.apple.com,Proxy
-HOST,clientflow.apple.com,Proxy
-HOST,cn-smp-paymentservices.apple.com,Proxy
-HOST,cstat.apple.com,Proxy
-HOST,dejavu.apple.com,Proxy
-HOST,developer.apple.com,Proxy
-HOST,experiments.apple.com,Proxy
-HOST,fides-pol.apple.com,Proxy
-HOST,gs-loc-cn.apple.com,Proxy
-HOST,gs-loc.apple.com,Proxy
-HOST,guzzoni.apple.com,Proxy
-HOST,hls-amt.itunes.apple.com,Proxy
-HOST,hls.itunes.apple.com,Proxy
-HOST,idmsa.apple.com,Proxy
-HOST,inappcheck.itunes.apple.com,Proxy
-HOST,init-kt.apple.com,Proxy
-HOST,init-p01md.apple.com,Proxy
-HOST,init-p01st.push.apple.com,Proxy
-HOST,init-s01st.push.apple.com,Proxy
-HOST,init.ess.apple.com,Proxy
-HOST,init.gc.apple.com,Proxy
-HOST,ipcdn.apple.com,Proxy
-HOST,iphone-ld.apple.com,Proxy
-HOST,itunesconnect.apple.com,Proxy
-HOST,linear.tv.apple.com,Proxy
-HOST,lookup-api.apple.com,Proxy
-HOST,maps.apple.com,Proxy
-HOST,np-edge.itunes.apple.com,Proxy
-HOST,ocvideo.apple.com,Proxy
-HOST,pancake.apple.com,Proxy
-HOST,pba0.apple.com,Proxy
-HOST,play-edge.itunes.apple.com,Proxy
-HOST,ropes.apple.com,Proxy
-HOST,sequoia.apple.com,Proxy
-HOST,sh-pod1-smp-device.apple.com,Proxy
-HOST,sh-pod2-smp-device.apple.com,Proxy
-HOST,sh-pod3-smp-device.apple.com,Proxy
-HOST,shazam-insights.cdn-apple.com,Proxy
-HOST,smp-device-content.apple.com,Proxy
-HOST,static.gc.apple.com,Proxy
-HOST,stocks-sparkline.apple.com,Proxy
-HOST,swallow.apple.com,Proxy
-HOST,sylvan.apple.com,Proxy
-HOST,testflight.apple.com,Proxy
-HOST,tj-pod1-smp-device.apple.com,Proxy
-HOST,tj-pod2-smp-device.apple.com,Proxy
-HOST,tj-pod3-smp-device.apple.com,Proxy
-HOST,uts-api.itunes.apple.com,Proxy
-HOST,valid.apple.com,Proxy
-HOST,weather-data.apple.com,Proxy
-HOST,weatherkit.apple.com,Proxy
-HOST-KEYWORD,amp-api,Proxy
-HOST-SUFFIX,app.apple.com,Proxy
-HOST-SUFFIX,apple-cloudkit.com,Proxy
-HOST-SUFFIX,apple-dns.net,Proxy
-HOST-SUFFIX,apple-mapkit.com,Proxy
-HOST-SUFFIX,applemusic.com,Proxy
-HOST-SUFFIX,icloud-content.com,Proxy
-HOST-SUFFIX,icloud.com,Proxy
-HOST-SUFFIX,issuer.apple.com,Proxy
-HOST-SUFFIX,ls-apple.com,Proxy
-HOST-SUFFIX,ls.apple.com,Proxy
-HOST-SUFFIX,siri.apple.com,Proxy
-HOST-SUFFIX,smoot.apple.com,Proxy
+# --- Outer: iCloud / Apple ID / Siri / Siri AI / PCC / 定位 / 地图 / 天气 / 股票 / 开发者 / TestFlight / 购买验证 ---
+HOST,api.smoot.apple.cn,Outer
+HOST,apple-relay.apple.com,Outer
+HOST,appleid.apple.com,Outer
+HOST,appleid.cdn-apple.com,Outer
+HOST,cds.apple.com,Outer
+HOST,cdsassets.apple.com,Outer
+HOST,cl1.apple.com,Outer
+HOST,cl2-cn.apple.com,Outer
+HOST,cl2.apple.com,Outer
+HOST,cl3.apple.com,Outer
+HOST,cl4-cn.apple.com,Outer
+HOST,cl4.apple.com,Outer
+HOST,cl5.apple.com,Outer
+HOST,client-api.itunes.apple.com,Outer
+HOST,clientflow.apple.com,Outer
+HOST,cn-smp-paymentservices.apple.com,Outer
+HOST,cstat.apple.com,Outer
+HOST,dejavu.apple.com,Outer
+HOST,developer.apple.com,Outer
+HOST,experiments.apple.com,Outer
+HOST,fides-pol.apple.com,Outer
+HOST,gs-loc-cn.apple.com,Outer
+HOST,gs-loc.apple.com,Outer
+HOST,guzzoni.apple.com,Outer
+HOST,hls-amt.itunes.apple.com,Outer
+HOST,hls.itunes.apple.com,Outer
+HOST,idmsa.apple.com,Outer
+HOST,inappcheck.itunes.apple.com,Outer
+HOST,init-kt.apple.com,Outer
+HOST,init-p01md.apple.com,Outer
+HOST,init-p01st.push.apple.com,Outer
+HOST,init-s01st.push.apple.com,Outer
+HOST,init.ess.apple.com,Outer
+HOST,init.gc.apple.com,Outer
+HOST,ipcdn.apple.com,Outer
+HOST,iphone-ld.apple.com,Outer
+HOST,itunesconnect.apple.com,Outer
+HOST,linear.tv.apple.com,Outer
+HOST,lookup-api.apple.com,Outer
+HOST,maps.apple.com,Outer
+HOST,np-edge.itunes.apple.com,Outer
+HOST,ocvideo.apple.com,Outer
+HOST,pancake.apple.com,Outer
+HOST,pba0.apple.com,Outer
+HOST,play-edge.itunes.apple.com,Outer
+HOST,ropes.apple.com,Outer
+HOST,sequoia.apple.com,Outer
+HOST,sh-pod1-smp-device.apple.com,Outer
+HOST,sh-pod2-smp-device.apple.com,Outer
+HOST,sh-pod3-smp-device.apple.com,Outer
+HOST,shazam-insights.cdn-apple.com,Outer
+HOST,smp-device-content.apple.com,Outer
+HOST,static.gc.apple.com,Outer
+HOST,stocks-sparkline.apple.com,Outer
+HOST,swallow.apple.com,Outer
+HOST,sylvan.apple.com,Outer
+HOST,testflight.apple.com,Outer
+HOST,tj-pod1-smp-device.apple.com,Outer
+HOST,tj-pod2-smp-device.apple.com,Outer
+HOST,tj-pod3-smp-device.apple.com,Outer
+HOST,uts-api.itunes.apple.com,Outer
+HOST,valid.apple.com,Outer
+HOST,weather-data.apple.com,Outer
+HOST,weatherkit.apple.com,Outer
+HOST-KEYWORD,amp-api,Outer
+HOST-SUFFIX,app.apple.com,Outer
+HOST-SUFFIX,apple-cloudkit.com,Outer
+HOST-SUFFIX,apple-dns.net,Outer
+HOST-SUFFIX,apple-mapkit.com,Outer
+HOST-SUFFIX,applemusic.com,Outer
+HOST-SUFFIX,icloud-content.com,Outer
+HOST-SUFFIX,icloud.com,Outer
+HOST-SUFFIX,issuer.apple.com,Outer
+HOST-SUFFIX,ls-apple.com,Outer
+HOST-SUFFIX,ls.apple.com,Outer
+HOST-SUFFIX,siri.apple.com,Outer
+HOST-SUFFIX,smoot.apple.com,Outer
 
 # --- Direct: App Store 下载 / 商店 / 音乐 / 官网 / 系统证书 (公开内容, 无账号无位置) ---
 HOST,adcdownload.apple.com,Direct
