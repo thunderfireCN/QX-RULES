@@ -8,6 +8,19 @@ Outputs (repo root, QX .list format):
 - Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW
   + ConnersHua AI.list, tag Proxy
 - ChinaMax_No_IPv6.list   merged ChinaDomain + ChinaIP + ChinaASN, no IPv6, tag ChinaMax
+- Apple.list              ALL Apple-Inc rules extracted from the three
+  lists above (local apple-*.list + upstream true-Apple domains),
+  mixed tags Reject/Proxy/Direct, in that order. QX entry for this
+  file must NOT set force-policy: the file already carries its own
+  policy per rule, and force-policy would override all of them to
+  one policy. Place it FIRST in QX filter_remote, above the three.
+  Apple rules are removed from the three lists, no duplicates.
+  Extraction predicate is_apple_rule() below: Apple-owned domains
+  only (apple.com / icloud.com / mzstatic.com / aaplimg.com /
+  cdn-apple.com / apple-dns.net / apple-mapkit.com / ...). Lookalikes
+  stay where they are: hicloud (Huawei), micloud (Xiaomi),
+  appleapp.* (third-party resellers), pineapple/smooth words, etc.
+  are NOT Apple-Inc and are NOT moved.
 
 Usage: python3 scripts/update_rules.py   (run from the repo root)
 
@@ -89,16 +102,9 @@ OUTPUTS = [
                 "file": "Spotify.sgmodule",
                 "parser": "sgmodule",
             },
-            {
-                # Lyn 的本地 Apple 规则 (filter_local # Apple 段搬过来):
-                # 防更新 9 条 + 上报拦截 3 条. 本地文件, 不走网络,
-                # 每 48 小时同步重建时一起并入, 不会被上游覆盖.
-                "name": "Apple-local",
-                "url": "local:apple-reject.list",
-                "repo": "thunderfireCN/QX-RULES",
-                "file": "apple-reject.list",
-                "parser": "local",
-            },
+            # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list
+            # (本地 apple-reject.list + 上游真 Apple 域名, 见 is_apple_rule),
+            # 本表只留非 Apple 规则, 不重复.
         ],
         "drop_ipv6": False,
     },
@@ -113,15 +119,7 @@ OUTPUTS = [
                 "repo": "ConnersHua/RuleGo",
                 "file": "AI.list",
             },
-            {
-                # Lyn 的本地 Apple 规则: iCloud / Apple ID / Siri /
-                # Siri AI / Apple Intelligence / PCC, 全部走代理.
-                "name": "Apple-local",
-                "url": "local:apple-proxy.list",
-                "repo": "thunderfireCN/QX-RULES",
-                "file": "apple-proxy.list",
-                "parser": "local",
-            },
+            # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list.
             {
                 # Lyn 的本地 IBKR 规则 (filter_local # IBKR -> Outer):
                 # 3 条关键词盖住 interactivebrokers.com / ibkr.com /
@@ -140,14 +138,7 @@ OUTPUTS = [
         "tag": "Direct",
         "sources": ["ChinaDomain", "ChinaIP", "ChinaASN"],
         "extra_sources": [
-            {
-                # Lyn 的本地 Apple 规则: App Store 下载走直连.
-                "name": "Apple-local",
-                "url": "local:apple-direct.list",
-                "repo": "thunderfireCN/QX-RULES",
-                "file": "apple-direct.list",
-                "parser": "local",
-            },
+            # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list.
             {
                 # GEOIP,CN 兜底: 原在 Lyn filter_local 第 82 行, 2026-11-29
                 # 搬进 ChinaMax 末尾. filter_local 先于远程匹配, 放本地
@@ -181,6 +172,63 @@ TYPE_MAP = {
     "DOMAIN-WILDCARD": "HOST-WILDCARD",
     "IP-CIDR6": "IP6-CIDR",
 }
+
+# --- Apple.list 提取口径 (2026-11-30, Lyn 亲定: 单独一条分流, 方便抓包排查) ---
+# 只认 Apple 公司自己的域名. 子串匹配会误伤 (hicloud 华为 / micloud
+# 小米 / appleapp.* 第三方经销商 / pineapple / smooth 等词都含 apple
+# 或 cloud, 全都不是 Apple), 所以用后缀白名单, 不用 "apple" in value.
+APPLE_SUFFIXES = [
+    ".apple.com", ".apple.com.cn", ".apple.cn",
+    ".icloud.com", ".icloud-content.com", ".apple-cloudkit.com",
+    ".mzstatic.com", ".aaplimg.com", ".cdn-apple.com",
+    ".apple-dns.net", ".apple-mapkit.com", ".applemusic.com",
+    ".securemetrics-apple.com", ".ls-apple.com", ".origin-apple.com",
+    ".apple",  # token.safebrowsing.apple
+]
+APPLE_EXACT = {
+    "apple.com", "apple.cn", "apple.com.cn", "icloud.com",
+    "icloud-content.com", "apple-cloudkit.com", "mzstatic.com",
+    "aaplimg.com", "cdn-apple.com", "apple-dns.net", "apple-mapkit.com",
+    "applemusic.com", "ls-apple.com", "origin-apple.com",
+    "apple.comscoreresearch.com",
+}
+# 本地 Apple 文件里的规则全部进 Apple.list (含 HOST-KEYWORD amp-api,
+# 它不在上面的后缀口径里, 但那是 Lyn 的本地 Apple 规则).
+APPLE_LOCAL_FILES = {"apple-reject.list", "apple-proxy.list",
+                     "apple-direct.list"}
+# apps.mzstatic.com: Repcz 上游的 Proxy 规则, 早年已定删掉 (它会盖住
+# mzstatic.com 直连, App Store 下载走不了直连). 提取时也不进 Apple.list.
+APPLE_EXCLUDE = {("HOST-SUFFIX", "apps.mzstatic.com")}
+# 策略优先级 (沿用原来三张表的 QX 顺序 Advertising > Proxy > ChinaMax):
+# Reject 最高, Proxy 其次, Direct 最低. Apple.list 里同理.
+APPLE_TAG_ORDER = ["Reject", "Proxy", "Direct"]
+
+
+def is_apple_rule(rtype, value):
+    """True if this is an Apple-Inc domain rule (HOST / HOST-SUFFIX)."""
+    if rtype not in ("HOST", "HOST-SUFFIX"):
+        return False
+    v = value.lower()
+    return v in APPLE_EXACT or any(v.endswith(s) for s in APPLE_SUFFIXES)
+
+
+def _covered_by(rtype, value, suffixes, keywords):
+    """Return the covering suffix/keyword if value is covered, else None.
+
+    A HOST is covered by a suffix with the SAME value too
+    (HOST-SUFFIX,news-events.apple.com covers HOST,news-events.apple.com);
+    a HOST-SUFFIX is only covered by a strictly broader parent suffix,
+    or by the same suffix in a higher tag (duplicate, drop the lower).
+    """
+    if any(k in value for k in keywords):
+        return True
+    if value in suffixes:
+        return value
+    parts = value.split(".")
+    for i in range(1, len(parts)):
+        if ".".join(parts[i:]) in suffixes:
+            return ".".join(parts[i:])
+    return None
 
 
 def fetch(url):
@@ -337,7 +385,7 @@ def minimize_rules(merged):
     return kept, removed
 
 
-def build_output(spec, root):
+def build_output(spec, root, apple_pool=None):
     merged = {}
     dropped_ipv6 = 0
     per_source = {}
@@ -371,6 +419,16 @@ def build_output(spec, root):
             merged[(rtype, value)] = True
             seen.add((rtype, value))
         per_source[label] = seen
+    # --- Apple 提取: 上游里真 Apple 公司的规则提到 Apple.list, 不留在这里 ---
+    # 本地 apple-*.list 由 build_apple_list() 直接读, 不经过这里.
+    apple_here = {r for r in merged if is_apple_rule(*r)}
+    apple_here -= APPLE_EXCLUDE
+    if apple_pool is not None and apple_here:
+        apple_pool.setdefault(spec["tag"], set()).update(apple_here)
+        print(f"[{spec['file']}] extracted {len(apple_here)} Apple rules "
+              f"to Apple.list")
+    merged = {r: True for r in merged if r not in apple_here
+              and r not in APPLE_EXCLUDE}
     merged, removed = minimize_rules(merged)
     if removed:
         print(f"[{spec['file']}] minimized: removed "
@@ -447,16 +505,119 @@ def build_output(spec, root):
     return True
 
 
+def build_apple_list(apple_pool, root):
+    """Build Apple.list from the extracted pool + local apple-*.list files.
+
+    Pool keys are tags (Reject/Proxy/Direct). Minimize is done PER TAG:
+    a Proxy suffix must NOT swallow a Reject host, etc. — that would
+    change its policy. Then cross-policy shadowing is resolved by
+    precedence Reject > Proxy > Direct: a rule fully covered by a
+    HIGHER-precedence rule is dropped (it never fired in the old
+    setup either, because the higher list was matched first in QX).
+    A rule covered only by a LOWER-precedence rule is kept — QX's
+    HOST > HOST-SUFFIX type priority makes the specific HOST win.
+    Sections are written Reject, Proxy, Direct in that order.
+    Returns True if the file changed.
+    """
+    tag_of_file = {"apple-reject.list": "Reject",
+                   "apple-proxy.list": "Proxy",
+                   "apple-direct.list": "Direct"}
+    for fname, tag in tag_of_file.items():
+        with open(os.path.join(root, fname), encoding="utf-8") as fh:
+            for rtype, value in parse_rules(fh.read()):
+                if (rtype, value) not in APPLE_EXCLUDE:
+                    apple_pool.setdefault(tag, set()).add((rtype, value))
+    # Per-tag minimize, then cross-policy drop of shadowed rules.
+    kept = {}
+    for tag in APPLE_TAG_ORDER:
+        rules, removed = minimize_rules(apple_pool.get(tag, set()))
+        kept[tag] = set(rules)
+        if removed:
+            print(f"[Apple.list/{tag}] minimized: removed "
+                  f"{sum(removed.values())} {removed}")
+    for i, tag in enumerate(APPLE_TAG_ORDER):
+        higher = APPLE_TAG_ORDER[:i]
+        if not higher:
+            continue
+        hsuffix = {v for ht in higher for (t, v) in kept[ht]
+                   if t == "HOST-SUFFIX"}
+        hkey = {v for ht in higher for (t, v) in kept[ht]
+                if t == "HOST-KEYWORD"}
+        drop = set()
+        for (t, v) in kept[tag]:
+            if t in ("HOST", "HOST-SUFFIX") and _covered_by(t, v, hsuffix, hkey):
+                drop.add((t, v))
+        if drop:
+            kept[tag] -= drop
+            print(f"[Apple.list/{tag}] cross-policy dropped (shadowed by "
+                  f"higher tag): {sorted(drop)}")
+    total = sum(len(v) for v in kept.values())
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    header = [
+        "# NAME: Apple",
+        "# AUTHOR: thunderfireCN (Apple rules extracted from "
+        "Advertising.list + Proxy.list + ChinaMax_No_IPv6.list)",
+        "# REPO: https://github.com/thunderfireCN/QX-RULES",
+        f"# UPDATED: {now} UTC",
+        "# SOURCE: local apple-reject.list + apple-proxy.list + "
+        "apple-direct.list (thunderfireCN/QX-RULES); upstream true-Apple "
+        "domains from Repcz/Tool + ConnersHua/RuleGo (see is_apple_rule)",
+        "# NOTE: mixed tags — Reject/Proxy/Direct per rule, do NOT set "
+        "force-policy on the QX entry for this file (it would override "
+        "all rules to one policy). Place this list FIRST in QX "
+        "filter_remote, above Advertising / Proxy / ChinaMax.",
+        "# TOTAL: " + str(total),
+    ]
+    for tag in APPLE_TAG_ORDER:
+        header.append(f"# {tag}: {len(kept[tag])}")
+    lines = list(header) + [""]
+    notes = {
+        "Reject": "# --- Reject: 防更新 (mesu/gdmf/appldnld/...) + 上报拦截 "
+                  "(feedback/metrics/...) ---",
+        "Proxy": "# --- Proxy: iCloud / Apple ID / Siri / Siri AI / "
+                 "PCC / 定位 / 地图 / 天气 / 股票 / 开发者 / TestFlight / "
+                 "购买验证 ---",
+        "Direct": "# --- Direct: App Store 下载 / 商店 / 音乐 / 官网 / "
+                  "系统证书 (公开内容, 无账号无位置) ---",
+    }
+    for tag in APPLE_TAG_ORDER:
+        lines.append(notes[tag])
+        for (rtype, value) in sorted(
+                kept[tag],
+                key=lambda rv: (TYPE_ORDER.index(rv[0]), rv[1])):
+            lines.append(f"{rtype},{value},{tag}")
+        lines.append("")
+    path = os.path.join(root, "Apple.list")
+    comparable = [ln.strip() for ln in lines
+                  if ln.strip() and not ln.strip().startswith("# UPDATED:")]
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            existing = [ln.strip() for ln in fh
+                        if ln.strip()
+                        and not ln.strip().startswith("# UPDATED:")]
+        if existing == comparable:
+            print(f"[Apple.list] unchanged ({total} rules)")
+            return False
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print(f"[Apple.list] wrote {total} rules "
+          f"({', '.join(f'{t} {len(kept[t])}' for t in APPLE_TAG_ORDER)})")
+    return True
+
+
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     changed = []
     failed = []
+    apple_pool = {}
     for spec in OUTPUTS:
-        result = build_output(spec, root)
+        result = build_output(spec, root, apple_pool)
         if result is None:
             failed.append(spec["file"])
         elif result:
             changed.append(spec["file"])
+    if build_apple_list(apple_pool, root):
+        changed.append("Apple.list")
     print("changed:", changed if changed else "none")
     if failed:
         print("skipped (source fetch failed):", failed)
