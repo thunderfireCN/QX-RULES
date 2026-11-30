@@ -228,6 +228,19 @@ APPLE_LOCAL_FILES = {"apple-reject.list", "apple-proxy.list",
 # apps.mzstatic.com: Repcz 上游的 Proxy 规则, 早年已定删掉 (它会盖住
 # mzstatic.com 直连, App Store 下载走不了直连). 提取时也不进 Apple.list.
 APPLE_EXCLUDE = {("HOST-SUFFIX", "apps.mzstatic.com")}
+# 本地直连优先: apple-direct.list 里点名要直连的 host, 上游的 Proxy
+# 拷贝不再进 Apple.list 的池子 (否则池子里同时有 Outer 和 Direct
+# 两份, QX 先命中 Outer 那节, 直连那份永远是死规则). 只管上游拷贝,
+# 本地文件照常读 (build_apple_list 不在这里拦).
+# 2026-11-30: App Store 刷新接口 (amp-api / client-api / lookup /
+# uts / hls / bag) 从代理挪到直连, 改善下拉刷新卡顿.
+APPLE_DIRECT_OVERRIDE = {
+    ("HOST", "client-api.itunes.apple.com"),
+    ("HOST", "lookup-api.apple.com"),
+    ("HOST", "uts-api.itunes.apple.com"),
+    ("HOST", "hls.itunes.apple.com"),
+    ("HOST", "hls-amt.itunes.apple.com"),
+}
 # 策略优先级 (沿用原来三张表的 QX 顺序 Advertising > Proxy > ChinaMax):
 # Reject 最高, Proxy 其次, Direct 最低. Apple.list 里同理.
 APPLE_TAG_ORDER = ["Reject", "Proxy", "Direct"]
@@ -464,8 +477,9 @@ def build_output(spec, root, apple_pool=None):
     apple_here = {r for r in merged if is_apple_rule(*r)}
     apple_here -= APPLE_EXCLUDE
     if apple_pool is not None and apple_here:
-        apple_pool.setdefault(spec["tag"], set()).update(apple_here)
-        print(f"[{spec['file']}] extracted {len(apple_here)} Apple rules "
+        pooled = apple_here - APPLE_DIRECT_OVERRIDE
+        apple_pool.setdefault(spec["tag"], set()).update(pooled)
+        print(f"[{spec['file']}] extracted {len(pooled)} Apple rules "
               f"to Apple.list")
     merged = {r: True for r in merged if r not in apple_here
               and r not in APPLE_EXCLUDE}
