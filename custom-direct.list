@@ -1,0 +1,7 @@
+# 自定义补充 - direct
+# 来源: Lyn 发来的 QX 日志 / App 报错里走 FINAL 的视频 CDN, 按"视频 CDN
+# 走直连"的规矩补进 China.list (QX 里 tag=China, force-policy=direct)
+# 并入 China.list, 由 scripts/update_rules.py 的 ChinaMax 构建时合并.
+# 2026-11-30: yzzy31-play.com (韩小圈视频 CDN, cdn.yzzy31-play.com;
+# 走代理报 HTTP 403, 关 QX 直连就流畅, 和之前 iDuanJu/红果一个道理)
+HOST-SUFFIX,yzzy31-play.com
