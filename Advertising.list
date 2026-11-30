@@ -1,20 +1,21 @@
 # NAME: Reject
-# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + Reukix/ukix)
+# AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + Reukix/ukix + fmz200/wool_scripts)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 02:04:11 UTC
-# SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Spotify (Reukix/ukix)
+# UPDATED: 2026-11-30 08:14:25 UTC
+# SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Spotify (Reukix/ukix); Twitter (fmz200/wool_scripts)
 # HOST: 1402
 # HOST-KEYWORD: 173
-# HOST-SUFFIX: 149228
+# HOST-SUFFIX: 149233
 # HOST-WILDCARD: 15
 # IP-CIDR: 64
 # IP6-CIDR: 4
 # AND: 1
-# TOTAL: 150887
+# TOTAL: 150892
 # FROM Tracking: 67 rules (ConnersHua/RuleGo Tracking.list)
 # FROM Advertising: 870 rules (ConnersHua/RuleGo Advertising.list)
 # FROM AWAvenue: 391 rules (TG-Twilight/AWAvenue-Ads-Rule AWAvenue-Ads-Rule-QuantumultX.list)
 # FROM Spotify: 1 rules (Reukix/ukix Spotify.sgmodule)
+# FROM Twitter: 6 rules (fmz200/wool_scripts Twitter.snippet)
 
 HOST,118.89.204.198,Reject
 HOST,1oavsblobprodcus350.blob.core.windows.net,Reject
@@ -88160,6 +88161,7 @@ HOST-SUFFIX,p.tesiterv.hu,Reject
 HOST-SUFFIX,p.timelesssong.com,Reject
 HOST-SUFFIX,p.tizonaa.com,Reject
 HOST-SUFFIX,p.tryretool.com,Reject
+HOST-SUFFIX,p.twitter.com,Reject
 HOST-SUFFIX,p.typekit.net,Reject
 HOST-SUFFIX,p.versacommerce.de,Reject
 HOST-SUFFIX,p.victoria.dev,Reject
@@ -98900,6 +98902,7 @@ HOST-SUFFIX,screensnaps.top,Reject
 HOST-SUFFIX,screenstudio.vip,Reject
 HOST-SUFFIX,screwup.me,Reject
 HOST-SUFFIX,scribblestring.com,Reject
+HOST-SUFFIX,scribe.twitter.com,Reject
 HOST-SUFFIX,scribe.wongnai.com,Reject
 HOST-SUFFIX,scrippscookingchannel.cookingchanneltv.com,Reject
 HOST-SUFFIX,scrippsfoodnetnew.foodnetwork.com,Reject
@@ -129354,7 +129357,9 @@ HOST-SUFFIX,syncope12.top,Reject
 HOST-SUFFIX,syndenizen.shop,Reject
 HOST-SUFFIX,syndesmos.bambelo.com,Reject
 HOST-SUFFIX,syndicatedsearch.goog,Reject
+HOST-SUFFIX,syndication-o.twitter.com,Reject
 HOST-SUFFIX,syndication.trafficreps.com,Reject
+HOST-SUFFIX,syndication.twitter.com,Reject
 HOST-SUFFIX,synergy-e.com,Reject
 HOST-SUFFIX,synonymoussticks.com,Reject
 HOST-SUFFIX,synopsis95.com,Reject
@@ -142235,6 +142240,7 @@ HOST-SUFFIX,urlcqusrhzcjp.website,Reject
 HOST-SUFFIX,urlet.cn,Reject
 HOST-SUFFIX,urlhausa.com,Reject
 HOST-SUFFIX,urlir.sophiawebster.com,Reject
+HOST-SUFFIX,urls.api.twitter.com,Reject
 HOST-SUFFIX,urmgui.nationsphotolab.com,Reject
 HOST-SUFFIX,urmoaztq.www.bayesian.co,Reject
 HOST-SUFFIX,urnki.pjsalvage.com,Reject
