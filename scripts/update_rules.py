@@ -12,7 +12,7 @@ Outputs (repo root, QX .list format):
   content, shorter name)
 - Apple.list              ALL Apple-Inc rules extracted from the three
   lists above (local apple-*.list + upstream true-Apple domains),
-  mixed tags Reject/Proxy/Direct, in that order. QX entry for this
+  mixed tags Reject/Outer/Direct, in that order. QX entry for this
   file must NOT set force-policy: the file already carries its own
   policy per rule, and force-policy would override all of them to
   one policy. Place it FIRST in QX filter_remote, above the three.
@@ -210,6 +210,13 @@ APPLE_EXCLUDE = {("HOST-SUFFIX", "apps.mzstatic.com")}
 # 策略优先级 (沿用原来三张表的 QX 顺序 Advertising > Proxy > ChinaMax):
 # Reject 最高, Proxy 其次, Direct 最低. Apple.list 里同理.
 APPLE_TAG_ORDER = ["Reject", "Proxy", "Direct"]
+# 写进 Apple.list 时的实际策略名: QX 里没有 force-policy 兜底, 文件里写
+# 什么策略就走什么. Lyn 的代理策略组叫 Outer (Proxy.list 靠
+# force-policy=Outer 才走到 Outer, 文件里写的 Proxy 只是个摆设); 所以
+# Apple.list 里代理那组必须写 Outer, 写 Proxy 会走到 QX 内置的 PROXY,
+# 不是他的 Outer. Reject / Direct 是 QX 内置策略, 和原来两张表的
+# force-policy 一致, 不用改.
+APPLE_OUTPUT_TAG = {"Reject": "Reject", "Proxy": "Outer", "Direct": "Direct"}
 
 
 def is_apple_rule(rtype, value):
@@ -572,19 +579,19 @@ def build_apple_list(apple_pool, root):
         "# SOURCE: local apple-reject.list + apple-proxy.list + "
         "apple-direct.list (thunderfireCN/QX-RULES); upstream true-Apple "
         "domains from Repcz/Tool + ConnersHua/RuleGo (see is_apple_rule)",
-        "# NOTE: mixed tags — Reject/Proxy/Direct per rule, do NOT set "
+        "# NOTE: mixed tags — Reject/Outer/Direct per rule, do NOT set "
         "force-policy on the QX entry for this file (it would override "
         "all rules to one policy). Place this list FIRST in QX "
         "filter_remote, above Advertising / Proxy / ChinaMax.",
         "# TOTAL: " + str(total),
     ]
     for tag in APPLE_TAG_ORDER:
-        header.append(f"# {tag}: {len(kept[tag])}")
+        header.append(f"# {APPLE_OUTPUT_TAG[tag]}: {len(kept[tag])}")
     lines = list(header) + [""]
     notes = {
         "Reject": "# --- Reject: 防更新 (mesu/gdmf/appldnld/...) + 上报拦截 "
                   "(feedback/metrics/...) ---",
-        "Proxy": "# --- Proxy: iCloud / Apple ID / Siri / Siri AI / "
+        "Proxy": "# --- Outer: iCloud / Apple ID / Siri / Siri AI / "
                  "PCC / 定位 / 地图 / 天气 / 股票 / 开发者 / TestFlight / "
                  "购买验证 ---",
         "Direct": "# --- Direct: App Store 下载 / 商店 / 音乐 / 官网 / "
@@ -595,7 +602,7 @@ def build_apple_list(apple_pool, root):
         for (rtype, value) in sorted(
                 kept[tag],
                 key=lambda rv: (TYPE_ORDER.index(rv[0]), rv[1])):
-            lines.append(f"{rtype},{value},{tag}")
+            lines.append(f"{rtype},{value},{APPLE_OUTPUT_TAG[tag]}")
         lines.append("")
     path = os.path.join(root, "Apple.list")
     comparable = [ln.strip() for ln in lines
@@ -611,7 +618,7 @@ def build_apple_list(apple_pool, root):
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     print(f"[Apple.list] wrote {total} rules "
-          f"({', '.join(f'{t} {len(kept[t])}' for t in APPLE_TAG_ORDER)})")
+          f"({', '.join(f'{APPLE_OUTPUT_TAG[t]} {len(kept[t])}' for t in APPLE_TAG_ORDER)})")
     return True
 
 
