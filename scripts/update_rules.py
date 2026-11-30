@@ -217,6 +217,16 @@ OUTPUTS = [
                 "file": "geoip-cn.list",
                 "parser": "local",
             },
+            {
+                # Lyn 的自定义补充规则 (视频 CDN, 走代理 403 / 卡顿,
+                # 关 QX 直连就流畅): 韩小圈 cdn.yzzy31-play.com
+                # (2026-11-30). 同 iDuanJu/红果, 视频 CDN 走直连.
+                "name": "Custom-local",
+                "url": "local:custom-direct.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "custom-direct.list",
+                "parser": "local",
+            },
         ],
         "drop_ipv6": True,
         # 自检: 条数区间 + 底子必须在 + 不含 IPv6 + GEOIP 在最后.
@@ -225,6 +235,7 @@ OUTPUTS = [
             "no_apple": True,
             "no_ipv6": True,
             "geoip_last": True,
+            "local_files": ["custom-direct.list"],
             "from_min": {
                 "ChinaMax-base": 100000, "ChinaDomain": 5000,
                 "ChinaIP": 700, "ChinaASN": 2500,
