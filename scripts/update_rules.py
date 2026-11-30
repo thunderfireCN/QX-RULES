@@ -133,6 +133,15 @@ OUTPUTS = [
                 "file": "ibkr-proxy.list",
                 "parser": "local",
             },
+            {
+                # Lyn 的自定义补充规则 (QX 日志里走 FINAL 的非 Apple 域名,
+                # 搞不清默认走代理): rumble.cloud / truthsocial.tv.
+                "name": "Custom-local",
+                "url": "local:custom-proxy.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "custom-proxy.list",
+                "parser": "local",
+            },
         ],
         "drop_ipv6": False,
     },
