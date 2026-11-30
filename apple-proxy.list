@@ -29,13 +29,10 @@ HOST,stocks-edge.apple.com
 HOST,testflight.apple.com
 HOST,developer.apple.com
 HOST,itunesconnect.apple.com
-HOST,client-api.itunes.apple.com
 HOST,inappcheck.itunes.apple.com
 HOST,appleid.cdn-apple.com
-HOST-KEYWORD,amp-api
 HOST,cn-smp-paymentservices.apple.com
 HOST,clientflow.apple.com
-HOST,lookup-api.apple.com
 HOST,cl1.apple.com
 HOST,cl2.apple.com
 HOST,cl3.apple.com
@@ -70,3 +67,6 @@ HOST,cl2-cn.apple.com
 HOST,cl4-cn.apple.com
 HOST,init-kt.apple.com
 HOST-SUFFIX,gc.apple.com
+HOST-SUFFIX,amp-api.music.apple.com
+HOST,amp-api-edge.music.apple.com
+HOST-KEYWORD,amp-api-cn
