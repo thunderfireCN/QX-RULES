@@ -2,6 +2,9 @@
 # 来源: Lyn 发来的 QX 日志 / App 报错里走 FINAL 的视频 CDN, 按"视频 CDN
 # 走直连"的规矩补进 China.list (QX 里 tag=China, force-policy=direct)
 # 并入 China.list, 由 scripts/update_rules.py 的 ChinaMax 构建时合并.
-# 2026-11-30: yzzy31-play.com (韩小圈视频 CDN, cdn.yzzy31-play.com;
-# 走代理报 HTTP 403, 关 QX 直连就流畅, 和之前 iDuanJu/红果一个道理)
-HOST-SUFFIX,yzzy31-play.com
+# 2026-11-30: 韩小圈视频 CDN, 走代理报 HTTP 403, 关 QX 直连就流畅,
+# 同 iDuanJu/红果. 域名带编号轮换 (cdn.yzzy31-play.com -> cdn.yzzy30-play.com),
+# 所以用通配符一次盖住所有编号: *.yzzy*-play.com (各子域名) +
+# yzzy*-play.com (裸域名).
+HOST-WILDCARD,*.yzzy*-play.com
+HOST-WILDCARD,yzzy*-play.com
