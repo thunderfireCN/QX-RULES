@@ -7,7 +7,9 @@ Outputs (repo root, QX .list format):
   + TG-Twilight AWAvenue)
 - Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW
   + ConnersHua AI.list, tag Proxy
-- ChinaMax_No_IPv6.list   merged ChinaDomain + ChinaIP + ChinaASN, no IPv6, tag ChinaMax
+- China.list              merged ChinaDomain + ChinaIP + ChinaASN, no IPv6,
+  tag Direct (renamed 2026-11-30 from ChinaMax_No_IPv6.list — same
+  content, shorter name)
 - Apple.list              ALL Apple-Inc rules extracted from the three
   lists above (local apple-*.list + upstream true-Apple domains),
   mixed tags Reject/Proxy/Direct, in that order. QX entry for this
@@ -41,7 +43,8 @@ Usage: python3 scripts/update_rules.py   (run from the repo root)
   exactly the same hosts.
 - The header names every upstream and, for extra sources, marks how many
   of its rules are in the merged file (the "# FROM ..." line).
-- ChinaMax drops all IP6-CIDR lines (the file is No_IPv6 by name).
+- China.list drops all IP6-CIDR lines (still no IPv6, despite the
+  shorter name).
 - Writes a file only when its content differs apart from the UPDATED
   timestamp. Safe to re-run: no change, no rewrite. If any source of one
   output fails to fetch, that output is skipped (old file kept) and the
@@ -134,8 +137,13 @@ OUTPUTS = [
         "drop_ipv6": False,
     },
     {
-        "file": "ChinaMax_No_IPv6.list",
+        "file": "China.list",
         "tag": "Direct",
+        # Renamed 2026-11-30 from ChinaMax_No_IPv6.list (Lyn: old name
+        # too long). Content unchanged: still drops all IPv6.
+        "note": "Renamed 2026-11-30 from ChinaMax_No_IPv6.list — same "
+                "content (ChinaDomain + ChinaIP + ChinaASN, no IPv6), "
+                "only the name is shorter.",
         "sources": ["ChinaDomain", "ChinaIP", "ChinaASN"],
         "extra_sources": [
             # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list.
@@ -467,6 +475,8 @@ def build_output(spec, root, apple_pool=None):
         f"# UPDATED: {now} UTC",
         f"# SOURCE: {source_line}",
     ]
+    if "note" in spec:
+        header.append(f"# NOTE: {spec['note']}")
     for t in TYPE_ORDER:
         if t in counts:
             header.append(f"# {t}: {counts[t]}")
@@ -556,7 +566,7 @@ def build_apple_list(apple_pool, root):
     header = [
         "# NAME: Apple",
         "# AUTHOR: thunderfireCN (Apple rules extracted from "
-        "Advertising.list + Proxy.list + ChinaMax_No_IPv6.list)",
+        "Advertising.list + Proxy.list + China.list)",
         "# REPO: https://github.com/thunderfireCN/QX-RULES",
         f"# UPDATED: {now} UTC",
         "# SOURCE: local apple-reject.list + apple-proxy.list + "
