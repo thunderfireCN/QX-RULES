@@ -1,12 +1,12 @@
 # NAME: Apple
 # AUTHOR: thunderfireCN (Apple rules extracted from Advertising.list + Proxy.list + China.list)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 12:33:25 UTC
+# UPDATED: 2026-11-30 13:25:13 UTC
 # SOURCE: local apple-reject.list + apple-proxy.list + apple-direct.list (thunderfireCN/QX-RULES); upstream true-Apple domains from Repcz/Tool + ConnersHua/RuleGo (see is_apple_rule)
 # NOTE: mixed tags — Reject/Outer/Direct per rule, do NOT set force-policy on the QX entry for this file (it would override all rules to one policy). Place this list FIRST in QX filter_remote, above Advertising / Proxy / ChinaMax.
-# TOTAL: 159
+# TOTAL: 158
 # Reject: 44
-# Outer: 76
+# Outer: 75
 # Direct: 39
 
 # --- Reject: 防更新 (mesu/gdmf/appldnld/...) + 上报拦截 (feedback/metrics/...) ---
@@ -84,8 +84,6 @@ HOST,idmsa.apple.com,Outer
 HOST,inappcheck.itunes.apple.com,Outer
 HOST,init-kt.apple.com,Outer
 HOST,init-p01md.apple.com,Outer
-HOST,init-p01st.push.apple.com,Outer
-HOST,init-s01st.push.apple.com,Outer
 HOST,ipcdn.apple.com,Outer
 HOST,iphone-ld.apple.com,Outer
 HOST,itunesconnect.apple.com,Outer
@@ -130,6 +128,7 @@ HOST-SUFFIX,issuer.apple.com,Outer
 HOST-SUFFIX,ls-apple.com,Outer
 HOST-SUFFIX,ls.apple.com,Outer
 HOST-SUFFIX,mail.me.com,Outer
+HOST-SUFFIX,push.apple.com,Outer
 HOST-SUFFIX,siri.apple.com,Outer
 HOST-SUFFIX,smoot.apple.com,Outer
 
