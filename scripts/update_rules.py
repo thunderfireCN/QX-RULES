@@ -307,6 +307,11 @@ def parse_sgmodule_rules(text):
             body = line.rsplit(",", 1)[0]  # drop trailing policy
             for surge, qx in TYPE_MAP.items():
                 body = body.replace(surge, qx)
+            # QX 原生解析器不接受复合规则里的空格 (如 "(HOST-SUFFIX,
+            # spotify.com)"); 以前是 resource-parser 悄悄去掉的, 现在
+            # opt-parser=false, 必须在构建时就输出无空格的写法, 否则
+            # QX 报 "Invalid Line" (2026-11-30 Spotify 那条就是这么坏的).
+            body = body.replace(" ", "")
             rtype, _, value = body.partition(",")
             if rtype and value:
                 yield rtype.strip(), value.strip()
