@@ -9,7 +9,7 @@
 | Apple.list | 全部 Apple 公司域名规则，从上面三张表里提出来单放：本地 apple-reject/proxy/direct.list + 上游真 Apple 域名（Repcz/ConnersHua 里混进来的），混合策略 Reject/Outer/Direct 各行自带（代理那组写的是 Outer，不是 Proxy），QX 里这条**不要设 force-policy**（设了会把全部规则强制成一个策略），放分流最上面 | 🍎Apple / 混合（Reject/Outer/Direct） |
 | Advertising.list | Repcz 五个去广告列表 + ConnersHua Tracking / Advertising + AWAvenue + Spotify + Twitter 合并去重 | ⛔BlackMatrix-Ads / reject |
 | Proxy.list | Repcz Proxy + ProxyMedia + ProxyGFW + ConnersHua AI.list 合并 | 🌐Proxy / Outer |
-| China.list | blackmatrix7 ChinaMax_No_IPv6.list 为底子（118,802 条）+ Repcz ChinaDomain + ChinaIP + ChinaASN 合并去重精简，124,932 条，不含 IPv6；另有本地 custom-direct.list（视频 CDN 等直连补充，并进本表）；China 表不怕多、就怕不够多，覆盖优先，新出现、漏网的域名以后走 FINAL 日志慢慢补 | 🇨🇳China / direct |
+| China.list | blackmatrix7 ChinaMax_No_IPv6.list 为底子（118,802 条）+ Repcz ChinaDomain + ChinaIP + ChinaASN 合并去重精简，124,933 条，不含 IPv6；另有本地 custom-direct.list（视频 CDN 等直连补充，并进本表，目前为空）；China 表不怕多、就怕不够多，覆盖优先，新出现、漏网的域名以后走 FINAL 日志慢慢补 | 🇨🇳China / direct |
 | rewrite.snippet | 精简版去广告重写：只留 19 个在用 App + 通用广告联盟 + Spotify + 本地 Google 跳转的重写规则（387 条），文件末尾带一条 MITM hostname 行（180 个主机，银行/券商已排除），源头 fmz200 + Repcz/Kelee + Reukix/ukix + 本地 | 👍Nice-Rewrite / 重写 |
 | rewrite-banks.snippet | 银行、券商类 App 的重写规则，单独成文件（3 条：光大银行 1、招商银行 2），自行酌情采用；启用它意味着对这 4 个银行域名做 MITM | 另建一条 rewrite_remote，自定 tag |
 
