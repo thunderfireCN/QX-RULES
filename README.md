@@ -1,11 +1,12 @@
 # QX-RULES
 
-自用的 Quantumult X 分流规则库：3 个分流列表 + 1 个精简重写，源头是 Repcz/Tool、fmz200/wool_scripts，每 48 小时自动同步更新。合并去重之后，还会去掉被其它规则完全覆盖的冗余规则（子域名被父后缀覆盖、被关键词覆盖、IP 被更大网段覆盖），拦截范围不变，只留最精炼的集合。
+自用的 Quantumult X 分流规则库：4 个分流列表 + 1 个精简重写，源头是 Repcz/Tool、fmz200/wool_scripts，每 48 小时自动同步更新。合并去重之后，还会去掉被其它规则完全覆盖的冗余规则（子域名被父后缀覆盖、被关键词覆盖、IP 被更大网段覆盖），拦截范围不变，只留最精炼的集合。
 
 ## 文件
 
 | 文件 | 内容 | QX 里对应的 tag / 策略 |
 |---|---|---|
+| Apple.list | 全部 Apple 公司域名规则，从上面三张表里提出来单放：本地 apple-reject/proxy/direct.list + 上游真 Apple 域名（Repcz/ConnersHua 里混进来的），混合策略 Reject/Proxy/Direct 各行自带，QX 里这条**不要设 force-policy**（设了会把全部规则强制成一个策略），放分流最上面 | 🍎Apple / 混合（Reject/Proxy/Direct） |
 | Advertising.list | Repcz 五个去广告列表 + ConnersHua Tracking / Advertising + AWAvenue 合并去重 | ⛔BlackMatrix-Ads / reject |
 | Proxy.list | Repcz Proxy + ProxyMedia + ProxyGFW + ConnersHua AI.list 合并 | 🌐Proxy / Outer |
 | ChinaMax_No_IPv6.list | ChinaDomain + ChinaIP + ChinaASN 合并，不含 IPv6 | 🇨🇳China / direct |
@@ -16,13 +17,16 @@ AI.list 已并入 Proxy.list，QX 里原来单独引用的那条 AI（💡AI / O
 
 Advertising.list 又并入了 ConnersHua 的 Tracking.list、Advertising.list 和 TG-Twilight 的 AWAvenue-Ads-Rule-QuantumultX.list。文件头有 `# FROM Tracking / Advertising / AWAvenue: N rules` 三行，标着各家合并进来多少条规则。
 
-## QX 里改这 3 行就行
+## QX 里改这 4 行就行
 
 ```ini
+https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Apple.list, tag=🍎Apple, update-interval=-1, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Advertising.list, tag=⛔BlackMatrix-Ads, force-policy=reject, update-interval=-1, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/Proxy.list, tag=🌐Proxy, force-policy=Outer, update-interval=-1, opt-parser=true, enabled=true
 https://raw.githubusercontent.com/thunderfireCN/QX-RULES/main/ChinaMax_No_IPv6.list, tag=🇨🇳China, force-policy=direct, update-interval=-1, opt-parser=true, enabled=true
 ```
+
+Apple.list 必须放最上面（在 Advertising 之前），且不要 force-policy——它是混合策略的表，每条规则自带 Reject/Proxy/Direct，force-policy 会把整张表强制成一个策略。Apple 的规则已从下面三张表里全部删去、不重复，抓包查 Apple 流量只看这一张表就行。
 
 其余 filter_remote / rewrite_remote 不动。重写那行只换地址，其他不动：
 
