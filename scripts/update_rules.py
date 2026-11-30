@@ -105,6 +105,18 @@ OUTPUTS = [
                 "file": "Spotify.sgmodule",
                 "parser": "sgmodule",
             },
+            {
+                # fmz200 Twitter.snippet: only its 6 host-suffix reject
+                # lines (Twitter ad/tracking domains). The file's one
+                # " url " line is a dummy placeholder (no comma, skipped
+                # by parse_rules) and the "hostname = ..." line is not
+                # a rule either. ads-twitter.com was already in the list;
+                # the other 5 are new.
+                "name": "Twitter",
+                "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partT/Twitter.snippet",
+                "repo": "fmz200/wool_scripts",
+                "file": "Twitter.snippet",
+            },
             # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list
             # (本地 apple-reject.list + 上游真 Apple 域名, 见 is_apple_rule),
             # 本表只留非 Apple 规则, 不重复.
@@ -320,7 +332,11 @@ def parse_rules(text):
             rtype, _, value = line.partition(",")
         if not rtype or not value:
             continue
-        rtype = TYPE_MAP.get(rtype.strip(), rtype.strip())
+        rtype = rtype.strip().upper()
+        # 类型名大小写不敏感: 上游有用小写的 (fmz200 Twitter.snippet
+        # 写的是 host-suffix), 统一转大写再查 TYPE_MAP; 值不转
+        # (域名本身按原样, 常规是小写).
+        rtype = TYPE_MAP.get(rtype, rtype)
         value = value.strip()
         # Canonicalize IP networks: upstream lists sometimes write a
         # non-normalized form (e.g. 174.37.243.0/16, which is really
