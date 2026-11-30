@@ -54,6 +54,7 @@ HOST,fides-pol.apple.com
 HOST,experiments.apple.com
 HOST,cstat.apple.com
 HOST,valid.apple.com
+HOST,ppq.apple.com
 HOST,api.smoot.apple.cn
 HOST,sh-pod1-smp-device.apple.com
 HOST,sh-pod2-smp-device.apple.com
