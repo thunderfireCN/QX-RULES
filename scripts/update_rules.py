@@ -6,7 +6,11 @@ Outputs (repo root, QX .list format):
   (Repcz 5 lists + ConnersHua Tracking + ConnersHua Advertising
   + TG-Twilight AWAvenue)
 - Proxy.list              merged Repcz Proxy + ProxyMedia + ProxyGFW
-  + ConnersHua AI.list, tag Proxy
+  + ConnersHua AI.list, tag Proxy. 2026-12-01 扩充 (Lyn 亲定: 为把
+  FINAL 改直连做准备, Proxy 必须做全): 再并入 blackmatrix7
+  Global.list (36,014 条, 2026-10-28 冻结, 当外国域名底子) +
+  ACL4SSR ProxyMedia/YouTube/Netflix/DisneyPlus/Telegram/Microsoft +
+  ConnersHua TikTok + missuo ASN.US.list (19,136 条美国 ASN).
 - China.list              blackmatrix7 ChinaMax_No_IPv6.list 为底子
   (118,802 条), 再并入 Repcz ChinaDomain + ChinaIP
   去重精简, tag Direct. Lyn 2026-11-30 亲定: China 表
@@ -149,6 +153,71 @@ OUTPUTS = [
                 "repo": "ConnersHua/RuleGo",
                 "file": "AI.list",
             },
+            # 2026-12-01 Proxy 扩充 (Lyn 亲定: 为把 FINAL 改直连做准备):
+            # 黑名单 Global.list 当外国域名底子 (36,014 条, 2026-10-28
+            # 冻结, 但仍是目前最全的外国域名集合; 新增 23,897 条).
+            {
+                "name": "Global-base",
+                "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list",
+                "repo": "blackmatrix7/ios_rule_script",
+                "file": "Global.list",
+            },
+            # ACL4SSR (7k 星, 仍在更新): 主流视频音频 + 主流 App.
+            # 2026-12-01 实测新增: ProxyMedia 197 / Microsoft 70 /
+            # Netflix 29 / YouTube 11 / DisneyPlus 11 / Telegram 5.
+            {
+                "name": "ACL4SSR-ProxyMedia",
+                "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list",
+                "repo": "ACL4SSR/ACL4SSR",
+                "file": "ProxyMedia.list",
+            },
+            {
+                "name": "ACL4SSR-YouTube",
+                "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list",
+                "repo": "ACL4SSR/ACL4SSR",
+                "file": "YouTube.list",
+            },
+            {
+                "name": "ACL4SSR-Netflix",
+                "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list",
+                "repo": "ACL4SSR/ACL4SSR",
+                "file": "Netflix.list",
+            },
+            {
+                "name": "ACL4SSR-DisneyPlus",
+                "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/DisneyPlus.list",
+                "repo": "ACL4SSR/ACL4SSR",
+                "file": "DisneyPlus.list",
+            },
+            {
+                "name": "ACL4SSR-Telegram",
+                "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list",
+                "repo": "ACL4SSR/ACL4SSR",
+                "file": "Telegram.list",
+            },
+            {
+                "name": "ACL4SSR-Microsoft",
+                "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list",
+                "repo": "ACL4SSR/ACL4SSR",
+                "file": "Microsoft.list",
+            },
+            # ConnersHua 流媒体 (TikTok, 新增 2 条).
+            {
+                "name": "ConnersHua-TikTok",
+                "url": "https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Streaming/Video/TikTok.list",
+                "repo": "ConnersHua/RuleGo",
+                "file": "TikTok.list",
+            },
+            # missuo ASN.US.list: 19,136 条美国 ASN (IP-ASN, 与 ASN-China
+            # 同源, 最后更新 2026-11-01). 抓 Google/Amazon/Cloudflare/
+            # Facebook/Microsoft/Netflix 等外国大厂的 ASN, 小众外国 App
+            # 靠它兜底走代理. 与 ASN-China.list 的中国 ASN 互不重叠.
+            {
+                "name": "missuo-ASN-US",
+                "url": "https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.US.list",
+                "repo": "missuo/ASN-China",
+                "file": "ASN.US.list",
+            },
             # Apple 规则并回这里: 2026-12-01 起 Apple.list 撤销, 苹果代理
             # 规则 (本地 custom-proxy.list + 上游真 Apple 域名) 重新并入本表.
             {
@@ -173,12 +242,19 @@ OUTPUTS = [
         ],
         "drop_ipv6": False,
         # 自检: 条数区间 + 上游下限 + 本地补充规则 (IBKR / 自定义) 必须还在.
+        # 2026-12-01 扩充后总量约 5.7 万, 区间放宽到 (30000, 80000).
         "verify": {
-            "total_range": (10000, 30000),
+            "total_range": (30000, 80000),
             "local_files": ["ibkr-proxy.list", "custom-proxy.list"],
             "from_min": {
                 "Proxy": 6000, "ProxyMedia": 100, "ProxyGFW": 3000,
-                "AI": 10,
+                "AI": 10, "Global-base": 10000,
+                # 小表多半已被 Global.list 盖住, 下限只验“拉到了且至少
+                # 有 1 条在库”, 不按“相对旧表的新增数”设 (那数已过时).
+                "ACL4SSR-ProxyMedia": 50, "ACL4SSR-YouTube": 1,
+                "ACL4SSR-Netflix": 1, "ACL4SSR-DisneyPlus": 1,
+                "ACL4SSR-Telegram": 1, "ACL4SSR-Microsoft": 10,
+                "ConnersHua-TikTok": 1, "missuo-ASN-US": 10000,
             },
         },
     },
@@ -424,6 +500,12 @@ def parse_rules(text):
                     value = value + "," + flags
             except ValueError:
                 pass
+        # QX 分流表不支持的类型, 直接跳过: PROCESS-NAME (按进程名,
+        # QX 远程分流不支持) 与 URL-REGEX (URL 正则, 属于重写规则
+        # 不是分流规则). ACL4SSR ProxyMedia 里有 4 条这种 (Viu 的
+        # 3 个包名 + 1 条 Amazon Video URL 正则).
+        if rtype in ("PROCESS-NAME", "URL-REGEX"):
+            continue
         yield rtype, value
 
 
