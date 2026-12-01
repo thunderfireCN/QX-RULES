@@ -12,19 +12,8 @@ Outputs (repo root, QX .list format):
   (21,801 条) 去重精简, tag Direct. Lyn 2026-11-30 亲定: China 表
   不怕多、就怕不够多, 覆盖优先于精简; 新出现、漏网的域名以后走
   FINAL 日志慢慢补. 仍不含 IPv6.
-- Apple.list              ALL Apple-Inc rules extracted from the three
-  lists above (local apple-*.list + upstream true-Apple domains),
-  mixed tags Reject/Outer/Direct, in that order. QX entry for this
-  file must NOT set force-policy: the file already carries its own
-  policy per rule, and force-policy would override all of them to
-  one policy. Place it FIRST in QX filter_remote, above the three.
-  Apple rules are removed from the three lists, no duplicates.
-  Extraction predicate is_apple_rule() below: Apple-owned domains
-  only (apple.com / icloud.com / mzstatic.com / aaplimg.com /
-  cdn-apple.com / apple-dns.net / apple-mapkit.com / ...). Lookalikes
-  stay where they are: hicloud (Huawei), micloud (Xiaomi),
-  appleapp.* (third-party resellers), pineapple/smooth words, etc.
-  are NOT Apple-Inc and are NOT moved.
+  (2026-12-01: Apple.list 已撤销, 苹果规则并回三表. 备份见
+  backup-apple-split-2026-12-01/.)
 
 Usage: python3 scripts/update_rules.py   (run from the repo root)
 
@@ -119,16 +108,23 @@ OUTPUTS = [
                 "repo": "fmz200/wool_scripts",
                 "file": "Twitter.snippet",
             },
-            # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list
-            # (本地 apple-reject.list + 上游真 Apple 域名, 见 is_apple_rule),
-            # 本表只留非 Apple 规则, 不重复.
+            {
+                # Lyn 的本地 Apple 拦截规则 (防更新 + 上报拦截, 2026-12-01
+                # 并回, Apple.list 已撤销): mesu/gdmf/appldnld/... +
+                # metrics/feedback.
+                "name": "Custom-local",
+                "url": "local:custom-reject.list",
+                "repo": "thunderfireCN/QX-RULES",
+                "file": "custom-reject.list",
+                "parser": "local",
+            },
         ],
         "drop_ipv6": False,
         # 自检 (verify_output): 条数区间 + 每家上游实际并进来的下限,
         # 2026-11-30 实测在库量的一半左右取整, 留足波动余量.
         "verify": {
             "total_range": (100000, 250000),
-            "no_apple": True,
+            "local_files": ["custom-reject.list"],
             "from_min": {
                 "Ads_EasyListChina": 2500, "Ads_EasyListPrivacy": 15000,
                 "AdGuardChinese": 2500, "Ads_SukkaW": 70000,
@@ -148,7 +144,8 @@ OUTPUTS = [
                 "repo": "ConnersHua/RuleGo",
                 "file": "AI.list",
             },
-            # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list.
+            # Apple 规则并回这里: 2026-12-01 起 Apple.list 撤销, 苹果代理
+            # 规则 (本地 custom-proxy.list + 上游真 Apple 域名) 重新并入本表.
             {
                 # Lyn 的本地 IBKR 规则 (filter_local # IBKR -> Outer):
                 # 3 条关键词盖住 interactivebrokers.com / ibkr.com /
@@ -173,7 +170,6 @@ OUTPUTS = [
         # 自检: 条数区间 + 上游下限 + 本地补充规则 (IBKR / 自定义) 必须还在.
         "verify": {
             "total_range": (10000, 30000),
-            "no_apple": True,
             "local_files": ["ibkr-proxy.list", "custom-proxy.list"],
             "from_min": {
                 "Proxy": 6000, "ProxyMedia": 100, "ProxyGFW": 3000,
@@ -204,7 +200,8 @@ OUTPUTS = [
                 "repo": "blackmatrix7/ios_rule_script",
                 "file": "ChinaMax_No_IPv6.list",
             },
-            # Apple 规则不再并入这里: 2026-11-30 起全部提到 Apple.list.
+            # Apple 规则并回这里: 2026-12-01 起 Apple.list 撤销, 苹果直连
+            # 规则 (本地 custom-direct.list + 上游真 Apple 域名) 重新并入本表.
             {
                 # GEOIP,CN 兜底: 原在 Lyn filter_local 第 82 行, 2026-11-29
                 # 搬进 ChinaMax 末尾. filter_local 先于远程匹配, 放本地
@@ -232,7 +229,6 @@ OUTPUTS = [
         # 自检: 条数区间 + 底子必须在 + 不含 IPv6 + GEOIP 在最后.
         "verify": {
             "total_range": (100000, 200000),
-            "no_apple": True,
             "no_ipv6": True,
             "geoip_last": True,
             "local_files": ["custom-direct.list"],
@@ -261,39 +257,12 @@ TYPE_MAP = {
     "IP-CIDR6": "IP6-CIDR",
 }
 
-# --- Apple.list 提取口径 (2026-11-30, Lyn 亲定: 单独一条分流, 方便抓包排查) ---
-# 只认 Apple 公司自己的域名. 子串匹配会误伤 (hicloud 华为 / micloud
-# 小米 / appleapp.* 第三方经销商 / pineapple / smooth 等词都含 apple
-# 或 cloud, 全都不是 Apple), 所以用后缀白名单, 不用 "apple" in value.
-APPLE_SUFFIXES = [
-    ".apple.com", ".apple.com.cn", ".apple.cn",
-    ".icloud.com", ".icloud-content.com", ".apple-cloudkit.com",
-    ".mzstatic.com", ".aaplimg.com", ".cdn-apple.com",
-    ".apple-dns.net", ".apple-mapkit.com", ".applemusic.com",
-    ".securemetrics-apple.com", ".ls-apple.com", ".origin-apple.com",
-    ".apple",  # token.safebrowsing.apple
-]
-APPLE_EXACT = {
-    "apple.com", "apple.cn", "apple.com.cn", "icloud.com",
-    "icloud-content.com", "apple-cloudkit.com", "mzstatic.com",
-    "aaplimg.com", "cdn-apple.com", "apple-dns.net", "apple-mapkit.com",
-    "applemusic.com", "ls-apple.com", "origin-apple.com",
-    "apple.comscoreresearch.com",
-}
-# 本地 Apple 文件里的规则全部进 Apple.list (含 HOST-KEYWORD amp-api,
-# 它不在上面的后缀口径里, 但那是 Lyn 的本地 Apple 规则).
-APPLE_LOCAL_FILES = {"apple-reject.list", "apple-proxy.list",
-                     "apple-direct.list"}
-# apps.mzstatic.com: Repcz 上游的 Proxy 规则, 早年已定删掉 (它会盖住
-# mzstatic.com 直连, App Store 下载走不了直连). 提取时也不进 Apple.list.
-APPLE_EXCLUDE = {("HOST-SUFFIX", "apps.mzstatic.com")}
-# 本地直连优先: apple-direct.list 里点名要直连的 host, 上游的 Proxy
-# 拷贝不再进 Apple.list 的池子 (否则池子里同时有 Outer 和 Direct
-# 两份, QX 先命中 Outer 那节, 直连那份永远是死规则). 只管上游拷贝,
-# 本地文件照常读 (build_apple_list 不在这里拦).
+# 本地直连优先: custom-direct.list 里点名要直连的 host, 上游的 Proxy
+# 拷贝不再进 Proxy.list (否则 Proxy 先命中, 直连那份永远是死规则).
+# 只管上游拷贝, 本地文件照常读. 2026-12-01 Apple.list 撤销后改名沿用.
 # 2026-11-30: App Store 刷新接口 (amp-api / client-api / lookup /
 # uts / hls / bag) 从代理挪到直连, 改善下拉刷新卡顿.
-APPLE_DIRECT_OVERRIDE = {
+LOCAL_DIRECT_OVERRIDE = {
     ("HOST", "client-api.itunes.apple.com"),
     ("HOST", "lookup-api.apple.com"),
     ("HOST", "uts-api.itunes.apple.com"),
@@ -308,25 +277,6 @@ APPLE_DIRECT_OVERRIDE = {
     ("HOST", "cdsassets.apple.com"),
     ("HOST", "ipcdn.apple.com"),
 }
-# 策略优先级 (沿用原来三张表的 QX 顺序 Advertising > Proxy > ChinaMax):
-# Reject 最高, Proxy 其次, Direct 最低. Apple.list 里同理.
-APPLE_TAG_ORDER = ["Reject", "Proxy", "Direct"]
-# 写进 Apple.list 时的实际策略名: QX 里没有 force-policy 兜底, 文件里写
-# 什么策略就走什么. Lyn 的代理策略组叫 Outer (Proxy.list 靠
-# force-policy=Outer 才走到 Outer, 文件里写的 Proxy 只是个摆设); 所以
-# Apple.list 里代理那组必须写 Outer, 写 Proxy 会走到 QX 内置的 PROXY,
-# 不是他的 Outer. Reject / Direct 是 QX 内置策略, 和原来两张表的
-# force-policy 一致, 不用改.
-APPLE_OUTPUT_TAG = {"Reject": "Reject", "Proxy": "Outer", "Direct": "Direct"}
-
-
-def is_apple_rule(rtype, value):
-    """True if this is an Apple-Inc domain rule (HOST / HOST-SUFFIX)."""
-    if rtype not in ("HOST", "HOST-SUFFIX"):
-        return False
-    v = value.lower()
-    return v in APPLE_EXACT or any(v.endswith(s) for s in APPLE_SUFFIXES)
-
 
 def _covered_by(rtype, value, suffixes, keywords):
     """Return the covering suffix/keyword if value is covered, else None.
@@ -509,12 +459,10 @@ def minimize_rules(merged):
 
 # --- 自检 (2026-11-30, Lyn 亲定: 核对写进脚本, 省 token) ---
 # 只能是机械检查: 类型名都认识、条数在合理区间、每家上游实际并进来
-# 了、Apple 没漏、China 不含 IPv6 且 GEOIP 在最后、本地规则和哨兵还
-# 在. 它判断不了"这条新域名该走直连还是代理"这种需要人判断的事,
-# 也看不出上游某条规则本身对不对; 那部分仍靠 Muse 定期复核.
-# 哨兵 (APPLE_CANARIES) 是 Lyn 亲手定的关键规则, 他以后改了其中
-# 一条, 这里也要跟着改, 否则会误报、卡住同步. 校验失败时不写文件、
-# 旧表留着, 脚本退出码 1, Actions 那步失败、不提交不推送.
+# 了、China 不含 IPv6 且 GEOIP 在最后、本地规则还在. 它判断不了"这条
+# 新域名该走直连还是代理"这种需要人判断的事, 也看不出上游某条规则
+# 本身对不对; 那部分仍靠 Muse 定期复核. 校验失败时不写文件、旧表留
+# 着, 脚本退出码 1, Actions 那步失败、不提交不推送.
 class VerifyError(Exception):
     pass
 
@@ -555,13 +503,7 @@ def verify_output(spec, merged, per_source, root):
     lo, hi = v.get("total_range", (1, 10 ** 9))
     if not (lo <= total <= hi):
         raise VerifyError(f"{fname}: TOTAL {total} outside [{lo}, {hi}]")
-    # 3. Apple 规则没漏进来.
-    if v.get("no_apple"):
-        leaks = [r for r in merged if is_apple_rule(*r)]
-        if leaks:
-            raise VerifyError(f"{fname}: {len(leaks)} Apple rules leaked, "
-                              f"e.g. {sorted(leaks)[:3]}")
-    # 4. China.list: 不含 IPv6, GEOIP 在最后.
+    # 3. China.list: 不含 IPv6, GEOIP 在最后.
     if v.get("no_ipv6"):
         bad6 = [r for r in merged if r[0] == "IP6-CIDR"]
         if bad6:
@@ -587,54 +529,9 @@ def verify_output(spec, merged, per_source, root):
                                       f"from {lfile} lost")
 
 
-# Apple.list 哨兵: Lyn 亲手定的关键规则, 丢了任何一条都说明构建出问题.
-# (内部 tag 名: Proxy 在文件里写成 Outer, 见 APPLE_OUTPUT_TAG.)
-APPLE_CANARIES = [
-    ("Reject", "HOST", "mesu.apple.com"),        # 防更新
-    ("Proxy", "HOST", "ppq.apple.com"),          # 侧载证书验证
-    ("Proxy", "HOST-SUFFIX", "push.apple.com"),  # APNs 推送
-    ("Proxy", "HOST", "appleid.apple.com"),      # Apple ID
-    ("Direct", "HOST", "amp-api.apps.apple.com"),  # App Store 刷新
-    ("Direct", "HOST-SUFFIX", "mzstatic.com"),   # App Store 下载
-    ("Direct", "HOST-SUFFIX", "aaplimg.com"),    # App Store 下载
-]
 
 
-def verify_apple_list(kept, root):
-    """Self-checks on the built Apple.list, before it is written."""
-    total = sum(len(v) for v in kept.values())
-    if not (100 <= total <= 300):
-        raise VerifyError(f"Apple.list: TOTAL {total} outside [100, 300]")
-    for tag in APPLE_TAG_ORDER:
-        if not kept.get(tag):
-            raise VerifyError(f"Apple.list: {tag} section is empty")
-    # 本地 Apple 文件的规则全都在 (本节被更高策略盖住也算在).
-    tag_of_file = {"apple-reject.list": "Reject",
-                   "apple-proxy.list": "Proxy",
-                   "apple-direct.list": "Direct"}
-    for fname, tag in tag_of_file.items():
-        with open(os.path.join(root, fname), encoding="utf-8") as fh:
-            for rtype, value in parse_rules(fh.read()):
-                if (rtype, value) in APPLE_EXCLUDE:
-                    continue
-                if rule_effective(rtype, value, kept[tag]):
-                    continue
-                higher = APPLE_TAG_ORDER[:APPLE_TAG_ORDER.index(tag)]
-                hsuffix = {v for ht in higher for (t, v) in kept[ht]
-                           if t == "HOST-SUFFIX"}
-                hkey = {v for ht in higher for (t, v) in kept[ht]
-                        if t == "HOST-KEYWORD"}
-                if _covered_by(rtype, value, hsuffix, hkey):
-                    continue
-                raise VerifyError(f"Apple.list: local rule {rtype},{value} "
-                                  f"from {fname} lost")
-    for tag, rtype, value in APPLE_CANARIES:
-        if not rule_effective(rtype, value, kept[tag]):
-            raise VerifyError(f"Apple.list: canary {rtype},{value} "
-                              f"({tag}) missing")
-
-
-def build_output(spec, root, apple_pool=None):
+def build_output(spec, root):
     merged = {}
     dropped_ipv6 = 0
     per_source = {}
@@ -668,17 +565,16 @@ def build_output(spec, root, apple_pool=None):
             merged[(rtype, value)] = True
             seen.add((rtype, value))
         per_source[label] = seen
-    # --- Apple 提取: 上游里真 Apple 公司的规则提到 Apple.list, 不留在这里 ---
-    # 本地 apple-*.list 由 build_apple_list() 直接读, 不经过这里.
-    apple_here = {r for r in merged if is_apple_rule(*r)}
-    apple_here -= APPLE_EXCLUDE
-    if apple_pool is not None and apple_here:
-        pooled = apple_here - APPLE_DIRECT_OVERRIDE
-        apple_pool.setdefault(spec["tag"], set()).update(pooled)
-        print(f"[{spec['file']}] extracted {len(pooled)} Apple rules "
-              f"to Apple.list")
-    merged = {r: True for r in merged if r not in apple_here
-              and r not in APPLE_EXCLUDE}
+    # 本地直连优先: Proxy.list 里不留 LOCAL_DIRECT_OVERRIDE 的 host
+    # (它们在 custom-direct.list 里点名走直连, 上游的 Proxy 拷贝若留下,
+    # Proxy 先命中, 直连那份永远是死规则). 只拦 Proxy.list 这一张表.
+    if spec["file"] == "Proxy.list":
+        blocked = LOCAL_DIRECT_OVERRIDE & set(merged)
+        if blocked:
+            merged = {r: True for r in merged
+                      if r not in LOCAL_DIRECT_OVERRIDE}
+            print(f"[{spec['file']}] local-direct override dropped: "
+                  f"{sorted(blocked)}")
     merged, removed = minimize_rules(merged)
     if removed:
         print(f"[{spec['file']}] minimized: removed "
@@ -764,129 +660,18 @@ def build_output(spec, root, apple_pool=None):
     return True
 
 
-def build_apple_list(apple_pool, root):
-    """Build Apple.list from the extracted pool + local apple-*.list files.
-
-    Pool keys are tags (Reject/Proxy/Direct). Minimize is done PER TAG:
-    a Proxy suffix must NOT swallow a Reject host, etc. — that would
-    change its policy. Then cross-policy shadowing is resolved by
-    precedence Reject > Proxy > Direct: a rule fully covered by a
-    HIGHER-precedence rule is dropped (it never fired in the old
-    setup either, because the higher list was matched first in QX).
-    A rule covered only by a LOWER-precedence rule is kept — QX's
-    HOST > HOST-SUFFIX type priority makes the specific HOST win.
-    Sections are written Reject, Proxy, Direct in that order.
-    Returns True if the file changed.
-    """
-    tag_of_file = {"apple-reject.list": "Reject",
-                   "apple-proxy.list": "Proxy",
-                   "apple-direct.list": "Direct"}
-    for fname, tag in tag_of_file.items():
-        with open(os.path.join(root, fname), encoding="utf-8") as fh:
-            for rtype, value in parse_rules(fh.read()):
-                if (rtype, value) not in APPLE_EXCLUDE:
-                    apple_pool.setdefault(tag, set()).add((rtype, value))
-    # Per-tag minimize, then cross-policy drop of shadowed rules.
-    kept = {}
-    for tag in APPLE_TAG_ORDER:
-        rules, removed = minimize_rules(apple_pool.get(tag, set()))
-        kept[tag] = set(rules)
-        if removed:
-            print(f"[Apple.list/{tag}] minimized: removed "
-                  f"{sum(removed.values())} {removed}")
-    for i, tag in enumerate(APPLE_TAG_ORDER):
-        higher = APPLE_TAG_ORDER[:i]
-        if not higher:
-            continue
-        hsuffix = {v for ht in higher for (t, v) in kept[ht]
-                   if t == "HOST-SUFFIX"}
-        hkey = {v for ht in higher for (t, v) in kept[ht]
-                if t == "HOST-KEYWORD"}
-        drop = set()
-        for (t, v) in kept[tag]:
-            if t in ("HOST", "HOST-SUFFIX") and _covered_by(t, v, hsuffix, hkey):
-                drop.add((t, v))
-        if drop:
-            kept[tag] -= drop
-            print(f"[Apple.list/{tag}] cross-policy dropped (shadowed by "
-                  f"higher tag): {sorted(drop)}")
-    total = sum(len(v) for v in kept.values())
-    # 写文件前自检: 不通过就不写、旧表留着 (见 verify_apple_list).
-    try:
-        verify_apple_list(kept, root)
-    except VerifyError as e:
-        print(f"[Apple.list] VERIFY FAIL: {e} — output skipped, "
-              "old file kept")
-        return None
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-    header = [
-        "# NAME: Apple",
-        "# AUTHOR: thunderfireCN (Apple rules extracted from "
-        "Advertising.list + Proxy.list + China.list)",
-        "# REPO: https://github.com/thunderfireCN/QX-RULES",
-        f"# UPDATED: {now} UTC",
-        "# SOURCE: local apple-reject.list + apple-proxy.list + "
-        "apple-direct.list (thunderfireCN/QX-RULES); upstream true-Apple "
-        "domains from Repcz/Tool + ConnersHua/RuleGo (see is_apple_rule)",
-        "# NOTE: mixed tags — Reject/Outer/Direct per rule, do NOT set "
-        "force-policy on the QX entry for this file (it would override "
-        "all rules to one policy). Place this list FIRST in QX "
-        "filter_remote, above Advertising / Proxy / ChinaMax.",
-        "# TOTAL: " + str(total),
-    ]
-    for tag in APPLE_TAG_ORDER:
-        header.append(f"# {APPLE_OUTPUT_TAG[tag]}: {len(kept[tag])}")
-    lines = list(header) + [""]
-    notes = {
-        "Reject": "# --- Reject: 防更新 (mesu/gdmf/appldnld/...) + 上报拦截 "
-                  "(feedback/metrics/...) ---",
-        "Proxy": "# --- Outer: iCloud / Apple ID / Siri / Siri AI / "
-                 "PCC / 定位 / 地图 / 天气 / 股票 / 开发者 / TestFlight / "
-                 "购买验证 ---",
-        "Direct": "# --- Direct: App Store 下载 / 商店 / 音乐 / 官网 / "
-                  "系统证书 (公开内容, 无账号无位置) ---",
-    }
-    for tag in APPLE_TAG_ORDER:
-        lines.append(notes[tag])
-        for (rtype, value) in sorted(
-                kept[tag],
-                key=lambda rv: (TYPE_ORDER.index(rv[0]), rv[1])):
-            lines.append(f"{rtype},{value},{APPLE_OUTPUT_TAG[tag]}")
-        lines.append("")
-    path = os.path.join(root, "Apple.list")
-    comparable = [ln.strip() for ln in lines
-                  if ln.strip() and not ln.strip().startswith("# UPDATED:")]
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
-            existing = [ln.strip() for ln in fh
-                        if ln.strip()
-                        and not ln.strip().startswith("# UPDATED:")]
-        if existing == comparable:
-            print(f"[Apple.list] unchanged ({total} rules)")
-            return False
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines) + "\n")
-    print(f"[Apple.list] wrote {total} rules "
-          f"({', '.join(f'{APPLE_OUTPUT_TAG[t]} {len(kept[t])}' for t in APPLE_TAG_ORDER)})")
-    return True
 
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     changed = []
     failed = []
-    apple_pool = {}
     for spec in OUTPUTS:
-        result = build_output(spec, root, apple_pool)
+        result = build_output(spec, root)
         if result is None:
             failed.append(spec["file"])
         elif result:
             changed.append(spec["file"])
-    apple_result = build_apple_list(apple_pool, root)
-    if apple_result is None:
-        failed.append("Apple.list")
-    elif apple_result:
-        changed.append("Apple.list")
     print("changed:", changed if changed else "none")
     if failed:
         print("skipped (source fetch failed or verification failed):",
