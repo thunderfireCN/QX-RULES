@@ -19,6 +19,12 @@ HOST-SUFFIX,ls.apple.com
 HOST-SUFFIX,ls-apple.com
 HOST,gs-loc.apple.com
 HOST,gs-loc-cn.apple.com
+# IP 直连兜底 (2026-12-01 QX 日志: 查找 App 直连 IP 走 FINAL):
+# 17.188.179.5:80 / 17.188.182.200:443, 均为 AS714 Apple. 域名规则拦不住
+# 裸 IP 连接, 补 IP-CIDR 走 Outer. 避开 China.list 的 17.188.209/210/214
+# (Direct, 苹果中国节点), 所以只加命中的两个 /24, 不放大段.
+IP-CIDR,17.188.179.0/24
+IP-CIDR,17.188.182.0/24
 HOST-SUFFIX,apple-dns.net
 HOST,maps.apple.com
 HOST-SUFFIX,apple-mapkit.com
