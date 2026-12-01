@@ -3,8 +3,10 @@
 # 并入 Proxy.list, QX 里 tag=Proxy, force-policy=Outer
 # 2026-11-30: rumble.cloud (Rumble 视频 CDN, hugh.cdn.rumble.cloud) + truthsocial.tv (Truth Social API, ts-api.truthsocial.tv)
 # 注意: rumble.com / truthsocial.com 本来就在上游 Proxy.list 里, 这里只补上游没盖住的兄弟域名
+# 2026-12-01: muse.ai (Muse 官网, Lyn 截图 12:06 走 FINAL 直连, 上游三表里都没有; IP 是 Meta AS32934 美国, 外国服务走代理)
 HOST-SUFFIX,rumble.cloud
 HOST-SUFFIX,truthsocial.tv
+HOST-SUFFIX,muse.ai
 # --- Apple 本地规则 (2026-12-01 并回, Apple.list 已撤销) ---
 # 来源: Lyn QX filter_local # Apple 段 (2026-11-29) + Rabbit-Spec Apple.list 盘点 (2026-11-29)
 # iCloud / Apple ID / Siri / Siri AI / Apple Intelligence / PCC, 全部走美区代理
@@ -41,6 +43,10 @@ HOST,developer.apple.com
 HOST,itunesconnect.apple.com
 HOST,inappcheck.itunes.apple.com
 HOST,appleid.cdn-apple.com
+# 2026-12-01: wallet.cdn-apple.com (Apple Wallet 卡片/通行证图片 CDN;
+# Lyn 截图 16:23 走 IP-ASN 4837 直连到大陆联通节点; 只下发图片,
+# 不参与支付授权, 走代理不影响 Apple Pay)
+HOST,wallet.cdn-apple.com
 HOST,cn-smp-paymentservices.apple.com
 HOST,clientflow.apple.com
 HOST,cl1.apple.com
