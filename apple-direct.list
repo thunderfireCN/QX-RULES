@@ -51,3 +51,12 @@ HOST,hls-amt.itunes.apple.com
 HOST,amp-api.apps.apple.com
 HOST,amp-api-edge.apps.apple.com
 HOST,bag.itunes.apple.com
+# 2026-12-01 从代理移到直连 (Lyn 亲定): 功能开关 / Relay 入口 / 视频流 / 内容分发,
+# 公开内容、无账号、无位置. 上游若有 Proxy 拷贝由 APPLE_DIRECT_OVERRIDE 拦住.
+HOST,experiments.apple.com
+HOST,apple-relay.apple.com
+HOST,ocvideo.apple.com
+HOST,linear.tv.apple.com
+HOST,cds.apple.com
+HOST,cdsassets.apple.com
+HOST,ipcdn.apple.com
