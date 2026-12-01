@@ -1,21 +1,21 @@
 # NAME: Direct
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + blackmatrix7/ios_rule_script + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 15:34:57 UTC
+# UPDATED: 2026-12-01 02:23:56 UTC
 # SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool); ChinaMax-base (blackmatrix7/ios_rule_script); GEOIP-CN, Custom-local (thunderfireCN/QX-RULES)
 # NOTE: Base: blackmatrix7 ChinaMax_No_IPv6.list (118,802 rules, frozen since 2026-10-28) + Repcz ChinaDomain + ChinaIP + ChinaASN merged in, deduped + minimized. Coverage first: the China list is kept big on purpose (Lyn 2026-11-30).
-# HOST: 270
+# HOST: 309
 # HOST-KEYWORD: 14
-# HOST-SUFFIX: 111232
+# HOST-SUFFIX: 111239
 # HOST-WILDCARD: 1
 # IP-ASN: 5076
 # IP-CIDR: 8274
 # USER-AGENT: 65
 # GEOIP: 1
-# TOTAL: 124933
-# FROM ChinaMax-base: 118459 rules (blackmatrix7/ios_rule_script ChinaMax_No_IPv6.list)
+# TOTAL: 124979
+# FROM ChinaMax-base: 118461 rules (blackmatrix7/ios_rule_script ChinaMax_No_IPv6.list)
 # FROM GEOIP-CN: 1 rules (thunderfireCN/QX-RULES geoip-cn.list)
-# FROM Custom-local: 0 rules (thunderfireCN/QX-RULES custom-direct.list)
+# FROM Custom-local: 46 rules (thunderfireCN/QX-RULES custom-direct.list)
 
 HOST,1-fss24-s0.streamhoster.com,Direct
 HOST,14033.live.streamtheworld.com,Direct
@@ -32,6 +32,7 @@ HOST,a.xttv.top,Direct
 HOST,abclive2-lh.akamaihd.net,Direct
 HOST,activate.activation-v2.kaspersky.com,Direct
 HOST,activation-v2.kaspersky.com,Direct
+HOST,adcdownload.apple.com,Direct
 HOST,admob-cn.com,Direct
 HOST,aka-amd-njpwworld-hls-enlive.akamaized.net,Direct
 HOST,alibaba.cdn.steampipe.steamcontent.com,Direct
@@ -46,6 +47,9 @@ HOST,api.blipsandchitz.me,Direct
 HOST,app-analytics-services.com,Direct
 HOST,app-measurement-cn.com,Direct
 HOST,app-measurement.com,Direct
+HOST,app-site-association.cdn-apple.com,Direct
+HOST,apple-relay.apple.com,Direct
+HOST,apple-tv-plus-press.apple.com,Direct
 HOST,apps5.oingo.com,Direct
 HOST,as-hls-ww-live.akamaized.net,Direct
 HOST,astro1.rastream.com,Direct
@@ -65,6 +69,9 @@ HOST,cdn.ampproject.org,Direct
 HOST,cdn.angruo.com,Direct
 HOST,cdn.globalsigncdn.com.cdn.cloudflare.net,Direct
 HOST,cdn.hkdtmb.com,Direct
+HOST,cds.apple.com,Direct
+HOST,cdsassets.apple.com,Direct
+HOST,certs.apple.com,Direct
 HOST,cgntv-glive.ofsdelivery.net,Direct
 HOST,channellive.leshantv.net,Direct
 HOST,chaoan.chaoantv.com,Direct
@@ -72,19 +79,28 @@ HOST,clickserve.cc-dt.com,Direct
 HOST,cn.download.nvidia.com,Direct
 HOST,cn.widevine.com,Direct
 HOST,cn.windowssearch.com,Direct
+HOST,communities.apple.com,Direct
+HOST,configuration.apple.com,Direct
+HOST,crl.apple.com,Direct
 HOST,crl.pki.goog,Direct
 HOST,crls.pki.goog,Direct
 HOST,d9af5a60.edmonst.net,Direct
 HOST,dartsearch-cn.net,Direct
 HOST,developer.microsoft.com,Direct
+HOST,devimages-cdn.apple.com,Direct
+HOST,devstreaming-cdn.apple.com,Direct
+HOST,discussionschinese.apple.com,Direct
+HOST,docs-assets.developer.apple.com,Direct
 HOST,doubleclick-cn.net,Direct
 HOST,doubleclick.net,Direct
+HOST,download.developer.apple.com,Direct
 HOST,download.jetbrains.com,Direct
 HOST,download.microsoft.com,Direct
 HOST,e1.vdowowza.vip.hk1.tvb.com,Direct
 HOST,edge.music-choice-play-chaina1.top.comcast.net,Direct
 HOST,end-api.shallow.ink,Direct
 HOST,end.shallow.ink,Direct
+HOST,experiments.apple.com,Direct
 HOST,f24hls-i.akamaihd.net,Direct
 HOST,fash1043.cloudycdn.services,Direct
 HOST,file.hhtv.cc,Direct
@@ -115,10 +131,12 @@ HOST,icecast-ruvr.cdnvideo.ru,Direct
 HOST,images-cn-8.ssl-images-amazon.com,Direct
 HOST,images-cn.ssl-images-amazon.com,Direct
 HOST,ip.istatmenus.app,Direct
+HOST,ipcdn.apple.com,Direct
 HOST,izattime.qcomgeo2.com,Direct
 HOST,jpts.sinovision.net,Direct
 HOST,kcrw.streamguys1.com,Direct
 HOST,kjzz.streamguys1.com,Direct
+HOST,km.support.apple.com,Direct
 HOST,kpbs-wowza.streamguys1.com,Direct
 HOST,ksn-cinfo.geoksn.kaspersky.com,Direct
 HOST,ksn-crypto-wifiplus.geoksn.kaspersky.com,Direct
@@ -138,6 +156,7 @@ HOST,l2.weihai.tv,Direct
 HOST,lb.streaming.sk,Direct
 HOST,lf16-effectcdn.byteeffecttos-g.com,Direct
 HOST,lf16-pkgcdn.pitaya-clientai.com,Direct
+HOST,linear.tv.apple.com,Direct
 HOST,live-350k.streamingfast.net,Direct
 HOST,live-echotv.cdnvideo.ru,Direct
 HOST,live.btgdt.com,Direct
@@ -166,6 +185,7 @@ HOST,liveanevia.mncnow.id,Direct
 HOST,livecdn.fptplay.net,Direct
 HOST,livecdnh2.tvanywhere.ae,Direct
 HOST,lmt.scqstv.com,Direct
+HOST,lookup-api.apple.com,Direct
 HOST,m.567it.com,Direct
 HOST,m3u8.file.leshantv.net,Direct
 HOST,m3u8channel-bx.wuxianyaan.com,Direct
@@ -178,30 +198,42 @@ HOST,media.fantv.hk,Direct
 HOST,media.joycorp.co.kr,Direct
 HOST,media.trrtv.com,Direct
 HOST,mediaprima.rastream.com,Direct
+HOST,mensura.cdn-apple.com,Direct
 HOST,mgugaklive.nowcdn.co.kr,Direct
+HOST,ml.cdn-apple.com,Direct
 HOST,mobile.ccdntech.com,Direct
 HOST,movie.mcas.jp,Direct
 HOST,ms3.yichuntv.com,Direct
 HOST,n18.rcs.revma.com,Direct
 HOST,necgokr2-724.acs.wecandeo.com,Direct
 HOST,nettvpro.live,Direct
+HOST,news-assets.apple.com,Direct
+HOST,news-client.apple.com,Direct
+HOST,news-edge.apple.com,Direct
+HOST,news-events.apple.com,Direct
 HOST,nhkw-zh-hlscomp.akamaized.net,Direct
 HOST,nhkwlive-xjp.akamaized.net,Direct
 HOST,nis.stream.publicradio.org,Direct
 HOST,nprnat-i.akamaihd.net,Direct
 HOST,ntservicepack.microsoft.com,Direct
 HOST,o.pki.goog,Direct
+HOST,ocsp.apple.com,Direct
 HOST,ocsp.pki.goog,Direct
+HOST,ocsp2.apple.com,Direct
+HOST,ocvideo.apple.com,Direct
 HOST,origin-a.akamaihd.ne,Direct
 HOST,origin-a.akamaihd.net,Direct
+HOST,oscdn.apple.com,Direct
 HOST,ott-live.olympicchannel.com,Direct
 HOST,play.jinnantv.top,Direct
 HOST,play.scrstv.com,Direct
 HOST,play.sngdxsn.com,Direct
 HOST,player.200877926.top,Direct
+HOST,podcasts.apple.com,Direct
 HOST,prod-controlbe.floonet.goog,Direct
 HOST,prod-databe.floonet.goog,Direct
 HOST,prod.databe.floonet.goog,Direct
+HOST,publicassets.cdn-apple.com,Direct
 HOST,qqlivepull.seedata.top,Direct
 HOST,recaptcha-cn.net,Direct
 HOST,recaptcha.net,Direct
@@ -228,6 +260,8 @@ HOST,staging-controlbe.floonet.goog,Direct
 HOST,staging-databe.floonet.goog,Direct
 HOST,staging.databe.floonet.goog,Direct
 HOST,steamcommunity-a.akamaihd.net,Direct
+HOST,store.apple.com,Direct
+HOST,store.storeimages.cdn-apple.com,Direct
 HOST,storeedgefd.dsx.mp.microsoft.com,Direct
 HOST,stream.baoxinwen.com,Direct
 HOST,stream.dybtv.com,Direct
@@ -249,6 +283,7 @@ HOST,stream01.dqtv123.com,Direct
 HOST,stream1.shopch.jp,Direct
 HOST,stream2.cprnetwork.org,Direct
 HOST,streamipcf.akamaized.net,Direct
+HOST,support.apple.com,Direct
 HOST,time.xtracloud.net,Direct
 HOST,tl.gscm.tv,Direct
 HOST,trtcanlitv-lh.akamaihd.net,Direct
@@ -265,12 +300,15 @@ HOST,vss.cbnmtv.com,Direct
 HOST,w3.wifijiangyin.com,Direct
 HOST,wcnc-lh.akamaihd.net,Direct
 HOST,weather-lh.akamaihd.net,Direct
+HOST,weather-map.apple.com,Direct
+HOST,weather-map2.apple.com,Direct
 HOST,wosu.streamguys1.com,Direct
 HOST,wowza-stream.wbur.org,Direct
 HOST,wowza.montevideo.com.uy,Direct
 HOST,wowza.ner.gov.tw,Direct
 HOST,wpc.124ce.sigmacdn.net,Direct
 HOST,wuwm.streamguys1.com,Direct
+HOST,www.apple.com,Direct
 HOST,www.cbsnews.com,Direct
 HOST,www.destinationurl.com,Direct
 HOST,www.filmon.com,Direct
@@ -279,6 +317,7 @@ HOST,www.pxitv.com,Direct
 HOST,www.recaptcha-cn.net,Direct
 HOST,www.recaptcha.net,Direct
 HOST,www.soundvideostar.com,Direct
+HOST,www.support.apple.com,Direct
 HOST,www.szmgiptv.com,Direct
 HOST,xtratime.qcomgeo2.com,Direct
 HOST,youku.cdn2-youku.com,Direct
@@ -9731,6 +9770,7 @@ HOST-SUFFIX,aamsmart.com,Direct
 HOST-SUFFIX,aamyoe.com,Direct
 HOST-SUFFIX,aanroute.net,Direct
 HOST-SUFFIX,aapinche.org,Direct
+HOST-SUFFIX,aaplimg.com,Direct
 HOST-SUFFIX,aardio.com,Direct
 HOST-SUFFIX,aaread.club,Direct
 HOST-SUFFIX,aarkpbkc.com,Direct
@@ -12412,6 +12452,7 @@ HOST-SUFFIX,appotronics.com,Direct
 HOST-SUFFIX,appqv.com,Direct
 HOST-SUFFIX,appracle.com,Direct
 HOST-SUFFIX,approvebook.com,Direct
+HOST-SUFFIX,apps.apple.com,Direct
 HOST-SUFFIX,apps121.com,Direct
 HOST-SUFFIX,appscan.io,Direct
 HOST-SUFFIX,appsecurity.top,Direct
@@ -44173,6 +44214,7 @@ HOST-SUFFIX,heag.com,Direct
 HOST-SUFFIX,healforce.com,Direct
 HOST-SUFFIX,healrna.com,Direct
 HOST-SUFFIX,health-china.com,Direct
+HOST-SUFFIX,health.apple.com,Direct
 HOST-SUFFIX,healthan.net,Direct
 HOST-SUFFIX,healthbbs.net,Direct
 HOST-SUFFIX,healthcareol.net,Direct
@@ -51836,6 +51878,7 @@ HOST-SUFFIX,ituad.com,Direct
 HOST-SUFFIX,ituchong.com,Direct
 HOST-SUFFIX,itui.cc,Direct
 HOST-SUFFIX,ituite.com,Direct
+HOST-SUFFIX,itunes.apple.com,Direct
 HOST-SUFFIX,iturco.com,Direct
 HOST-SUFFIX,itutu.tv,Direct
 HOST-SUFFIX,ituun.com,Direct
@@ -66747,6 +66790,7 @@ HOST-SUFFIX,musestudio.net,Direct
 HOST-SUFFIX,musetransfer.com,Direct
 HOST-SUFFIX,mushafa.net,Direct
 HOST-SUFFIX,mushroommarket.net,Direct
+HOST-SUFFIX,music.apple.com,Direct
 HOST-SUFFIX,music4x.com,Direct
 HOST-SUFFIX,musical.ly,Direct
 HOST-SUFFIX,musicchina-expo.com,Direct
@@ -67317,6 +67361,7 @@ HOST-SUFFIX,mzsemi.com,Direct
 HOST-SUFFIX,mzsmn.com,Direct
 HOST-SUFFIX,mzsrmyy.com,Direct
 HOST-SUFFIX,mzssysmyxgs.com,Direct
+HOST-SUFFIX,mzstatic.com,Direct
 HOST-SUFFIX,mzsvn.com,Direct
 HOST-SUFFIX,mztgame.com,Direct
 HOST-SUFFIX,mztspa.com,Direct
@@ -70863,6 +70908,7 @@ HOST-SUFFIX,orienttumor.com,Direct
 HOST-SUFFIX,orientzj.com,Direct
 HOST-SUFFIX,orientzr.com,Direct
 HOST-SUFFIX,orifound.com,Direct
+HOST-SUFFIX,origin-apple.com,Direct
 HOST-SUFFIX,originalimg.com,Direct
 HOST-SUFFIX,originalkindergarten.com,Direct
 HOST-SUFFIX,originalstatic.com,Direct
