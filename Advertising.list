@@ -1,15 +1,15 @@
 # NAME: Reject
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + fmz200/wool_scripts + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-01 02:23:06 UTC
+# UPDATED: 2026-12-01 04:17:50 UTC
 # SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Twitter (fmz200/wool_scripts); Custom-local (thunderfireCN/QX-RULES)
 # HOST: 1421
 # HOST-KEYWORD: 173
-# HOST-SUFFIX: 151586
+# HOST-SUFFIX: 151585
 # HOST-WILDCARD: 15
 # IP-CIDR: 64
 # IP6-CIDR: 4
-# TOTAL: 153263
+# TOTAL: 153262
 # FROM Tracking: 68 rules (ConnersHua/RuleGo Tracking.list)
 # FROM Advertising: 870 rules (ConnersHua/RuleGo Advertising.list)
 # FROM AWAvenue: 392 rules (TG-Twilight/AWAvenue-Ads-Rule AWAvenue-Ads-Rule-QuantumultX.list)
@@ -84926,7 +84926,6 @@ HOST-SUFFIX,newrevive.detik.com,Reject
 HOST-SUFFIX,newrotatormarch23.bid,Reject
 HOST-SUFFIX,news-app-events.apple.com,Reject
 HOST-SUFFIX,news-cdn.site,Reject
-HOST-SUFFIX,news-events.apple.com,Reject
 HOST-SUFFIX,news-headlines.co,Reject
 HOST-SUFFIX,news-img.site,Reject
 HOST-SUFFIX,news-info.gcgfinancial.com,Reject
