@@ -627,6 +627,11 @@ def verify_output(spec, merged, per_source, root):
 
 
 
+# 每轮构建完的 {文件名: (规则集, 分源集合, spec)}, 供最后的
+# resolve_cross_list() 做跨表去冲突时用.
+BUILT = {}
+
+
 def build_output(spec, root):
     merged = {}
     dropped_ipv6 = 0
@@ -680,20 +685,9 @@ def build_output(spec, root):
     if removed:
         print(f"[{spec['file']}] minimized: removed "
               f"{sum(removed.values())} redundant rules {removed}")
-    # 跨表去重: QX 按 Advertising > Proxy > ChinaMax 的顺序先命中先生效,
-    # 所以 Proxy 里一条规则如果被 ChinaMax 的直连后缀盖住, 那条直连
-    # 对这个子域名就永远死规则. 目前只有这一条:
-    # HOST-SUFFIX,apps.mzstatic.com,Proxy (Repcz 上游) 盖住了
-    # HOST-SUFFIX,mzstatic.com,ChinaMax (Apple-local, App Store 直连),
-    # 按 Lyn 的要求 App Store 走直连, 把 Proxy 里这条删掉, 下次同步
-    # 也不会再回来. Advertising 在最前, 它的 reject 不受影响.
-    cross_drop = {
-        "Proxy.list": {("HOST-SUFFIX", "apps.mzstatic.com")},
-    }.get(spec["file"], set())
-    dropped = cross_drop & set(merged)
-    if dropped:
-        merged = set(merged) - dropped
-        print(f"[{spec['file']}] cross-list dropped: {sorted(dropped)}")
+    # 跨表去冲突 (2026-12-01 Lyn 亲定: 分流规则之间不能打架):
+    # 旧的单条硬编码 (apps.mzstatic.com) 已由 resolve_cross_list()
+    # 通用处理, 这里不再单列.
     # 写文件前自检: 不通过就不写、旧表留着 (见 verify_output).
     try:
         verify_output(spec, merged, per_source, root)
@@ -701,6 +695,16 @@ def build_output(spec, root):
         print(f"[{spec['file']}] VERIFY FAIL: {e} — output skipped, "
               "old file kept")
         return None
+    # 每轮构建完的 (规则集, 分源集合, spec), 供最后的跨表去冲突用.
+    BUILT[spec["file"]] = (set(merged), per_source, spec)
+    return write_output(spec, merged, per_source, root, upstreams,
+                        dropped_ipv6)
+
+
+def write_output(spec, merged, per_source, root, upstreams,
+                 dropped_ipv6=0):
+    """把 merged 写成 QX .list 文件 (带表头). 内容与已存文件除时间戳外
+    相同则不重写, 返回 False; 否则写盘返回 True."""
     counts = {}
     for rtype, _ in merged:
         counts[rtype] = counts.get(rtype, 0) + 1
@@ -761,6 +765,159 @@ def build_output(spec, root):
     return True
 
 
+def resolve_cross_list(root):
+    """跨表去冲突 (Lyn 2026-12-01 亲定: 分流规则之间不能打架).
+    QX 顺序 Advertising > Proxy > China, 所以 Proxy 里一条规则如果
+    盖住了 China 的直连域名, 那条直连就永远是死规则; 反过来 China
+    里一条外国域名也会让 Proxy 的对应条目形同虚设. 本函数在全部表
+    建完后跑一遍, 保证 Proxy 与 China 之间零冲突:
+    - 精确重复 (同类型同值): 以 Repcz ChinaDomain 为仲裁——在里面
+      的是中国域名, 从 Proxy 删; 不在里面的只在 ChinaMax, 多半是
+      外国域名, 从 China 删.
+    - Proxy 的 HOST-SUFFIX 盖住 China 的 HOST/HOST-SUFFIX: 该后缀
+      太宽 (多半是 Global.list 的 TLD 级后缀如 co/hk/ai/tw, 或
+      apple.com 这类全家桶后缀), 从 Proxy 删; 具体的直连域名保留.
+    - IP-ASN 在两表都出现: 从 Proxy 删 (Repcz ChinaASN 说是中国的).
+    - IP-CIDR 区间重叠: 从 Proxy 删重叠的那条.
+    Advertising 在最前、reject 不受影响, 不参与去冲突.
+    返回被改动的文件名列表."""
+    proxy = BUILT.get("Proxy.list")
+    china = BUILT.get("China.list")
+    if not proxy or not china:
+        print("[cross-list] Proxy.list or China.list not built, skipped")
+        return []
+    p_merged, p_per, p_spec = proxy
+    c_merged, c_per, c_spec = china
+    # 仲裁集: Repcz ChinaDomain (人工维护的中国域名表, 比 ChinaMax 准).
+    try:
+        text = fetch(f"{BASE}/ChinaDomain.list")
+    except Exception as e:
+        print(f"[cross-list] fetch ChinaDomain failed ({e}), skipped")
+        return []
+    repcz_cn = {v for (t, v) in parse_rules(text)
+                if t == "HOST-SUFFIX"}
+    # China 侧的域名集合 (HOST + HOST-SUFFIX), 供后缀覆盖判断.
+    c_dom = {v for (t, v) in c_merged if t in ("HOST", "HOST-SUFFIX")}
+    c_suf = {v for (t, v) in c_merged if t == "HOST-SUFFIX"}
+    p_suf = {v for (t, v) in p_merged if t == "HOST-SUFFIX"}
+    c_asn = {v for (t, v) in c_merged if t == "IP-ASN"}
+    c_cidr = []
+    for (t, v) in c_merged:
+        if t == "IP-CIDR":
+            try:
+                c_cidr.append(ipaddress.ip_network(v, strict=False))
+            except ValueError:
+                pass
+    drop_p, drop_c = set(), set()
+    # 1. 精确重复: 同类型同值在两表.
+    for (t, v) in sorted(set(p_merged) & set(c_merged)):
+        if t in ("HOST", "HOST-SUFFIX"):
+            if v in repcz_cn:
+                drop_p.add((t, v))   # 真中国域名: 留 China, 删 Proxy
+            else:
+                drop_c.add((t, v))   # 只在 ChinaMax: 留 Proxy, 删 China
+        elif t == "IP-ASN":
+            drop_p.add((t, v))       # ASN: 以 China 为准
+        elif t == "IP-CIDR":
+            drop_p.add((t, v))
+    # 2. Proxy 后缀盖住 China 域名: 该 Proxy 后缀太宽, 删掉.
+    # 高效算法: 对每个 China 域名走一遍父后缀, 查是否在 Proxy
+    # 后缀集合里 (不要双重循环, 那是 O(n*m)).
+    # 注意: 精确重复的后缀也可能在这里被删 (如 265.com, 既在两表
+    # 又盖住 China 的子域名): 那它就两表都不留, 落到 FINAL 走直连
+    # (FINAL 改直连后就是正确的直连), 比留在 Proxy 吞掉 China 子
+    # 域名好.
+    for v in sorted(c_dom):
+        parts = v.split(".")
+        for i in range(len(parts)):
+            cand = ".".join(parts[i:])
+            if cand in p_suf:
+                drop_p.add(("HOST-SUFFIX", cand))
+                break
+    # 3. IP-ASN 在两表: 从 Proxy 删 (已在 1 里处理, 这里补网段外的).
+    for (t, v) in list(p_merged):
+        if t == "IP-ASN" and v in c_asn:
+            drop_p.add((t, v))
+    # 4. IP-CIDR 区间重叠: 从 Proxy 删重叠的那条.
+    # 高效算法: China 网段按起始地址排序, 二分查找 (不要双重循环).
+    from bisect import bisect_left
+    c_sorted = sorted(c_cidr, key=lambda n: int(n.network_address))
+    c_starts = [int(n.network_address) for n in c_sorted]
+    for (t, v) in list(p_merged):
+        if t != "IP-CIDR":
+            continue
+        try:
+            n = ipaddress.ip_network(v, strict=False)
+        except ValueError:
+            continue
+        lo, hi = int(n.network_address), int(n.broadcast_address)
+        i = bisect_left(c_starts, lo)
+        for j in (i - 1, i):
+            if 0 <= j < len(c_sorted):
+                m = c_sorted[j]
+                if (int(m.network_address) <= hi
+                        and int(m.broadcast_address) >= lo):
+                    drop_p.add((t, v))
+                    break
+    if not drop_p and not drop_c:
+        print("[cross-list] no conflicts between Proxy.list and "
+              "China.list")
+        return []
+    print(f"[cross-list] dropping from Proxy.list: {len(drop_p)} rules, "
+          f"from China.list: {len(drop_c)} rules")
+    if drop_p:
+        print(f"  Proxy dropped (sample): {sorted(drop_p)[:15]}")
+    if drop_c:
+        print(f"  China dropped (sample): {sorted(drop_c)[:15]}")
+    # 删掉宽后缀后, 要把被它盖住的本地规则恢复成显式条目:
+    # minimize 时 HOST,appleid.apple.com 这类本地规则会被 apple.com
+    # 后缀当成冗余删掉, 后缀一撤它们就"丢了", 自检会报 lost.
+    # 所以对每条本地规则, 删之前有效、删之后失效的, 补回集合里.
+    def restore_local(merged_old, merged_new, spec):
+        restored = []
+        for lfile in spec.get("verify", {}).get("local_files", []):
+            with open(os.path.join(root, lfile),
+                      encoding="utf-8") as fh:
+                for rtype, value in parse_rules(fh.read()):
+                    if (rtype, value) not in merged_new and \
+                            rule_effective(rtype, value, merged_old) and \
+                            not rule_effective(rtype, value, merged_new):
+                        merged_new.add((rtype, value))
+                        restored.append((rtype, value))
+        return restored
+    # 改完重写两表 (表头 TOTAL / FROM 按新集合重算), 再自检一次.
+    changed = []
+    if drop_p:
+        p_new = set(p_merged) - drop_p
+        restored = restore_local(p_merged, p_new, p_spec)
+        if restored:
+            print(f"  Proxy restored local rules covered by removed "
+                  f"suffixes: {sorted(restored)}")
+        p_upstreams = ([(n, f"{BASE}/{n}.list", "Repcz/Tool", None)
+                        for n in p_spec["sources"]]
+                       + [(e["name"], e["url"], e["repo"],
+                          e.get("parser"))
+                          for e in p_spec.get("extra_sources", [])])
+        verify_output(p_spec, p_new, p_per, root)
+        if write_output(p_spec, p_new, p_per, root, p_upstreams):
+            changed.append("Proxy.list")
+        BUILT["Proxy.list"] = (p_new, p_per, p_spec)
+    if drop_c:
+        c_new = set(c_merged) - drop_c
+        restored = restore_local(c_merged, c_new, c_spec)
+        if restored:
+            print(f"  China restored local rules covered by removed "
+                  f"suffixes: {sorted(restored)}")
+        c_upstreams = ([(n, f"{BASE}/{n}.list", "Repcz/Tool", None)
+                        for n in c_spec["sources"]]
+                       + [(e["name"], e["url"], e["repo"],
+                          e.get("parser"))
+                          for e in c_spec.get("extra_sources", [])])
+        verify_output(c_spec, c_new, c_per, root)
+        if write_output(c_spec, c_new, c_per, root, c_upstreams):
+            changed.append("China.list")
+        BUILT["China.list"] = (c_new, c_per, c_spec)
+    return changed
 
 
 def main():
@@ -773,6 +930,9 @@ def main():
             failed.append(spec["file"])
         elif result:
             changed.append(spec["file"])
+    # 跨表去冲突 (Proxy vs China), 见 resolve_cross_list.
+    if not failed:
+        changed += resolve_cross_list(root)
     print("changed:", changed if changed else "none")
     if failed:
         print("skipped (source fetch failed or verification failed):",
