@@ -299,6 +299,14 @@ APPLE_DIRECT_OVERRIDE = {
     ("HOST", "uts-api.itunes.apple.com"),
     ("HOST", "hls.itunes.apple.com"),
     ("HOST", "hls-amt.itunes.apple.com"),
+    # 2026-12-01 从代理移到直连 (Lyn 亲定): 拦住上游的 Proxy 拷贝, 本地直连为准.
+    ("HOST", "experiments.apple.com"),
+    ("HOST", "apple-relay.apple.com"),
+    ("HOST", "ocvideo.apple.com"),
+    ("HOST", "linear.tv.apple.com"),
+    ("HOST", "cds.apple.com"),
+    ("HOST", "cdsassets.apple.com"),
+    ("HOST", "ipcdn.apple.com"),
 }
 # 策略优先级 (沿用原来三张表的 QX 顺序 Advertising > Proxy > ChinaMax):
 # Reject 最高, Proxy 其次, Direct 最低. Apple.list 里同理.
