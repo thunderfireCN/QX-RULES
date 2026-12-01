@@ -33,6 +33,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Advertising.list Proxy.list China.list Apple.list rewrite.snippet rewrite-banks.snippet
+          git add Advertising.list Proxy.list China.list rewrite.snippet rewrite-banks.snippet
           git diff --cached --quiet || git commit -m "Update rules ($(date -u +%Y-%m-%d))"
           git push
