@@ -1,16 +1,16 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-11-30 04:51:05 UTC
+# UPDATED: 2026-12-01 01:36:23 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI (ConnersHua/RuleGo); IBKR-local, Custom-local (thunderfireCN/QX-RULES)
 # HOST: 27
 # HOST-KEYWORD: 48
-# HOST-SUFFIX: 13441
+# HOST-SUFFIX: 13442
 # HOST-WILDCARD: 1
 # IP-CIDR: 260
 # IP6-CIDR: 23
 # USER-AGENT: 53
-# TOTAL: 13853
+# TOTAL: 13854
 # FROM AI: 20 rules (ConnersHua/RuleGo AI.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
 # FROM Custom-local: 2 rules (thunderfireCN/QX-RULES custom-proxy.list)
@@ -9389,6 +9389,7 @@ HOST-SUFFIX,projectvoyeur.com,Proxy
 HOST-SUFFIX,prometheus.io,Proxy
 HOST-SUFFIX,prompthero.com,Proxy
 HOST-SUFFIX,pronstore.com,Proxy
+HOST-SUFFIX,propertyguru.com,Proxy
 HOST-SUFFIX,propertysex.com,Proxy
 HOST-SUFFIX,proquest.com,Proxy
 HOST-SUFFIX,prosciana.com,Proxy
