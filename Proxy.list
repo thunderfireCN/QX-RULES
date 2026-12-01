@@ -1,19 +1,19 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + blackmatrix7/ios_rule_script + ACL4SSR/ACL4SSR + missuo/ASN-China + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-01 04:08:12 UTC
+# UPDATED: 2026-12-01 04:18:43 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI, ConnersHua-TikTok (ConnersHua/RuleGo); Global-base (blackmatrix7/ios_rule_script); ACL4SSR-ProxyMedia, ACL4SSR-YouTube, ACL4SSR-Netflix, ACL4SSR-DisneyPlus, ACL4SSR-Telegram, ACL4SSR-Microsoft (ACL4SSR/ACL4SSR); missuo-ASN-US (missuo/ASN-China); IBKR-local, Custom-local (thunderfireCN/QX-RULES)
-# HOST: 79
+# HOST: 122
 # HOST-KEYWORD: 61
-# HOST-SUFFIX: 22197
+# HOST-SUFFIX: 22204
 # HOST-WILDCARD: 1
 # IP-ASN: 19133
 # IP-CIDR: 267
 # IP6-CIDR: 22
 # USER-AGENT: 66
-# TOTAL: 41826
+# TOTAL: 41876
 # FROM AI: 19 rules (ConnersHua/RuleGo AI.list)
-# FROM Global-base: 20979 rules (blackmatrix7/ios_rule_script Global.list)
+# FROM Global-base: 20980 rules (blackmatrix7/ios_rule_script Global.list)
 # FROM ACL4SSR-ProxyMedia: 136 rules (ACL4SSR/ACL4SSR ProxyMedia.list)
 # FROM ACL4SSR-YouTube: 3 rules (ACL4SSR/ACL4SSR YouTube.list)
 # FROM ACL4SSR-Netflix: 29 rules (ACL4SSR/ACL4SSR Netflix.list)
@@ -23,18 +23,20 @@
 # FROM ConnersHua-TikTok: 1 rules (ConnersHua/RuleGo TikTok.list)
 # FROM missuo-ASN-US: 19133 rules (missuo/ASN-China ASN.US.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
-# FROM Custom-local: 14 rules (thunderfireCN/QX-RULES custom-proxy.list)
+# FROM Custom-local: 65 rules (thunderfireCN/QX-RULES custom-proxy.list)
 
 HOST,1password.drift.click,Proxy
 HOST,adobeereg.com,Proxy
 HOST,agb9r0ad.qllfkl.com,Proxy
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,Proxy
+HOST,amp-api-edge.music.apple.com,Proxy
 HOST,api.smoot.apple.cn,Proxy
 HOST,api.sprig.com,Proxy
 HOST,api.statsig.com,Proxy
 HOST,api.together.xyz,Proxy
 HOST,api.waqi.info,Proxy
 HOST,apm-misaka.biliapi.net,Proxy
+HOST,appleid.apple.com,Proxy
 HOST,appleid.cdn-apple.com,Proxy
 HOST,aqi.aqicn.org,Proxy
 HOST,assets1.xboxlive.com,Proxy
@@ -47,23 +49,44 @@ HOST,cbsplaylistserver.aws.syncbak.com,Proxy
 HOST,cbsservice.aws.syncbak.com,Proxy
 HOST,cdn.js7k.com,Proxy
 HOST,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,Proxy
+HOST,cl1.apple.com,Proxy
+HOST,cl2-cn.apple.com,Proxy
+HOST,cl2.apple.com,Proxy
+HOST,cl3.apple.com,Proxy
+HOST,cl4-cn.apple.com,Proxy
+HOST,cl4.apple.com,Proxy
+HOST,cl5.apple.com,Proxy
+HOST,clientflow.apple.com,Proxy
 HOST,clubhouse.pubnubapi.com,Proxy
+HOST,cn-smp-paymentservices.apple.com,Proxy
 HOST,community.oneplus.com,Proxy
 HOST,crl.versign.net,Proxy
+HOST,cstat.apple.com,Proxy
 HOST,datarouter.apps.netherrealm.com,Proxy
 HOST,deutschewelle.h-cdn.com,Proxy
+HOST,developer.apple.com,Proxy
 HOST,dl.begellhouse.com,Proxy
+HOST,fides-pol.apple.com,Proxy
 HOST,firstsearch.oclc.org,Proxy
 HOST,gog-cdn-lumen.secure2.footprint.net,Proxy
 HOST,gog.qtlglb.com,Proxy
+HOST,gs-loc-cn.apple.com,Proxy
+HOST,gs-loc.apple.com,Proxy
 HOST,hb4bbbbb.pmhcjk.com,Proxy
 HOST,hbolb.onwardsmg.com,Proxy
 HOST,hbounify-prod.evergent.com,Proxy
 HOST,http-inputs-notion.splunkcloud.com,Proxy
 HOST,hub.slarker.me,Proxy
 HOST,i.jeded.com,Proxy
+HOST,idmsa.apple.com,Proxy
+HOST,inappcheck.itunes.apple.com,Proxy
+HOST,init-kt.apple.com,Proxy
+HOST,init-p01md.apple.com,Proxy
+HOST,iphone-ld.apple.com,Proxy
+HOST,itunesconnect.apple.com,Proxy
 HOST,licdn.cn.cdn20.com,Proxy
 HOST,live-patreon-marketing.pantheonsite.io,Proxy
+HOST,maps.apple.com,Proxy
 HOST,medone-education.thieme.com,Proxy
 HOST,nbbb1bb7.pmhcjk.com,Proxy
 HOST,ntp0.ntp-servers.net,Proxy
@@ -75,12 +98,16 @@ HOST,ntp5.ntp-servers.net,Proxy
 HOST,ntp6.ntp-servers.net,Proxy
 HOST,ntp7.ntp-servers.net,Proxy
 HOST,ood.opsource.net,Proxy
+HOST,pancake.apple.com,Proxy
+HOST,pba0.apple.com,Proxy
+HOST,ppq.apple.com,Proxy
 HOST,practivate.adobe,Proxy
 HOST,practivate.adobe.ipp,Proxy
 HOST,practivate.adobe.newoa,Proxy
 HOST,practivate.adobe.ntp,Proxy
 HOST,public-us-pingsx.api.clonoth.com,Proxy
 HOST,q676790b.pmhcjk.com,Proxy
+HOST,ropes.apple.com,Proxy
 HOST,rss.4040940.xyz,Proxy
 HOST,rss.datuan.dev,Proxy
 HOST,rss.littlebaby.life,Proxy
@@ -94,12 +121,28 @@ HOST,rsshub.rss.tips,Proxy
 HOST,rsshub.rssforever.com,Proxy
 HOST,rsshub.umzzz.com,Proxy
 HOST,rsshub2.asailor.org,Proxy
+HOST,sequoia.apple.com,Proxy
+HOST,sh-pod1-smp-device.apple.com,Proxy
+HOST,sh-pod2-smp-device.apple.com,Proxy
+HOST,sh-pod3-smp-device.apple.com,Proxy
 HOST,shazam-insights.cdn-apple.com,Proxy
+HOST,smp-device-content.apple.com,Proxy
+HOST,stocks-edge.apple.com,Proxy
+HOST,stocks-sparkline.apple.com,Proxy
 HOST,store.ui.com.cn,Proxy
 HOST,straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com,Proxy
+HOST,swallow.apple.com,Proxy
+HOST,sylvan.apple.com,Proxy
+HOST,testflight.apple.com,Proxy
+HOST,tj-pod1-smp-device.apple.com,Proxy
+HOST,tj-pod2-smp-device.apple.com,Proxy
+HOST,tj-pod3-smp-device.apple.com,Proxy
 HOST,translomatic.foxfortmobile.com,Proxy
+HOST,valid.apple.com,Proxy
 HOST,vsmarketplacebadge.apphb.com,Proxy
 HOST,vudu.com,Proxy
+HOST,weather-data.apple.com,Proxy
+HOST,weatherkit.apple.com,Proxy
 HOST,wetv.qq.com,Proxy
 HOST,widgets.stripst.com,Proxy
 HOST,yangzhi.app,Proxy
@@ -1488,6 +1531,7 @@ HOST-SUFFIX,amnyemachen.org,Proxy
 HOST-SUFFIX,amodoll.com,Proxy
 HOST-SUFFIX,amoiist.com,Proxy
 HOST-SUFFIX,amourangels.com,Proxy
+HOST-SUFFIX,amp-api.music.apple.com,Proxy
 HOST-SUFFIX,amp.dev,Proxy
 HOST-SUFFIX,amplience.com,Proxy
 HOST-SUFFIX,amplifyapp.com,Proxy
@@ -1705,6 +1749,7 @@ HOST-SUFFIX,app-measurement-cn.com,Proxy
 HOST-SUFFIX,app-measurement.com,Proxy
 HOST-SUFFIX,app-measurement.net,Proxy
 HOST-SUFFIX,app-store.wang,Proxy
+HOST-SUFFIX,app.apple.com,Proxy
 HOST-SUFFIX,app0le.com,Proxy
 HOST-SUFFIX,app756.com,Proxy
 HOST-SUFFIX,appadvice.com,Proxy
@@ -1752,7 +1797,6 @@ HOST-SUFFIX,apple.cm,Proxy
 HOST-SUFFIX,apple.co.hu,Proxy
 HOST-SUFFIX,apple.co.mz,Proxy
 HOST-SUFFIX,apple.co.th,Proxy
-HOST-SUFFIX,apple.com,Proxy
 HOST-SUFFIX,apple.com.af,Proxy
 HOST-SUFFIX,apple.com.gr,Proxy
 HOST-SUFFIX,apple.com.gy,Proxy
@@ -7066,6 +7110,7 @@ HOST-SUFFIX,esrt.site,Proxy
 HOST-SUFFIX,esrt.space,Proxy
 HOST-SUFFIX,esrt.tech,Proxy
 HOST-SUFFIX,esrt.website,Proxy
+HOST-SUFFIX,ess.apple.com,Proxy
 HOST-SUFFIX,estudiopenthouse.com,Proxy
 HOST-SUFFIX,esu.dog,Proxy
 HOST-SUFFIX,esu.im,Proxy
@@ -8565,6 +8610,7 @@ HOST-SUFFIX,gazprombank.investments,Proxy
 HOST-SUFFIX,gbank.com.mm,Proxy
 HOST-SUFFIX,gbiz,Proxy
 HOST-SUFFIX,gbxml.net,Proxy
+HOST-SUFFIX,gc.apple.com,Proxy
 HOST-SUFFIX,gcld-line.com,Proxy
 HOST-SUFFIX,gclooney.com,Proxy
 HOST-SUFFIX,gclubs.com,Proxy
@@ -11070,6 +11116,7 @@ HOST-SUFFIX,iss138.com,Proxy
 HOST-SUFFIX,issitedownrightnow.com,Proxy
 HOST-SUFFIX,issquaredown.com,Proxy
 HOST-SUFFIX,issquareup.com,Proxy
+HOST-SUFFIX,issuer.apple.com,Proxy
 HOST-SUFFIX,issuu.com,Proxy
 HOST-SUFFIX,istarshine.com,Proxy
 HOST-SUFFIX,istatmenus.app,Proxy
@@ -12312,6 +12359,7 @@ HOST-SUFFIX,lrfz.com,Proxy
 HOST-SUFFIX,lrip.org,Proxy
 HOST-SUFFIX,lrysgee.xyz,Proxy
 HOST-SUFFIX,ls-apple.com,Proxy
+HOST-SUFFIX,ls.apple.com,Proxy
 HOST-SUFFIX,lsawards.com,Proxy
 HOST-SUFFIX,lsforum.net,Proxy
 HOST-SUFFIX,lsj2.shop,Proxy
@@ -15971,6 +16019,7 @@ HOST-SUFFIX,purextc.com,Proxy
 HOST-SUFFIX,puripuriunkomura.com,Proxy
 HOST-SUFFIX,purplelotus.org,Proxy
 HOST-SUFFIX,pursuestar.com,Proxy
+HOST-SUFFIX,push.apple.com,Proxy
 HOST-SUFFIX,pushbullet.com,Proxy
 HOST-SUFFIX,pushchinawall.com,Proxy
 HOST-SUFFIX,pusher.com,Proxy
@@ -17558,6 +17607,7 @@ HOST-SUFFIX,sipml5.org,Proxy
 HOST-SUFFIX,siport.com,Proxy
 HOST-SUFFIX,sipriyearbook.org,Proxy
 HOST-SUFFIX,sirenxxxstudios.com,Proxy
+HOST-SUFFIX,siri.apple.com,Proxy
 HOST-SUFFIX,siri.com,Proxy
 HOST-SUFFIX,sis.la,Proxy
 HOST-SUFFIX,sis001.com,Proxy
