@@ -5,3 +5,76 @@
 # 注意: rumble.com / truthsocial.com 本来就在上游 Proxy.list 里, 这里只补上游没盖住的兄弟域名
 HOST-SUFFIX,rumble.cloud
 HOST-SUFFIX,truthsocial.tv
+# --- Apple 本地规则 (2026-12-01 并回, Apple.list 已撤销) ---
+# 来源: Lyn QX filter_local # Apple 段 (2026-11-29) + Rabbit-Spec Apple.list 盘点 (2026-11-29)
+# iCloud / Apple ID / Siri / Siri AI / Apple Intelligence / PCC, 全部走美区代理
+# 另补敏感类: 定位、地图、天气、股票、开发者/TestFlight、购买验证、PCC 中继
+HOST-SUFFIX,icloud.com
+HOST-SUFFIX,icloud-content.com
+HOST-SUFFIX,apple-cloudkit.com
+HOST-SUFFIX,mail.me.com
+HOST,appleid.apple.com
+HOST,idmsa.apple.com
+HOST-SUFFIX,siri.apple.com
+HOST,dejavu.apple.com
+HOST,sequoia.apple.com
+HOST-SUFFIX,issuer.apple.com
+HOST,ropes.apple.com
+HOST-SUFFIX,app.apple.com
+HOST-SUFFIX,ls.apple.com
+HOST-SUFFIX,ls-apple.com
+HOST,gs-loc.apple.com
+HOST,gs-loc-cn.apple.com
+# IP 直连兜底 (2026-12-01 改用 IP-ASN): 查找 App 裸 IP 走 FINAL, 域名规则拦不住.
+# IP-ASN,714 一条盖住苹果全部 IP (AS714), 不用再逐个加 /24. 后面 China.list
+# 的 17.188.209/210/214 (Direct) 会被它盖住, Lyn 已确认不管那三条.
+IP-ASN,714
+HOST-SUFFIX,apple-dns.net
+HOST,maps.apple.com
+HOST-SUFFIX,apple-mapkit.com
+HOST,weather-data.apple.com
+HOST,weatherkit.apple.com
+HOST,stocks-sparkline.apple.com
+HOST,stocks-edge.apple.com
+HOST,testflight.apple.com
+HOST,developer.apple.com
+HOST,itunesconnect.apple.com
+HOST,inappcheck.itunes.apple.com
+HOST,appleid.cdn-apple.com
+HOST,cn-smp-paymentservices.apple.com
+HOST,clientflow.apple.com
+HOST,cl1.apple.com
+HOST,cl2.apple.com
+HOST,cl3.apple.com
+HOST,cl4.apple.com
+HOST,cl5.apple.com
+HOST-SUFFIX,ess.apple.com
+HOST,init-p01md.apple.com
+HOST-SUFFIX,push.apple.com
+HOST,init-p01st.push.apple.com
+HOST,init-s01st.push.apple.com
+HOST,iphone-ld.apple.com
+HOST,pancake.apple.com
+HOST,pba0.apple.com
+HOST,sylvan.apple.com
+HOST,swallow.apple.com
+HOST,fides-pol.apple.com
+HOST,cstat.apple.com
+HOST,valid.apple.com
+HOST,ppq.apple.com
+HOST,api.smoot.apple.cn
+HOST,sh-pod1-smp-device.apple.com
+HOST,sh-pod2-smp-device.apple.com
+HOST,sh-pod3-smp-device.apple.com
+HOST,tj-pod1-smp-device.apple.com
+HOST,tj-pod2-smp-device.apple.com
+HOST,tj-pod3-smp-device.apple.com
+HOST,smp-device-content.apple.com
+HOST,shazam-insights.cdn-apple.com
+HOST,cl2-cn.apple.com
+HOST,cl4-cn.apple.com
+HOST,init-kt.apple.com
+HOST-SUFFIX,gc.apple.com
+HOST-SUFFIX,amp-api.music.apple.com
+HOST,amp-api-edge.music.apple.com
+HOST-KEYWORD,amp-api-cn
