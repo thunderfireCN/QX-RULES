@@ -12,17 +12,13 @@ Outputs (repo root, QX .list format):
   ACL4SSR ProxyMedia/YouTube/Netflix/DisneyPlus/Telegram/Microsoft +
   ConnersHua TikTok + missuo ASN.US.list (19,136 条美国 ASN).
 - China.list              blackmatrix7 ChinaMax_No_IPv6.list 为底子
-  (118,802 条), 再并入 Repcz ChinaDomain + ChinaIP
-  去重精简, tag Direct. Lyn 2026-11-30 亲定: China 表
-  不怕多、就怕不够多, 覆盖优先于精简; 新出现、漏网的域名以后走
-  FINAL 日志慢慢补. 仍不含 IPv6. IP-ASN 规则已全部移出, 见
-  ASN-China.list (2026-12-01).
+  (118,802 条), 再并入 Repcz ChinaDomain + ChinaIP + ChinaASN
+  (Repcz + missuo/ASN-China, 5,476 条 IP-ASN) 去重精简, tag
+  Direct. Lyn 2026-11-30 亲定: China 表不怕多、就怕不够多,
+  覆盖优先于精简; 新出现、漏网的域名以后走 FINAL 日志慢慢补.
+  仍不含 IPv6. (2026-12-01: ASN-China.list 并回本表, 该文件已删.)
   (2026-12-01: Apple.list 已撤销, 苹果规则并回三表. 备份见
   backup-apple-split-2026-12-01/.)
-- ASN-China.list          中国 ASN 直连表, tag Direct. Repcz ChinaASN
-  + missuo/ASN-China (ASN.China.list) 合并去重, 全是 IP-ASN 规则.
-  QX 里放在 China.list 之后: 小众 App 的域名没进 China.list 时,
-  靠 ASN 兜底走直连, 不掉 FINAL. (2026-12-01 Lyn 亲定新立.)
 
 Usage: python3 scripts/update_rules.py   (run from the repo root)
 
@@ -211,7 +207,7 @@ OUTPUTS = [
             # missuo ASN.US.list: 19,136 条美国 ASN (IP-ASN, 与 ASN-China
             # 同源, 最后更新 2026-11-01). 抓 Google/Amazon/Cloudflare/
             # Facebook/Microsoft/Netflix 等外国大厂的 ASN, 小众外国 App
-            # 靠它兜底走代理. 与 ASN-China.list 的中国 ASN 互不重叠.
+            # 靠它兜底走代理. 与 China.list 的中国 ASN 互不重叠.
             {
                 "name": "missuo-ASN-US",
                 "url": "https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.US.list",
@@ -270,8 +266,9 @@ OUTPUTS = [
                 "frozen since 2026-10-28) + Repcz ChinaDomain + ChinaIP "
                 "merged in, deduped + minimized. Coverage first: "
                 "the China list is kept big on purpose (Lyn 2026-11-30). "
-                "IP-ASN rules moved out to ASN-China.list (2026-12-01).",
-        "sources": ["ChinaDomain", "ChinaIP"],
+                "IP-ASN rules merged back in (2026-12-01, Lyn): Repcz "
+                "ChinaASN + missuo/ASN-China, 5,476 rules.",
+        "sources": ["ChinaDomain", "ChinaIP", "ChinaASN"],
         "extra_sources": [
             {
                 # 底子: blackmatrix7 的 ChinaMax (No_IPv6 版). 2026-10-28
@@ -281,6 +278,16 @@ OUTPUTS = [
                 "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list",
                 "repo": "blackmatrix7/ios_rule_script",
                 "file": "ChinaMax_No_IPv6.list",
+            },
+            {
+                # missuo/ASN-China: 号称每天自动更新, 5,231 条 IP-ASN.
+                # 2026-12-01 实查最后更新 2026-11-01, 一个月没动, 但 ASN
+                # 本身变化慢, 表仍可用. 与 Repcz 交集 4,831, 补 400 条.
+                # 2026-12-01 Lyn 亲定: ASN-China.list 并回 China.list.
+                "name": "missuo-ASN-China",
+                "url": "https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list",
+                "repo": "missuo/ASN-China",
+                "file": "ASN.China.list",
             },
             # Apple 规则并回这里: 2026-12-01 起 Apple.list 撤销, 苹果直连
             # 规则 (本地 custom-direct.list + 上游真 Apple 域名) 重新并入本表.
@@ -308,9 +315,6 @@ OUTPUTS = [
             },
         ],
         "drop_ipv6": True,
-        # China.list 不留 IP-ASN (2026-12-01): 全部移去 ASN-China.list,
-        # ChinaMax 底子里那条 IP-ASN,132203 在构建时拦掉.
-        "drop_ip_asn": True,
         # 自检: 条数区间 + 底子必须在 + 不含 IPv6 + GEOIP 在最后.
         "verify": {
             "total_range": (100000, 200000),
@@ -319,40 +323,8 @@ OUTPUTS = [
             "local_files": ["custom-direct.list"],
             "from_min": {
                 "ChinaMax-base": 100000, "ChinaDomain": 5000,
-                "ChinaIP": 700,
-            },
-        },
-    },
-    {
-        "file": "ASN-China.list",
-        "tag": "Direct",
-        # 2026-12-01 Lyn 亲定新立: 把 China.list 里的 IP-ASN 规则全部
-        # 摘出来单立一表, 放在 QX 里 China.list 之后. 小众 App 的域名
-        # 没进 China.list 时, 靠 ASN 兜底走直连, 不掉 FINAL (韩小圈
-        # 事件的教训). 来源: Repcz ChinaASN + missuo/ASN-China.
-        "note": "IP-ASN rules for China, tag Direct. Repcz ChinaASN + "
-                "missuo/ASN-China (ASN.China.list) merged, deduped. "
-                "Placed after China.list in QX (Lyn 2026-12-01): "
-                "catches niche apps by ASN when their domains are not "
-                "in China.list.",
-        "sources": ["ChinaASN"],
-        "extra_sources": [
-            {
-                # missuo/ASN-China: 号称每天自动更新, 5,231 条 IP-ASN.
-                # 2026-12-01 实查最后更新 2026-11-01, 一个月没动, 但 ASN
-                # 本身变化慢, 表仍可用. 与 Repcz 交集 4,831, 补 400 条.
-                "name": "missuo-ASN-China",
-                "url": "https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list",
-                "repo": "missuo/ASN-China",
-                "file": "ASN.China.list",
-            },
-        ],
-        "drop_ipv6": True,
-        # 自检: 条数区间 + 两家上游都并进来了.
-        "verify": {
-            "total_range": (5000, 6000),
-            "from_min": {
-                "ChinaASN": 2500, "missuo-ASN-China": 2500,
+                "ChinaIP": 700, "ChinaASN": 2500,
+                "missuo-ASN-China": 2500,
             },
         },
     },
@@ -686,9 +658,9 @@ def build_output(spec, root):
             if spec["drop_ipv6"] and rtype == "IP6-CIDR":
                 dropped_ipv6 += 1
                 continue
-            # China.list 不留 IP-ASN: 2026-12-01 起全部移去 ASN-China.list.
-            # ChinaMax 底子里混了 1 条 IP-ASN,132203 (腾讯), 在这里拦掉,
-            # 不然它会偷偷溜回 China.list. ASN-China.list 本身不设此项.
+            # drop_ip_asn 开关 (2026-12-01 曾用): 拦掉 IP-ASN 规则.
+            # 2026-12-01 晚 Lyn 亲定把 ASN-China.list 并回 China.list,
+            # 现在没有 spec 再设这项, 保留作备用 (哪天再要拆表时用).
             if spec.get("drop_ip_asn") and rtype == "IP-ASN":
                 continue
             merged[(rtype, value)] = True
