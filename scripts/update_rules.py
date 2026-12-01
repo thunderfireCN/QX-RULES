@@ -820,20 +820,15 @@ def resolve_cross_list(root):
             drop_p.add((t, v))       # ASN: 以 China 为准
         elif t == "IP-CIDR":
             drop_p.add((t, v))
-    # 2. Proxy 后缀盖住 China 域名: 该 Proxy 后缀太宽, 删掉.
-    # 高效算法: 对每个 China 域名走一遍父后缀, 查是否在 Proxy
-    # 后缀集合里 (不要双重循环, 那是 O(n*m)).
-    # 注意: 精确重复的后缀也可能在这里被删 (如 265.com, 既在两表
-    # 又盖住 China 的子域名): 那它就两表都不留, 落到 FINAL 走直连
-    # (FINAL 改直连后就是正确的直连), 比留在 Proxy 吞掉 China 子
-    # 域名好.
-    for v in sorted(c_dom):
-        parts = v.split(".")
-        for i in range(len(parts)):
-            cand = ".".join(parts[i:])
-            if cand in p_suf:
-                drop_p.add(("HOST-SUFFIX", cand))
-                break
+    # 2. Proxy 后缀盖住 China 域名: 2026-12-01 Lyn 亲定, 第 2 步停用.
+    # 原逻辑是把盖住 China 域名的 Proxy 后缀整条删掉 (如 apple.com、
+    # .co/.hk/.us/.ai/.tw 等), 但这样会把这些后缀下没被别处点名的
+    # 流量全推给 FINAL, 跟 11:15 定的「Proxy 做全 → FINAL 改直连」
+    # 是反着来的 (Proxy 反而变不全了). 改为: broad 后缀留在 Proxy
+    # 不动, 真正重要的例外 (7 个苹果直连域名、App Store 接口) 由
+    # Lyn 在手机本地 filter_local 写直连 (本地规则优先于远程表);
+    # 其余被盖住的 China 记录当无害死规则留着. 所以这里不再删后缀.
+    # (exact_dup 的定义保留, 供第 1 步引用, 第 2 步不再用它删后缀.)
     # 3. IP-ASN 在两表: 从 Proxy 删 (已在 1 里处理, 这里补网段外的).
     for (t, v) in list(p_merged):
         if t == "IP-ASN" and v in c_asn:
