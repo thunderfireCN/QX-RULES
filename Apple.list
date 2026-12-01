@@ -1,13 +1,13 @@
 # NAME: Apple
 # AUTHOR: thunderfireCN (Apple rules extracted from Advertising.list + Proxy.list + China.list)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-01 01:16:35 UTC
+# UPDATED: 2026-12-01 01:35:49 UTC
 # SOURCE: local apple-reject.list + apple-proxy.list + apple-direct.list (thunderfireCN/QX-RULES); upstream true-Apple domains from Repcz/Tool + ConnersHua/RuleGo (see is_apple_rule)
 # NOTE: mixed tags — Reject/Outer/Direct per rule, do NOT set force-policy on the QX entry for this file (it would override all rules to one policy). Place this list FIRST in QX filter_remote, above Advertising / Proxy / ChinaMax.
 # TOTAL: 160
 # Reject: 44
-# Outer: 77
-# Direct: 39
+# Outer: 70
+# Direct: 46
 
 # --- Reject: 防更新 (mesu/gdmf/appldnld/...) + 上报拦截 (feedback/metrics/...) ---
 HOST,acfeedbackws.icloud.com,Reject
@@ -58,11 +58,8 @@ HOST-SUFFIX,supportmetrics.apple.com,Reject
 # --- Outer: iCloud / Apple ID / Siri / Siri AI / PCC / 定位 / 地图 / 天气 / 股票 / 开发者 / TestFlight / 购买验证 ---
 HOST,amp-api-edge.music.apple.com,Outer
 HOST,api.smoot.apple.cn,Outer
-HOST,apple-relay.apple.com,Outer
 HOST,appleid.apple.com,Outer
 HOST,appleid.cdn-apple.com,Outer
-HOST,cds.apple.com,Outer
-HOST,cdsassets.apple.com,Outer
 HOST,cl1.apple.com,Outer
 HOST,cl2-cn.apple.com,Outer
 HOST,cl2.apple.com,Outer
@@ -75,7 +72,6 @@ HOST,cn-smp-paymentservices.apple.com,Outer
 HOST,cstat.apple.com,Outer
 HOST,dejavu.apple.com,Outer
 HOST,developer.apple.com,Outer
-HOST,experiments.apple.com,Outer
 HOST,fides-pol.apple.com,Outer
 HOST,gs-loc-cn.apple.com,Outer
 HOST,gs-loc.apple.com,Outer
@@ -84,13 +80,10 @@ HOST,idmsa.apple.com,Outer
 HOST,inappcheck.itunes.apple.com,Outer
 HOST,init-kt.apple.com,Outer
 HOST,init-p01md.apple.com,Outer
-HOST,ipcdn.apple.com,Outer
 HOST,iphone-ld.apple.com,Outer
 HOST,itunesconnect.apple.com,Outer
-HOST,linear.tv.apple.com,Outer
 HOST,maps.apple.com,Outer
 HOST,np-edge.itunes.apple.com,Outer
-HOST,ocvideo.apple.com,Outer
 HOST,pancake.apple.com,Outer
 HOST,pba0.apple.com,Outer
 HOST,play-edge.itunes.apple.com,Outer
@@ -137,7 +130,10 @@ IP-CIDR,17.188.182.0/24,Outer
 # --- Direct: App Store 下载 / 商店 / 音乐 / 官网 / 系统证书 (公开内容, 无账号无位置) ---
 HOST,adcdownload.apple.com,Direct
 HOST,app-site-association.cdn-apple.com,Direct
+HOST,apple-relay.apple.com,Direct
 HOST,apple-tv-plus-press.apple.com,Direct
+HOST,cds.apple.com,Direct
+HOST,cdsassets.apple.com,Direct
 HOST,certs.apple.com,Direct
 HOST,communities.apple.com,Direct
 HOST,configuration.apple.com,Direct
@@ -147,7 +143,10 @@ HOST,devstreaming-cdn.apple.com,Direct
 HOST,discussionschinese.apple.com,Direct
 HOST,docs-assets.developer.apple.com,Direct
 HOST,download.developer.apple.com,Direct
+HOST,experiments.apple.com,Direct
+HOST,ipcdn.apple.com,Direct
 HOST,km.support.apple.com,Direct
+HOST,linear.tv.apple.com,Direct
 HOST,lookup-api.apple.com,Direct
 HOST,mensura.cdn-apple.com,Direct
 HOST,ml.cdn-apple.com,Direct
@@ -156,6 +155,7 @@ HOST,news-client.apple.com,Direct
 HOST,news-edge.apple.com,Direct
 HOST,ocsp.apple.com,Direct
 HOST,ocsp2.apple.com,Direct
+HOST,ocvideo.apple.com,Direct
 HOST,oscdn.apple.com,Direct
 HOST,podcasts.apple.com,Direct
 HOST,publicassets.cdn-apple.com,Direct
