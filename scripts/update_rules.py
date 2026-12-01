@@ -217,7 +217,7 @@ OUTPUTS = [
             # Apple 规则并回这里: 2026-12-01 起 Apple.list 撤销, 苹果代理
             # 规则 (本地 custom-proxy.list + 上游真 Apple 域名) 重新并入本表.
             {
-                # Lyn 的本地 IBKR 规则 (filter_local # IBKR -> Outer):
+                # Lyn 的本地 IBKR 规则 (filter_local # IBKR -> Global):
                 # 3 条关键词盖住 interactivebrokers.com / ibkr.com /
                 # ibllc.com 及地区站, 另补 clientam.com / portfolioanalyst.com.
                 "name": "IBKR-local",
