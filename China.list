@@ -1,7 +1,7 @@
 # NAME: Direct
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + blackmatrix7/ios_rule_script + missuo/ASN-China + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-01 04:08:15 UTC
+# UPDATED: 2026-12-01 04:18:45 UTC
 # SOURCE: ChinaDomain, ChinaIP, ChinaASN (Repcz/Tool); ChinaMax-base (blackmatrix7/ios_rule_script); missuo-ASN-China (missuo/ASN-China); GEOIP-CN, Custom-local (thunderfireCN/QX-RULES)
 # NOTE: Base: blackmatrix7 ChinaMax_No_IPv6.list (118,802 rules, frozen since 2026-10-28) + Repcz ChinaDomain + ChinaIP merged in, deduped + minimized. Coverage first: the China list is kept big on purpose (Lyn 2026-11-30). IP-ASN rules merged back in (2026-12-01, Lyn): Repcz ChinaASN + missuo/ASN-China, 5,476 rules.
 # HOST: 309
