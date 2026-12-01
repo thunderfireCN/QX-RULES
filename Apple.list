@@ -1,12 +1,12 @@
 # NAME: Apple
 # AUTHOR: thunderfireCN (Apple rules extracted from Advertising.list + Proxy.list + China.list)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-01 01:35:49 UTC
+# UPDATED: 2026-12-01 02:02:27 UTC
 # SOURCE: local apple-reject.list + apple-proxy.list + apple-direct.list (thunderfireCN/QX-RULES); upstream true-Apple domains from Repcz/Tool + ConnersHua/RuleGo (see is_apple_rule)
 # NOTE: mixed tags — Reject/Outer/Direct per rule, do NOT set force-policy on the QX entry for this file (it would override all rules to one policy). Place this list FIRST in QX filter_remote, above Advertising / Proxy / ChinaMax.
-# TOTAL: 160
+# TOTAL: 159
 # Reject: 44
-# Outer: 70
+# Outer: 69
 # Direct: 46
 
 # --- Reject: 防更新 (mesu/gdmf/appldnld/...) + 上报拦截 (feedback/metrics/...) ---
@@ -124,8 +124,7 @@ HOST-SUFFIX,mail.me.com,Outer
 HOST-SUFFIX,push.apple.com,Outer
 HOST-SUFFIX,siri.apple.com,Outer
 HOST-SUFFIX,smoot.apple.com,Outer
-IP-CIDR,17.188.179.0/24,Outer
-IP-CIDR,17.188.182.0/24,Outer
+IP-ASN,714,Outer
 
 # --- Direct: App Store 下载 / 商店 / 音乐 / 官网 / 系统证书 (公开内容, 无账号无位置) ---
 HOST,adcdownload.apple.com,Direct
