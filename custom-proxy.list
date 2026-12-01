@@ -38,6 +38,9 @@ HOST,weather-data.apple.com
 HOST,weatherkit.apple.com
 HOST,stocks-sparkline.apple.com
 HOST,stocks-edge.apple.com
+# 2026-12-01: stocks-data-service.apple.com (股市 App 行情数据接口;
+# Lyn 截图 22:50 走 IP-ASN 4837 直连到大陆联通节点 153.99.64.163)
+HOST,stocks-data-service.apple.com
 HOST,testflight.apple.com
 HOST,developer.apple.com
 HOST,itunesconnect.apple.com
