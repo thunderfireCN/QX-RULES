@@ -347,6 +347,14 @@ TYPE_MAP = {
     "IP-CIDR6": "IP6-CIDR",
 }
 
+# 广告表白名单: 上游广告表里误伤的正经服务域名, 从 Advertising.list
+# 里删掉 (否则 Advertising 在最前、Reject 优先, 连 China 的 Direct
+# 也救不回来). 2026-12-01 Lyn 亲定:
+# news-events.apple.com 是 Apple News 内容接口、不是广告追踪器.
+AD_ALLOWLIST = {
+    ("HOST-SUFFIX", "news-events.apple.com"),
+}
+
 # 本地直连优先: custom-direct.list 里点名要直连的 host, 上游的 Proxy
 # 拷贝不再进 Proxy.list (否则 Proxy 先命中, 直连那份永远是死规则).
 # 只管上游拷贝, 本地文件照常读. 2026-12-01 Apple.list 撤销后改名沿用.
@@ -681,6 +689,13 @@ def build_output(spec, root):
                       if r not in LOCAL_DIRECT_OVERRIDE}
             print(f"[{spec['file']}] local-direct override dropped: "
                   f"{sorted(blocked)}")
+    # 广告表白名单: Advertising.list 里删掉 AD_ALLOWLIST 的正经服务
+    # 域名 (上游广告表误伤), 只拦 Advertising.list 这一张表.
+    if spec["file"] == "Advertising.list":
+        allowed = AD_ALLOWLIST & set(merged)
+        if allowed:
+            merged = {r: True for r in merged if r not in AD_ALLOWLIST}
+            print(f"[{spec['file']}] allowlist dropped: {sorted(allowed)}")
     merged, removed = minimize_rules(merged)
     if removed:
         print(f"[{spec['file']}] minimized: removed "
@@ -820,15 +835,20 @@ def resolve_cross_list(root):
             drop_p.add((t, v))       # ASN: 以 China 为准
         elif t == "IP-CIDR":
             drop_p.add((t, v))
-    # 2. Proxy 后缀盖住 China 域名: 2026-12-01 Lyn 亲定, 第 2 步停用.
-    # 原逻辑是把盖住 China 域名的 Proxy 后缀整条删掉 (如 apple.com、
-    # .co/.hk/.us/.ai/.tw 等), 但这样会把这些后缀下没被别处点名的
-    # 流量全推给 FINAL, 跟 11:15 定的「Proxy 做全 → FINAL 改直连」
-    # 是反着来的 (Proxy 反而变不全了). 改为: broad 后缀留在 Proxy
-    # 不动, 真正重要的例外 (7 个苹果直连域名、App Store 接口) 由
-    # Lyn 在手机本地 filter_local 写直连 (本地规则优先于远程表);
-    # 其余被盖住的 China 记录当无害死规则留着. 所以这里不再删后缀.
-    # (exact_dup 的定义保留, 供第 1 步引用, 第 2 步不再用它删后缀.)
+    # 2. Proxy 后缀盖住 China 域名: 2026-12-01 Lyn 两次亲定, 最终方案.
+    # 第 2 步原逻辑 (删全部 broad 后缀) 已停用: 删 apple.com、TLD 级
+    # 后缀会把其下没点名的流量全推给 FINAL, 跟 11:15「Proxy 做全 →
+    # FINAL 改直连」反着来, 且 41,623 版删 ai 后缀直接导致 muse.ai
+    # 掉 FINAL 直连. 但 Lyn 12:09 又亲定: 不要让他加 filter_local
+    # (那是他自己操作的, 当没有), 路由须在远程表里自行梳理好.
+    # 所以只删一条: HOST-SUFFIX,apple.com. 它盖住 China 表里 7 个
+    # 苹果直连域名 + App Store 接口, 删掉它这些域名才能走直连;
+    # 苹果走代理的服务不受影响 (custom-proxy.list 里是显式 HOST/
+    # HOST-SUFFIX 条目, 如 ppq/appleid/gs-loc, 不依赖 apple.com
+    # 这个宽后缀). 其余 broad 后缀 (TLD 级 ai/co/hk 等、Akamai
+    # 等 CDN) 全部保留, 它们盖住的 China 记录当无害死规则留着.
+    if ("HOST-SUFFIX", "apple.com") in p_merged:
+        drop_p.add(("HOST-SUFFIX", "apple.com"))
     # 3. IP-ASN 在两表: 从 Proxy 删 (已在 1 里处理, 这里补网段外的).
     for (t, v) in list(p_merged):
         if t == "IP-ASN" and v in c_asn:
