@@ -1,17 +1,17 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + blackmatrix7/ios_rule_script + ACL4SSR/ACL4SSR + missuo/ASN-China + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-02 04:44:25 UTC
+# UPDATED: 2026-12-02 04:52:55 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI, ConnersHua-TikTok (ConnersHua/RuleGo); Global-base (blackmatrix7/ios_rule_script); ACL4SSR-ProxyMedia, ACL4SSR-YouTube, ACL4SSR-Netflix, ACL4SSR-DisneyPlus, ACL4SSR-Telegram, ACL4SSR-Microsoft (ACL4SSR/ACL4SSR); missuo-ASN-US (missuo/ASN-China); IBKR-local, Custom-local (thunderfireCN/QX-RULES)
 # HOST: 124
 # HOST-KEYWORD: 61
-# HOST-SUFFIX: 22206
+# HOST-SUFFIX: 22204
 # HOST-WILDCARD: 1
 # IP-ASN: 19133
 # IP-CIDR: 267
 # IP6-CIDR: 22
 # USER-AGENT: 66
-# TOTAL: 41880
+# TOTAL: 41878
 # FROM AI: 19 rules (ConnersHua/RuleGo AI.list)
 # FROM Global-base: 20980 rules (blackmatrix7/ios_rule_script Global.list)
 # FROM ACL4SSR-ProxyMedia: 136 rules (ACL4SSR/ACL4SSR ProxyMedia.list)
@@ -23,7 +23,7 @@
 # FROM ConnersHua-TikTok: 1 rules (ConnersHua/RuleGo TikTok.list)
 # FROM missuo-ASN-US: 19133 rules (missuo/ASN-China ASN.US.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
-# FROM Custom-local: 69 rules (thunderfireCN/QX-RULES custom-proxy.list)
+# FROM Custom-local: 67 rules (thunderfireCN/QX-RULES custom-proxy.list)
 
 HOST,1password.drift.click,Proxy
 HOST,adobeereg.com,Proxy
@@ -1379,8 +1379,6 @@ HOST-SUFFIX,alienware.gr,Proxy
 HOST-SUFFIX,alienware.lv,Proxy
 HOST-SUFFIX,alienware.net,Proxy
 HOST-SUFFIX,alionet.org,Proxy
-HOST-SUFFIX,alipayhk.com,Proxy
-HOST-SUFFIX,alipayplus.com,Proxy
 HOST-SUFFIX,alive-project.com,Proxy
 HOST-SUFFIX,alive.bar,Proxy
 HOST-SUFFIX,aliveipc.com,Proxy
