@@ -7,6 +7,13 @@
 HOST-SUFFIX,rumble.cloud
 HOST-SUFFIX,truthsocial.tv
 HOST-SUFFIX,muse.ai
+# 2026-12-02: AlipayHK 走代理 (Lyn: AlipayHK 直连非常慢; AlipayHK 用 Alipay+ 网关
+# api-sea-global.alipayplus.com + alipayhk.com/alipay.hk, 与大陆支付宝 alipay.com
+# 域名不重叠, 可分流; 大陆支付宝仍走 China.list 直连. 注意 China.list 里有
+# HOST-KEYWORD,alipay,Direct, 但 QX 分流顺序 Proxy 在 China 之前, 这里先命中走代理)
+HOST-SUFFIX,alipayplus.com
+HOST-SUFFIX,alipayhk.com
+HOST-SUFFIX,alipay.hk
 # --- Apple 本地规则 (2026-12-01 并回, Apple.list 已撤销) ---
 # 来源: Lyn QX filter_local # Apple 段 (2026-11-29) + Rabbit-Spec Apple.list 盘点 (2026-11-29)
 # iCloud / Apple ID / Siri / Siri AI / Apple Intelligence / PCC, 全部走美区代理
