@@ -7,7 +7,7 @@
 | 文件 | 内容 | QX 里对应的 tag / 策略 |
 |---|---|---|
 | Advertising.list | Repcz 五个去广告列表 + ConnersHua Tracking / Advertising + AWAvenue + Spotify + Twitter 合并去重 | ⛔BlackMatrix-Ads / reject |
-| Proxy.list | Repcz Proxy/ProxyMedia/ProxyGFW + ConnersHua AI/TikTok + blackmatrix7 Global.list + ACL4SSR 六组（ProxyMedia/YouTube/Netflix/DisneyPlus/Telegram/Microsoft）+ missuo 美国 ASN + 本地 IBKR/自定义合并，41,878 条 | 🌐Proxy / Global |
+| Proxy.list | Repcz Proxy/ProxyMedia/ProxyGFW + ConnersHua AI/TikTok + blackmatrix7 Global.list + ACL4SSR 六组（ProxyMedia/YouTube/Netflix/DisneyPlus/Telegram/Microsoft）+ missuo 美国 ASN + 本地 IBKR/自定义合并，41,880 条 | 🌐Proxy / Global |
 | China.list | blackmatrix7 ChinaMax_No_IPv6.list 为底子（118,802 条）+ Repcz ChinaDomain + ChinaIP + ChinaASN 合并去重精简，125,260 条，不含 IPv6；另有本地 custom-direct.list（视频 CDN 等直连补充，并进本表，目前为空）；China 表不怕多、就怕不够多，覆盖优先，新出现、漏网的域名以后走 Terminus 日志慢慢补 | 🇨🇳China / direct |
 | rewrite.snippet | 精简版去广告重写：只留 19 个在用 App + 通用广告联盟 + Spotify + 本地 Google 跳转的重写规则（387 条），文件末尾带一条 MITM hostname 行（180 个主机，银行/券商已排除），源头 fmz200 + Repcz/Kelee + Reukix/ukix + 本地 | 👍Nice-Rewrite / 重写 |
 | rewrite-banks.snippet | 银行、券商类 App 的重写规则，单独成文件（3 条：光大银行 1、招商银行 2），自行酌情采用；启用它意味着对这 4 个银行域名做 MITM | 另建一条 rewrite_remote，自定 tag |
