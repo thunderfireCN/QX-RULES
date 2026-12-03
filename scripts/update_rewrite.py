@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Build the pruned QX rewrite snippets for Lyn's apps.
 
-Sources (fetched fresh on every run):
+Upstreams are checked first (ETag / content hash, recorded in
+upstream-state.json): an output whose sources and builder scripts are
+all unchanged is skipped entirely; if any source changed, the output
+is rebuilt from all of its sources through the normal pruning below.
+
+Sources:
   - fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet (main)
   - Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet (complementary only)
   - Reukix/ukix Script/Spotify.sgmodule (Spotify section)
@@ -59,10 +64,16 @@ and does not rewrite the files (the UPDATED line is ignored in the
 comparison).
 """
 
+import os
 import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import upstream_state
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FMZ_URL = (
     "https://raw.githubusercontent.com/fmz200/wool_scripts/"
@@ -162,16 +173,47 @@ KELEE = [
 # Bank host substrings: never in the MAIN file's MITM line.
 BANK_HOST_MARKERS = ("bankcomm.com", "cmbchina.com", "cebbank.com")
 
-OUT_PATH = "rewrite.snippet"
-BANKS_OUT_PATH = "rewrite-banks.snippet"
+OUT_PATH = os.path.join(ROOT, "rewrite.snippet")
+BANKS_OUT_PATH = os.path.join(ROOT, "rewrite-banks.snippet")
 
 
-def fetch(url):
+def fetch(url, cached_texts=None):
+    if cached_texts and url in cached_texts:
+        return cached_texts[url]
     req = urllib.request.Request(url, headers={"User-Agent": "QX-RULES/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         if r.status != 200:
             raise RuntimeError(f"{url} -> HTTP {r.status}")
         return r.read().decode("utf-8", errors="replace")
+
+
+def check_sources(output_file, sources, state):
+    """Fingerprint one output's sources before building it.
+
+    sources: list of (label, url).  Returns
+    (tokens, fingerprint, changed_labels, cached_texts).
+    """
+    stored = (state.get("outputs", {}).get(output_file, {})
+              .get("sources", {}))
+    tokens = {}
+    changed = []
+    cached_texts = {}
+    for label, url in sources:
+        key = f"{label}|{url}"
+        token, is_changed, cached = upstream_state.remote_token(
+            url, stored.get(key))
+        if is_changed:
+            changed.append(label)
+        if cached is not None:
+            cached_texts[url] = cached
+        tokens[key] = token
+    for script in ("scripts/update_rewrite.py", "scripts/upstream_state.py"):
+        key = f"builder|{script}"
+        token = upstream_state.local_token(os.path.join(ROOT, script))
+        if token != stored.get(key):
+            changed.append(script)
+        tokens[key] = token
+    return tokens, upstream_state.fingerprint(tokens), changed, cached_texts
 
 
 def is_rewrite_rule(line):
@@ -396,104 +438,142 @@ def write_if_changed(path, body):
 
 
 def main():
-    fmz = parse_fmz(fetch(FMZ_URL))
+    state = upstream_state.load_state(ROOT)
+    main_sources = [("fmz200", FMZ_URL)]
+    main_sources += [(f"Kelee-{fname}", KELEE_BASE + fname)
+                     for fname, _label, _mode, _words in KELEE]
+    main_sources.append(("Spotify", SPOTIFY_URL))
+    banks_sources = [("fmz200", FMZ_URL)]
+    main_check = check_sources("rewrite.snippet", main_sources, state)
+    banks_check = check_sources(
+        "rewrite-banks.snippet", banks_sources, state)
+    rebuild_main = not upstream_state.output_is_current(
+        ROOT, state, "rewrite.snippet", main_check[1])
+    rebuild_banks = not upstream_state.output_is_current(
+        ROOT, state, "rewrite-banks.snippet", banks_check[1])
+    if not rebuild_main:
+        print("rewrite.snippet: upstream unchanged, skipped")
+    else:
+        print(f"rewrite.snippet: upstream changed: "
+              f"{main_check[2] or 'output/state mismatch'}, rebuilding")
+    if not rebuild_banks:
+        print("rewrite-banks.snippet: upstream unchanged, skipped")
+    else:
+        print(f"rewrite-banks.snippet: upstream changed: "
+              f"{banks_check[2] or 'output/state mismatch'}, rebuilding")
+    if not rebuild_main and not rebuild_banks:
+        return 0
+
+    cached_texts = {}
+    cached_texts.update(main_check[3])
+    cached_texts.update(banks_check[3])
+    fmz = parse_fmz(fetch(FMZ_URL, cached_texts))
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    # ---- main file ----
-    main_header = [
-        "#!name=去广告重写（精简版）",
-        "#!desc=只保留在用 App + 通用规则的重写规则；"
-        "源自 fmz200/wool_scripts 与 Repcz/Tool（Kelee），每 48 小时自动同步",
-        "#!author=thunderfireCN/QX-RULES",
-        "# REPO: https://github.com/thunderfireCN/QX-RULES",
-        "# SOURCES:",
-        "#   fmz200/wool_scripts "
-        "QuantumultX/rewrite/rewrite.snippet",
-        "#   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet",
-        "#   Reukix/ukix Script/Spotify.sgmodule",
-        "# RULES: 只留重写规则（... url ...），分流规则不在此文件；"
-        "YouTube 不在此文件（QX 里单独引用）；"
-        "银行、券商类 App 不在此文件（见 rewrite-banks.snippet）",
-        "# UPDATED: " + updated,
-        "",
-    ]
-    main_sections = []
-    for sec in KEEP_SECTIONS:
-        entry = fmz.get(sec)
-        if not entry or not entry["rules"]:
-            continue
-        main_sections.append((sec, entry["hostname"], entry["rules"]))
+    if rebuild_main:
+        # ---- main file ----
+        main_header = [
+            "#!name=去广告重写（精简版）",
+            "#!desc=只保留在用 App + 通用规则的重写规则；"
+            "源自 fmz200/wool_scripts 与 Repcz/Tool（Kelee），每 48 小时自动同步",
+            "#!author=thunderfireCN/QX-RULES",
+            "# REPO: https://github.com/thunderfireCN/QX-RULES",
+            "# SOURCES:",
+            "#   fmz200/wool_scripts "
+            "QuantumultX/rewrite/rewrite.snippet",
+            "#   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet",
+            "#   Reukix/ukix Script/Spotify.sgmodule",
+            "# RULES: 只留重写规则（... url ...），分流规则不在此文件；"
+            "YouTube 不在此文件（QX 里单独引用）；"
+            "银行、券商类 App 不在此文件（见 rewrite-banks.snippet）",
+            "# UPDATED: " + updated,
+            "",
+        ]
+        main_sections = []
+        for sec in KEEP_SECTIONS:
+            entry = fmz.get(sec)
+            if not entry or not entry["rules"]:
+                continue
+            main_sections.append((sec, entry["hostname"], entry["rules"]))
 
-    for fname, label, mode, words in KELEE:
-        host, rules = parse_kelee(fetch(KELEE_BASE + fname))
-        if mode == "exclude":
-            rules = [r for r in rules
-                     if not any(w in r for w in words)]
-        elif mode == "only":
-            rules = [r for r in rules
-                     if any(w in r for w in words)]
-        if not rules:
-            continue
-        main_sections.append((label, host, rules))
+        for fname, label, mode, words in KELEE:
+            host, rules = parse_kelee(
+                fetch(KELEE_BASE + fname, cached_texts))
+            if mode == "exclude":
+                rules = [r for r in rules
+                         if not any(w in r for w in words)]
+            elif mode == "only":
+                rules = [r for r in rules
+                         if any(w in r for w in words)]
+            if not rules:
+                continue
+            main_sections.append((label, host, rules))
 
-    # Spotify (Reukix/ukix): URL rewrites + Map Local + scripts.
-    # Its [Rule] filter lines live in Advertising.list instead.
-    spot_host, spot_rules = parse_spotify(fetch(SPOTIFY_URL))
-    if spot_rules:
-        main_sections.append(("Spotify", spot_host, spot_rules))
+        # Spotify (Reukix/ukix): URL rewrites + Map Local + scripts.
+        spot_host, spot_rules = parse_spotify(
+            fetch(SPOTIFY_URL, cached_texts))
+        if spot_rules:
+            main_sections.append(("Spotify", spot_host, spot_rules))
 
-    # Instagram REMOVED 2026-11-30: carlleilzj/Meta_AdBlock_QX
-    # (0 stars, unmaintained since 2026-07-22) broke the Instagram
-    # app — its MITM on i.instagram.com hit cert pinning, all API
-    # requests returned 0 bytes and the feed went blank. Instagram
-    # ad-blocking via MITM does not work; do not re-add.
+        # Instagram REMOVED 2026-11-30: carlleilzj/Meta_AdBlock_QX
+        # broke the Instagram app through MITM cert pinning; do not
+        # re-add it.
 
-    # Lyn's own local rules (from his QX [rewrite_local]).
-    for label, host, rules in LOCAL_SECTIONS:
-        main_sections.append((label, host, rules))
+        # Lyn's own local rules (from his QX [rewrite_local]).
+        for label, host, rules in LOCAL_SECTIONS:
+            main_sections.append((label, host, rules))
 
-    collector = HostCollector(exclude=BANK_HOST_MARKERS)
-    main_body, main_total = build_file(
-        main_header, main_sections, collector,
-        exclude=BANK_HOST_MARKERS)
-    main_changed = write_if_changed(OUT_PATH, main_body)
-    print(f"{OUT_PATH}: {'written' if main_changed else 'unchanged'} "
-          f"({main_total} rewrite rules, "
-          f"{len([s for s in main_sections if s[2]])} sections, "
-          f"{len(collector.hosts)} MITM hosts)")
+        collector = HostCollector(exclude=BANK_HOST_MARKERS)
+        main_body, main_total = build_file(
+            main_header, main_sections, collector,
+            exclude=BANK_HOST_MARKERS)
+        main_changed = write_if_changed(OUT_PATH, main_body)
+        print(f"rewrite.snippet: "
+              f"{'written' if main_changed else 'unchanged'} "
+              f"({main_total} rewrite rules, "
+              f"{len([s for s in main_sections if s[2]])} sections, "
+              f"{len(collector.hosts)} MITM hosts)")
+        upstream_state.record_output(
+            ROOT, state, "rewrite.snippet", main_check[1], main_check[0])
 
-    # ---- banks / brokerages file (opt-in, separate) ----
-    banks_header = [
-        "#!name=去广告重写（银行/券商·单独）",
-        "#!desc=银行、券商类 App 的重写规则，单独成文件，自行酌情采用；"
-        "启用它意味着对下列银行域名做 MITM",
-        "#!author=thunderfireCN/QX-RULES",
-        "# REPO: https://github.com/thunderfireCN/QX-RULES",
-        "# SOURCES:",
-        "#   fmz200/wool_scripts "
-        "QuantumultX/rewrite/rewrite.snippet",
-        "# RULES: 只留重写规则（... url ...）；银行、券商类 App 不进主文件，"
-        "只在这里；用不用由你定",
-        "# UPDATED: " + updated,
-        "",
-    ]
-    banks_sections = []
-    for sec in BANK_SECTIONS:
-        entry = fmz.get(sec)
-        if not entry or not entry["rules"]:
-            continue
-        banks_sections.append((sec, entry["hostname"], entry["rules"]))
+    if rebuild_banks:
+        # ---- banks / brokerages file (opt-in, separate) ----
+        banks_header = [
+            "#!name=去广告重写（银行/券商·单独）",
+            "#!desc=银行、券商类 App 的重写规则，单独成文件，自行酌情采用；"
+            "启用它意味着对下列银行域名做 MITM",
+            "#!author=thunderfireCN/QX-RULES",
+            "# REPO: https://github.com/thunderfireCN/QX-RULES",
+            "# SOURCES:",
+            "#   fmz200/wool_scripts "
+            "QuantumultX/rewrite/rewrite.snippet",
+            "# RULES: 只留重写规则（... url ...）；银行、券商类 App 不进主文件，"
+            "只在这里；用不用由你定",
+            "# UPDATED: " + updated,
+            "",
+        ]
+        banks_sections = []
+        for sec in BANK_SECTIONS:
+            entry = fmz.get(sec)
+            if not entry or not entry["rules"]:
+                continue
+            banks_sections.append((sec, entry["hostname"], entry["rules"]))
 
-    banks_collector = HostCollector()
-    banks_body, banks_total = build_file(
-        banks_header, banks_sections, banks_collector)
-    banks_changed = write_if_changed(BANKS_OUT_PATH, banks_body)
-    print(f"{BANKS_OUT_PATH}: {'written' if banks_changed else 'unchanged'} "
-          f"({banks_total} rewrite rules, "
-          f"{len([s for s in banks_sections if s[2]])} sections, "
-          f"{len(banks_collector.hosts)} MITM hosts)")
+        banks_collector = HostCollector()
+        banks_body, banks_total = build_file(
+            banks_header, banks_sections, banks_collector)
+        banks_changed = write_if_changed(BANKS_OUT_PATH, banks_body)
+        print(f"rewrite-banks.snippet: "
+              f"{'written' if banks_changed else 'unchanged'} "
+              f"({banks_total} rewrite rules, "
+              f"{len([s for s in banks_sections if s[2]])} sections, "
+              f"{len(banks_collector.hosts)} MITM hosts)")
+        upstream_state.record_output(
+            ROOT, state, "rewrite-banks.snippet",
+            banks_check[1], banks_check[0])
+
+    upstream_state.save_state(ROOT, state)
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
