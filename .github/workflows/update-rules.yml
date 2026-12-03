@@ -20,15 +20,26 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build rule lists
-        run: python3 scripts/update_rules.py
-      - name: Build rewrite snippet
-        run: python3 scripts/update_rewrite.py
+      - name: Build rule lists and rewrite snippet
+        run: |
+          for attempt in 1 2 3; do
+            echo "Build attempt ${attempt}/3"
+            if python3 scripts/update_rules.py && python3 scripts/update_rewrite.py; then
+              exit 0
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              echo "Build failed; retrying in 10 minutes"
+              sleep 600
+            fi
+          done
+          echo "Build failed after 3 attempts"
+          exit 1
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
