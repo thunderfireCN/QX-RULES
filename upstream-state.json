@@ -1,0 +1,90 @@
+{
+  "outputs": {
+    "Advertising.list": {
+      "fingerprint": "28bac32a27377aa67f7a494cff898e72cfcc7c0c5f34bac33fa426a2feaff2ba",
+      "output_sha256": "af8ac93a3b0610fd2c8b56a8d8fd84694901fa7a0a1a706d46e23d25f760bceb",
+      "sources": {
+        "AWAvenue|https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-QuantumultX.list": "etag:\"5cc242d29e8f8ef34c0f4022228947c2b5f6c002a378686fc3849e8329c19aea\"",
+        "AdGuardChinese|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/AdGuardChinese.list": "etag:\"0876fb45de3502eea43eed3bf3de6a4cb0969216f7af8da66a588f28a481f450\"",
+        "Ads_EasyListChina|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_EasyListChina.list": "etag:\"df229e58b4a3821f5de749da0b1698817b41af4241cf27fe232d53da5ed7ec78\"",
+        "Ads_EasyListPrivacy|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_EasyListPrivacy.list": "etag:\"7752ce2244b7f6078f382e1cc2e7881eaa64da34354f17c201c978dc540edc4b\"",
+        "Ads_SukkaW|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_SukkaW.list": "etag:\"51ea1b5581141cbf7dc1dc7fdd76327359d8a4dc7da124912f8ee6c5c720c19d\"",
+        "Ads_limbopro|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_limbopro.list": "etag:\"deff0681bb3ca1e72ea9bcbea1965a9960d3449e9269d627250ec265c876bd55\"",
+        "Advertising|https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Advertising.list": "etag:\"0da93df2360cba0b9fed908c1aa4008c3fe804614c33b4576683630809be00df\"",
+        "Custom-local|local:custom-reject.list": "sha256:c91aefd81edba1fb7d0e34b69e3e94b23ff2e4e5dfbfe2d134293990de9e844e",
+        "Tracking|https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Tracking.list": "etag:\"27d630c51c84598d8f42ea8e49573a045c1e55500b8e2ca6cd439475934ce4a3\"",
+        "Twitter|https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partT/Twitter.snippet": "etag:\"f78ff11e1836192a2184c8155e209c020b66c3bceb249e782182a6356b13bcfa\"",
+        "builder|scripts/update_rules.py": "sha256:baba03fbf91f269a4a7c15353e83ca8d21df9fcb509109028e6580a881d29d62",
+        "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9"
+      }
+    },
+    "China.list": {
+      "fingerprint": "834fab3bbeed294cee4b9eb78b04897326f1c32ff98fc19e160a01e1c7741051",
+      "output_sha256": "59a975d21247c8f4ad37f650b5f86436eafed3be71c35d53a6717d474f2bb8df",
+      "sources": {
+        "ChinaASN|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ChinaASN.list": "etag:\"0b7ec6eb4ea2e3dc19334c0bab03681710f90af66ac024b5df6be921e1fcd8fc\"",
+        "ChinaDomain|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ChinaDomain.list": "etag:\"91db70c8041c5e04a52155b03a385ca8f584f8798028e2c5ddf3cb56fd6e4be0\"",
+        "ChinaIP|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ChinaIP.list": "etag:\"dd955dff9a965c0a6fda721b4c399e0882948021acde469f5e535379fdd71b09\"",
+        "ChinaMax-base|https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list": "etag:\"763ce1c7fa5ba483362ee2d7add9adbbea6d18bb7e151836651441aa96bdb244\"",
+        "Custom-local|local:custom-direct.list": "sha256:192dbadd3029a1d184344539d66cad9eb69a67d28b32940dd706af82ed47cb66",
+        "GEOIP-CN|local:geoip-cn.list": "sha256:114963b6ecd73018aa738da0b0f3b1cdd311a3fab0a2f226be2b06eda82f6fb5",
+        "builder|scripts/update_rules.py": "sha256:baba03fbf91f269a4a7c15353e83ca8d21df9fcb509109028e6580a881d29d62",
+        "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9",
+        "missuo-ASN-China|https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list": "etag:\"affa49a99b37fdfa8bf04d6a9eafec63ae132938988fe2fa585dc489173a80f0\""
+      }
+    },
+    "Proxy.list": {
+      "fingerprint": "43ad95adcae2a4c73b49fb5f87d79487d04966504fd33be42cd8f0a08feec6c5",
+      "output_sha256": "fad639f7a5330fa341a48900f72090bc301f903235cdcda26b686a019b31c437",
+      "sources": {
+        "ACL4SSR-DisneyPlus|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/DisneyPlus.list": "etag:\"b0803d5ae3964e020a3dba98b326396397941b3b5c4d6e8b32dff955924e446c\"",
+        "ACL4SSR-Microsoft|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list": "etag:\"320f7e6e7f8efb1da13b4905c896e9444bcc219d38d3a06288453458ac9c1685\"",
+        "ACL4SSR-Netflix|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list": "etag:\"4474b69c1c9ee96d8945f8091c1a644e2fcef46ef591a0cde70f5dd7ef96e45a\"",
+        "ACL4SSR-ProxyMedia|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list": "etag:\"48d36295e65dbeebcfa350ecfd579ee688efb4afca309c4493fd7811bdb8aff9\"",
+        "ACL4SSR-Telegram|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list": "etag:\"45b6e7817e11b0824870e440f0a07b58406d69396ad4b5b24050a9ec6cd6fe99\"",
+        "ACL4SSR-YouTube|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list": "etag:\"7003d3990f1e6ce0fc89d2e64252430f0fd4f7fdda77b5e4b89e79d82138cb34\"",
+        "AI|https://raw.githubusercontent.com/ConnersHua/RuleGo/refs/heads/master/Surge/Ruleset/Extra/AI.list": "etag:\"b47aa60b006158cc546f3206b64e4af596cd6cb14df537dd3e7543a5dd15caf5\"",
+        "ConnersHua-TikTok|https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Streaming/Video/TikTok.list": "etag:\"b76c6cb6650751c2f9524997173d8e9d713921518f0e0e0f45309ea23687fc46\"",
+        "Custom-local|local:custom-proxy.list": "sha256:166e311051fc2f4429984a363a29a19d45d715fccb59de351f000d0fe68fe5b3",
+        "Global-base|https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list": "etag:\"02faea176fcf2dc80870680fd5d1309fe64e042a2b80e1639148e4bc7a2adecf\"",
+        "IBKR-local|local:ibkr-proxy.list": "sha256:2e7a1ea76e1c95e4cc3c7b8326d949918e70485f52b757a4dfff5e0ac18cadef",
+        "ProxyGFW|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ProxyGFW.list": "etag:\"686d3eb6a248ae6c9c1413d4f439b3adce402b3570084841163ace1f692ddb73\"",
+        "ProxyMedia|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ProxyMedia.list": "etag:\"e82bcdda490c468d01332fa312fa245302a54828938da4258e2eb6830dccf56b\"",
+        "Proxy|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Proxy.list": "etag:\"c0730b30625e21ad7941cce631791c9f8f79a1d953da6cff0a7b81d0c9a0c917\"",
+        "builder|scripts/update_rules.py": "sha256:baba03fbf91f269a4a7c15353e83ca8d21df9fcb509109028e6580a881d29d62",
+        "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9",
+        "missuo-ASN-US|https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.US.list": "etag:\"be691357ff983137e41d43fc25fcc13cea82bc0e02112b01042e0e6eb460ba0f\""
+      }
+    },
+    "rewrite-banks.snippet": {
+      "fingerprint": "f0d8d11683c1ea352e6a9ec1c0c6e5b42efe0d2b4fe4c581e6a9042cf2aa0e84",
+      "output_sha256": "8605770f36cc9a9102c16581baf2631b59525c87a43f5800ca51da6905c67f4b",
+      "sources": {
+        "builder|scripts/update_rewrite.py": "sha256:00cfad656172dd26ad44fd0a1e794a1a84b9fea86a892f9f695fa860e08c8201",
+        "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9",
+        "fmz200|https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet": "etag:\"8d1f6c7cb1686f98eadbd09425df3aca14c8704ff6585f4aef25baad76f05e3e\""
+      }
+    },
+    "rewrite.snippet": {
+      "fingerprint": "f704456b9ea56a44d237dfd2d9ad204650b831c469c96c22671203812b5153cf",
+      "output_sha256": "bf72fdfe70a9bc6d7f57d14cc803c66df1abe83afdc28bef3438a5aadb64231d",
+      "sources": {
+        "Kelee-12306_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/12306_remove_ads.snippet": "etag:\"dddec2a5ccb0b74949aac79d27ff7376f94a3c55d7c189a604e90400fbbf15dd\"",
+        "Kelee-Amap_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/Amap_remove_ads.snippet": "etag:\"4bc8f38ef0a4008c7874bfdb859f6a470d83576436125fa3d5cf6ac60650705a\"",
+        "Kelee-BlockAdvertisers.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/BlockAdvertisers.snippet": "etag:\"9604580d504ebd179e4c2f5af2bf51b5bba673cf3a0db704b94a6241ba821d3e\"",
+        "Kelee-CoolApk_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/CoolApk_remove_ads.snippet": "etag:\"25514d3f382b1eda5c14bd32553b20cf1e955eddf0a12ab96e7f965280027b6d\"",
+        "Kelee-JD_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/JD_remove_ads.snippet": "etag:\"bbb84a64835970af5394eb0e2ed56adb298062bc329f726447e56169bf97df5b\"",
+        "Kelee-PinDuoDuo_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/PinDuoDuo_remove_ads.snippet": "etag:\"68f156e5f8b58be7f02c38ac22b26e42aeba50d63c5247592bc6766dfe6aac67\"",
+        "Kelee-Taobao_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/Taobao_remove_ads.snippet": "etag:\"6682e99dc08e7f9cc4fa2634ae24da71437a621d4826a7c7a94542db3b968569\"",
+        "Kelee-Umetrip_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/Umetrip_remove_ads.snippet": "etag:\"5907b04b15f6384c1dc626ba7219aaa0e9d6545b7c5c2ab0b27182bedf875c75\"",
+        "Kelee-Weixin_Official_Accounts_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/Weixin_Official_Accounts_remove_ads.snippet": "etag:\"0f31174f37ffa4f369600f36525ed16e929ec8cd225c466ccdbf5e23dba92086\"",
+        "Kelee-WexinMiniPrograms_Remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/WexinMiniPrograms_Remove_ads.snippet": "etag:\"8ac990fadcc2b0b4428db4d175d914a9a71214ea6e104505c14112a07d986308\"",
+        "Spotify|https://raw.githubusercontent.com/Reukix/ukix/main/Script/Spotify.sgmodule": "etag:\"d02c3e89c42159ff7862c1b399c7fbd43c1eed0b62c67c38cb2c2de6a9d03ffc\"",
+        "builder|scripts/update_rewrite.py": "sha256:00cfad656172dd26ad44fd0a1e794a1a84b9fea86a892f9f695fa860e08c8201",
+        "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9",
+        "fmz200|https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet": "etag:\"8d1f6c7cb1686f98eadbd09425df3aca14c8704ff6585f4aef25baad76f05e3e\""
+      }
+    }
+  },
+  "version": 1
+}
