@@ -365,6 +365,9 @@ TYPE_MAP = {
 # news-events.apple.com 是 Apple News 内容接口、不是广告追踪器.
 AD_ALLOWLIST = {
     ("HOST-SUFFIX", "news-events.apple.com"),
+    # 2026-12-04 Lyn 亲定: HSBC App 依赖这两条, 被 Reject 后经常打不开.
+    ("HOST-SUFFIX", "eum-appdynamics.com"),
+    ("HOST-SUFFIX", "tealiumiq.com"),
 }
 
 # 本地直连优先: custom-direct.list 里点名要直连的 host, 上游的 Proxy
