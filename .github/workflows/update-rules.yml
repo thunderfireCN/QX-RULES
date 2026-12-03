@@ -8,10 +8,10 @@ on:
       - scripts/update_rewrite.py
       - .github/workflows/update-rules.yml
   schedule:
-    # 每 48 小时跑一次（隔天早上 7:00 北京时间 = 前一天 23:00 UTC；
-    # GitHub cron 只能按日历排，所以是每月 1、3、5……号跑，
-    # 31 号到下月 1 号隔 1 天，其余都是 2 天）
-    - cron: "0 23 */2 * *"
+    # 每 48 小时跑一次（北京时间每月偶数日凌晨 3:00 = 前一天 19:00 UTC；
+    # GitHub cron 只能按日历排，所以是 UTC 每月 1、3、5……号 19:00 跑，
+    # 月末跨月时偶尔间隔 1 天，其余都是 2 天）
+    - cron: "0 19 */2 * *"
   workflow_dispatch:
 
 permissions:
