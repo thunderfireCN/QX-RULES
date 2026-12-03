@@ -22,6 +22,14 @@ Outputs (repo root, QX .list format):
 
 Usage: python3 scripts/update_rules.py   (run from the repo root)
 
+- Checks every upstream first (ETag / content hash, recorded in
+  upstream-state.json).  An output whose upstreams, local inputs and
+  builder scripts are all unchanged is skipped entirely — no merge,
+  dedupe or minimize.  If any upstream changed, that output is rebuilt
+  from all of its sources (unchanged sources still contribute their
+  rules) through the normal merge / dedupe / minimize pipeline.
+  Proxy.list and China.list are rebuilt together because the
+  cross-list conflict resolution couples them.
 - Fetches each upstream list via raw.githubusercontent.com and merges it.
 - Repcz sources live under BASE; extra_sources carry their own full URL.
 - Surge-style rule types (DOMAIN, DOMAIN-SUFFIX, DOMAIN-KEYWORD,
@@ -60,8 +68,12 @@ Usage: python3 scripts/update_rules.py   (run from the repo root)
 
 import ipaddress
 import os
+import sys
 import urllib.request
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import upstream_state
 
 BASE = "https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules"
 
@@ -640,18 +652,58 @@ def verify_output(spec, merged, per_source, root):
 BUILT = {}
 
 
-def build_output(spec, root):
-    merged = {}
-    dropped_ipv6 = 0
-    per_source = {}
-    # (label, url, repo, parser) for every upstream of this output.
-    # Plain names are Repcz lists under BASE; extra_sources carry their
-    # own URL; parser "sgmodule" reads only a module's [Rule] section.
+def upstreams_for(spec):
+    """(label, url, repo, parser) for every upstream of this output."""
     upstreams = [(n, f"{BASE}/{n}.list", "Repcz/Tool", None)
                  for n in spec["sources"]]
     for extra in spec.get("extra_sources", []):
         upstreams.append((extra["name"], extra["url"], extra["repo"],
                           extra.get("parser")))
+    return upstreams
+
+
+def check_output(spec, root, state):
+    """Fingerprint every input of one output before building it.
+
+    Returns (tokens, fingerprint, changed_labels, cached_texts).
+    Remote sources are checked by ETag / content hash; local inputs
+    and the builder scripts by content hash, so a script change also
+    forces a rebuild.
+    """
+    stored = (state.get("outputs", {}).get(spec["file"], {})
+              .get("sources", {}))
+    tokens = {}
+    changed = []
+    cached_texts = {}
+    for label, url, _repo, parser in upstreams_for(spec):
+        key = f"{label}|{url}"
+        if parser == "local":
+            path = os.path.join(root, url.split(":", 1)[1])
+            token = upstream_state.local_token(path)
+            if token != stored.get(key):
+                changed.append(label)
+        else:
+            token, is_changed, cached = upstream_state.remote_token(
+                url, stored.get(key))
+            if is_changed:
+                changed.append(label)
+            if cached is not None:
+                cached_texts[url] = cached
+        tokens[key] = token
+    for script in ("scripts/update_rules.py", "scripts/upstream_state.py"):
+        key = f"builder|{script}"
+        token = upstream_state.local_token(os.path.join(root, script))
+        if token != stored.get(key):
+            changed.append(script)
+        tokens[key] = token
+    return tokens, upstream_state.fingerprint(tokens), changed, cached_texts
+
+
+def build_output(spec, root, cached_texts=None):
+    merged = {}
+    dropped_ipv6 = 0
+    per_source = {}
+    upstreams = upstreams_for(spec)
     for label, url, repo, parser in upstreams:
         try:
             if parser == "local":
@@ -659,6 +711,8 @@ def build_output(spec, root):
                 with open(os.path.join(root, url.split(":", 1)[1]),
                           encoding="utf-8") as fh:
                     text = fh.read()
+            elif cached_texts and url in cached_texts:
+                text = cached_texts[url]
             else:
                 text = fetch(url)
         except Exception as e:
@@ -937,17 +991,59 @@ def resolve_cross_list(root):
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    state = upstream_state.load_state(root)
+    checks = {}
+    for spec in OUTPUTS:
+        try:
+            checks[spec["file"]] = check_output(spec, root, state)
+        except Exception as e:
+            print(f"[{spec['file']}] upstream check failed ({e}), "
+                  "output skipped")
+            checks[spec["file"]] = None
+    # 先查上游: 全部没变就整表跳过, 不合并/去重/精炼; 有一家变了
+    # 才整表重建 (没变的源照常并入, 规则一条不少). Proxy 与 China
+    # 有跨表去冲突耦合, 任一表要重建就两表一起重建.
+    rebuild = set()
+    for spec in OUTPUTS:
+        check = checks[spec["file"]]
+        if check is None:
+            continue
+        _tokens, fp, changed_labels, _cached = check
+        if upstream_state.output_is_current(root, state, spec["file"], fp):
+            print(f"[{spec['file']}] upstream unchanged, skipped")
+        else:
+            rebuild.add(spec["file"])
+            print(f"[{spec['file']}] upstream changed: "
+                  f"{changed_labels or 'output/state mismatch'}, rebuilding")
+    if rebuild & {"Proxy.list", "China.list"}:
+        rebuild |= {"Proxy.list", "China.list"}
     changed = []
     failed = []
     for spec in OUTPUTS:
-        result = build_output(spec, root)
+        if checks[spec["file"]] is None:
+            failed.append(spec["file"])
+            continue
+        if spec["file"] not in rebuild:
+            continue
+        tokens, fp, _changed_labels, cached_texts = checks[spec["file"]]
+        result = build_output(spec, root, cached_texts)
         if result is None:
             failed.append(spec["file"])
-        elif result:
-            changed.append(spec["file"])
-    # 跨表去冲突 (Proxy vs China), 见 resolve_cross_list.
-    if not failed:
+        else:
+            if result:
+                changed.append(spec["file"])
+            upstream_state.record_output(root, state, spec["file"], fp, tokens)
+    # 跨表去冲突 (Proxy vs China), 见 resolve_cross_list. 只在两表
+    # 本轮都重建过时跑; 两表都跳过说明上游没变, 旧表已无冲突.
+    if not failed and {"Proxy.list", "China.list"} <= rebuild:
         changed += resolve_cross_list(root)
+        # 跨表改动后刷新两表的 output hash, 下轮才能正确跳过.
+        for spec in OUTPUTS:
+            if spec["file"] in ("Proxy.list", "China.list"):
+                tokens, fp, _c, _cached = checks[spec["file"]]
+                upstream_state.record_output(
+                    root, state, spec["file"], fp, tokens)
+    upstream_state.save_state(root, state)
     print("changed:", changed if changed else "none")
     if failed:
         print("skipped (source fetch failed or verification failed):",
