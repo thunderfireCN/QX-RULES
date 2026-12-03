@@ -1,4 +1,23 @@
 {
+  "baseline": {
+    "commit": "c2a5136587595c623e76fd6837c9411bdaf1a51a",
+    "counts": {
+      "Advertising.list": 153417,
+      "China.list": 125249,
+      "Proxy.list": 41878,
+      "rewrite-banks.snippet": 3,
+      "rewrite.snippet": 387
+    },
+    "date_beijing": "2026-12-03",
+    "note": "Current rule files are the baseline for all subsequent QX-RULES operations.",
+    "output_sha256": {
+      "Advertising.list": "af8ac93a3b0610fd2c8b56a8d8fd84694901fa7a0a1a706d46e23d25f760bceb",
+      "China.list": "59a975d21247c8f4ad37f650b5f86436eafed3be71c35d53a6717d474f2bb8df",
+      "Proxy.list": "fad639f7a5330fa341a48900f72090bc301f903235cdcda26b686a019b31c437",
+      "rewrite-banks.snippet": "8605770f36cc9a9102c16581baf2631b59525c87a43f5800ca51da6905c67f4b",
+      "rewrite.snippet": "bf72fdfe70a9bc6d7f57d14cc803c66df1abe83afdc28bef3438a5aadb64231d"
+    }
+  },
   "outputs": {
     "Advertising.list": {
       "fingerprint": "28bac32a27377aa67f7a494cff898e72cfcc7c0c5f34bac33fa426a2feaff2ba",
