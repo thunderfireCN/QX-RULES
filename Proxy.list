@@ -1,17 +1,17 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + blackmatrix7/ios_rule_script + ACL4SSR/ACL4SSR + missuo/ASN-China + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-04 02:23:24 UTC
+# UPDATED: 2026-12-04 02:30:10 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI, ConnersHua-TikTok (ConnersHua/RuleGo); Global-base (blackmatrix7/ios_rule_script); ACL4SSR-ProxyMedia, ACL4SSR-YouTube, ACL4SSR-Netflix, ACL4SSR-DisneyPlus, ACL4SSR-Telegram, ACL4SSR-Microsoft (ACL4SSR/ACL4SSR); missuo-ASN-US (missuo/ASN-China); IBKR-local, Custom-local (thunderfireCN/QX-RULES)
-# HOST: 124
+# HOST: 125
 # HOST-KEYWORD: 62
-# HOST-SUFFIX: 22205
+# HOST-SUFFIX: 22207
 # HOST-WILDCARD: 1
 # IP-ASN: 19136
 # IP-CIDR: 288
 # IP6-CIDR: 22
 # USER-AGENT: 66
-# TOTAL: 41904
+# TOTAL: 41907
 # FROM AI: 20 rules (ConnersHua/RuleGo AI.list)
 # FROM Global-base: 21001 rules (blackmatrix7/ios_rule_script Global.list)
 # FROM ACL4SSR-ProxyMedia: 136 rules (ACL4SSR/ACL4SSR ProxyMedia.list)
@@ -23,7 +23,7 @@
 # FROM ConnersHua-TikTok: 1 rules (ConnersHua/RuleGo TikTok.list)
 # FROM missuo-ASN-US: 19136 rules (missuo/ASN-China ASN.US.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
-# FROM Custom-local: 67 rules (thunderfireCN/QX-RULES custom-proxy.list)
+# FROM Custom-local: 70 rules (thunderfireCN/QX-RULES custom-proxy.list)
 
 HOST,1password.drift.click,Proxy
 HOST,adobeereg.com,Proxy
@@ -72,6 +72,7 @@ HOST,gog-cdn-lumen.secure2.footprint.net,Proxy
 HOST,gog.qtlglb.com,Proxy
 HOST,gs-loc-cn.apple.com,Proxy
 HOST,gs-loc.apple.com,Proxy
+HOST,guzzoni.smoot.apple.com,Proxy
 HOST,hb4bbbbb.pmhcjk.com,Proxy
 HOST,hbolb.onwardsmg.com,Proxy
 HOST,hbounify-prod.evergent.com,Proxy
@@ -1534,6 +1535,7 @@ HOST-SUFFIX,amnyemachen.org,Proxy
 HOST-SUFFIX,amodoll.com,Proxy
 HOST-SUFFIX,amoiist.com,Proxy
 HOST-SUFFIX,amourangels.com,Proxy
+HOST-SUFFIX,amp-api.media.apple.com,Proxy
 HOST-SUFFIX,amp-api.music.apple.com,Proxy
 HOST-SUFFIX,amp.dev,Proxy
 HOST-SUFFIX,amplience.com,Proxy
@@ -9225,6 +9227,7 @@ HOST-SUFFIX,guochanw.life,Proxy
 HOST-SUFFIX,guru,Proxy
 HOST-SUFFIX,gutteruncensored.com,Proxy
 HOST-SUFFIX,guysnightlife.com,Proxy
+HOST-SUFFIX,guzzoni.apple.com,Proxy
 HOST-SUFFIX,gv.com,Proxy
 HOST-SUFFIX,gvlib.com,Proxy
 HOST-SUFFIX,gvt0.com,Proxy
