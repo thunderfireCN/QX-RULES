@@ -87,3 +87,8 @@ HOST-SUFFIX,gc.apple.com
 HOST-SUFFIX,amp-api.music.apple.com
 HOST,amp-api-edge.music.apple.com
 HOST-KEYWORD,amp-api-cn
+# 2026-12-04: Loyalsoldier apple.txt 交叉核对发现 3 条未覆盖 (Siri 后端 +
+# Apple Music 接口), 原落 Terminus/GEOIP,CN 直连, 按隐私前提补走代理.
+HOST-SUFFIX,amp-api.media.apple.com
+HOST-SUFFIX,guzzoni.apple.com
+HOST,guzzoni.smoot.apple.com
