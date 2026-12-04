@@ -39,7 +39,7 @@
     },
     "China.list": {
       "fingerprint": "c37d6fca45443c51748dc2e85fa3254ff853d159a903653dd2f6c39abbaf2f0f",
-      "output_sha256": "9e251306247e98ae4fc97a2de9c78e01c6042b9ab67ce3f8523332d37800160b",
+      "output_sha256": "106e9fa4ca12ba561e320a95da059eb6eaabf91b0e47e8221decf8d120d39e20",
       "sources": {
         "ChinaDomain|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ChinaDomain.list": "etag:\"91db70c8041c5e04a52155b03a385ca8f584f8798028e2c5ddf3cb56fd6e4be0\"",
         "ChinaMax-base|https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list": "etag:\"763ce1c7fa5ba483362ee2d7add9adbbea6d18bb7e151836651441aa96bdb244\"",
@@ -50,8 +50,8 @@
       }
     },
     "Proxy.list": {
-      "fingerprint": "4de38c0cc1bf815602cb7e943f5c1e3fd1eb3861ba281140230bd7f06ff873eb",
-      "output_sha256": "708e6bb84ec51c392163fbe4b443b8395fc3124f32f28b12ef1dc7296e5cd8fe",
+      "fingerprint": "6e364cb45668fa0e022233c7da2ab1a2cef88276e177c3c6e6e15e7bd45925d8",
+      "output_sha256": "b19950ce9bba17f4063f8dc81dd97bfddee264906b7a6d1e6dd6f95ce106a60e",
       "sources": {
         "ACL4SSR-DisneyPlus|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/DisneyPlus.list": "etag:\"b0803d5ae3964e020a3dba98b326396397941b3b5c4d6e8b32dff955924e446c\"",
         "ACL4SSR-Microsoft|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list": "etag:\"320f7e6e7f8efb1da13b4905c896e9444bcc219d38d3a06288453458ac9c1685\"",
@@ -61,7 +61,7 @@
         "ACL4SSR-YouTube|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list": "etag:\"7003d3990f1e6ce0fc89d2e64252430f0fd4f7fdda77b5e4b89e79d82138cb34\"",
         "AI|https://raw.githubusercontent.com/ConnersHua/RuleGo/refs/heads/master/Surge/Ruleset/Extra/AI.list": "etag:\"29d07bee801229822eaadfd3887df0b49b82635ede7ce6177653dbbb49658362\"",
         "ConnersHua-TikTok|https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Streaming/Video/TikTok.list": "etag:\"b76c6cb6650751c2f9524997173d8e9d713921518f0e0e0f45309ea23687fc46\"",
-        "Custom-local|local:custom-proxy.list": "sha256:166e311051fc2f4429984a363a29a19d45d715fccb59de351f000d0fe68fe5b3",
+        "Custom-local|local:custom-proxy.list": "sha256:0ae94bc9beb5135ada040ad8be1eee523a30036a77b879832d865893a3c0a4df",
         "Global-base|https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list": "etag:\"02faea176fcf2dc80870680fd5d1309fe64e042a2b80e1639148e4bc7a2adecf\"",
         "IBKR-local|local:ibkr-proxy.list": "sha256:2e7a1ea76e1c95e4cc3c7b8326d949918e70485f52b757a4dfff5e0ac18cadef",
         "ProxyGFW|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ProxyGFW.list": "etag:\"a86bd6ec0294b5b09b8aa5dd64a054aaaa70de4cb628f310cf041bde81382c94\"",
