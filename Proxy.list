@@ -1,19 +1,19 @@
 # NAME: Proxy
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + blackmatrix7/ios_rule_script + ACL4SSR/ACL4SSR + missuo/ASN-China + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-03 22:30:08 UTC
+# UPDATED: 2026-12-04 02:23:24 UTC
 # SOURCE: Proxy, ProxyMedia, ProxyGFW (Repcz/Tool); AI, ConnersHua-TikTok (ConnersHua/RuleGo); Global-base (blackmatrix7/ios_rule_script); ACL4SSR-ProxyMedia, ACL4SSR-YouTube, ACL4SSR-Netflix, ACL4SSR-DisneyPlus, ACL4SSR-Telegram, ACL4SSR-Microsoft (ACL4SSR/ACL4SSR); missuo-ASN-US (missuo/ASN-China); IBKR-local, Custom-local (thunderfireCN/QX-RULES)
 # HOST: 124
 # HOST-KEYWORD: 62
 # HOST-SUFFIX: 22205
 # HOST-WILDCARD: 1
-# IP-ASN: 19133
-# IP-CIDR: 267
+# IP-ASN: 19136
+# IP-CIDR: 288
 # IP6-CIDR: 22
 # USER-AGENT: 66
-# TOTAL: 41880
+# TOTAL: 41904
 # FROM AI: 20 rules (ConnersHua/RuleGo AI.list)
-# FROM Global-base: 20980 rules (blackmatrix7/ios_rule_script Global.list)
+# FROM Global-base: 21001 rules (blackmatrix7/ios_rule_script Global.list)
 # FROM ACL4SSR-ProxyMedia: 136 rules (ACL4SSR/ACL4SSR ProxyMedia.list)
 # FROM ACL4SSR-YouTube: 3 rules (ACL4SSR/ACL4SSR YouTube.list)
 # FROM ACL4SSR-Netflix: 29 rules (ACL4SSR/ACL4SSR Netflix.list)
@@ -21,7 +21,7 @@
 # FROM ACL4SSR-Telegram: 8 rules (ACL4SSR/ACL4SSR Telegram.list)
 # FROM ACL4SSR-Microsoft: 71 rules (ACL4SSR/ACL4SSR Microsoft.list)
 # FROM ConnersHua-TikTok: 1 rules (ConnersHua/RuleGo TikTok.list)
-# FROM missuo-ASN-US: 19133 rules (missuo/ASN-China ASN.US.list)
+# FROM missuo-ASN-US: 19136 rules (missuo/ASN-China ASN.US.list)
 # FROM IBKR-local: 5 rules (thunderfireCN/QX-RULES ibkr-proxy.list)
 # FROM Custom-local: 67 rules (thunderfireCN/QX-RULES custom-proxy.list)
 
@@ -24485,6 +24485,7 @@ IP-ASN,14947,Proxy
 IP-ASN,14948,Proxy
 IP-ASN,14950,Proxy
 IP-ASN,14951,Proxy
+IP-ASN,149513,Proxy
 IP-ASN,14954,Proxy
 IP-ASN,14955,Proxy
 IP-ASN,14956,Proxy
@@ -26814,6 +26815,7 @@ IP-ASN,211233,Proxy
 IP-ASN,211369,Proxy
 IP-ASN,211387,Proxy
 IP-ASN,211411,Proxy
+IP-ASN,211481,Proxy
 IP-ASN,211541,Proxy
 IP-ASN,211562,Proxy
 IP-ASN,211585,Proxy
@@ -31930,6 +31932,7 @@ IP-ASN,3833,Proxy
 IP-ASN,3834,Proxy
 IP-ASN,384,Proxy
 IP-ASN,3842,Proxy
+IP-ASN,38439,Proxy
 IP-ASN,3847,Proxy
 IP-ASN,38481,Proxy
 IP-ASN,3851,Proxy
@@ -41553,6 +41556,8 @@ IP-ASN,999,Proxy
 IP-CIDR,1.201.0.0/24,Proxy
 IP-CIDR,100.43.64.0/19,Proxy
 IP-CIDR,101.101.160.0/20,Proxy
+IP-CIDR,101.32.118.0/23,Proxy
+IP-CIDR,101.32.96.0/20,Proxy
 IP-CIDR,103.2.28.0/22,Proxy
 IP-CIDR,103.226.96.0/22,Proxy
 IP-CIDR,103.246.56.0/22,Proxy
@@ -41655,6 +41660,12 @@ IP-CIDR,119.235.224.0/21,Proxy
 IP-CIDR,119.235.232.0/23,Proxy
 IP-CIDR,119.235.235.0/24,Proxy
 IP-CIDR,119.235.236.0/23,Proxy
+IP-CIDR,120.232.181.162/32,Proxy
+IP-CIDR,120.241.147.226/32,Proxy
+IP-CIDR,120.253.253.226/32,Proxy
+IP-CIDR,120.253.255.162/32,Proxy
+IP-CIDR,120.253.255.34/32,Proxy
+IP-CIDR,120.253.255.98/32,Proxy
 IP-CIDR,125.209.192.0/20,Proxy
 IP-CIDR,125.209.208.0/20,Proxy
 IP-CIDR,125.209.224.0/20,Proxy
@@ -41668,6 +41679,7 @@ IP-CIDR,125.6.146.0/24,Proxy
 IP-CIDR,125.6.149.0/24,Proxy
 IP-CIDR,125.6.190.0/24,Proxy
 IP-CIDR,129.134.0.0/17,Proxy
+IP-CIDR,129.226.0.0/16,Proxy
 IP-CIDR,13.251.24.0/24,Proxy
 IP-CIDR,13.251.41.0/24,Proxy
 IP-CIDR,13.32.0.0/15,Proxy
@@ -41701,6 +41713,10 @@ IP-CIDR,18.194.0.0/15,Proxy
 IP-CIDR,18.206.50.220/32,Proxy
 IP-CIDR,18.208.0.0/13,Proxy
 IP-CIDR,18.232.0.0/14,Proxy
+IP-CIDR,180.163.150.162/32,Proxy
+IP-CIDR,180.163.150.34/32,Proxy
+IP-CIDR,180.163.151.162/32,Proxy
+IP-CIDR,180.163.151.34/32,Proxy
 IP-CIDR,182.162.192.0/20,Proxy
 IP-CIDR,182.162.92.0/23,Proxy
 IP-CIDR,184.173.128.0/17,Proxy
@@ -41734,6 +41750,10 @@ IP-CIDR,203.104.103.0/24,Proxy
 IP-CIDR,203.104.128.0/19,Proxy
 IP-CIDR,203.174.66.64/26,Proxy
 IP-CIDR,203.174.77.0/24,Proxy
+IP-CIDR,203.208.39.0/24,Proxy
+IP-CIDR,203.208.40.0/23,Proxy
+IP-CIDR,203.208.43.0/24,Proxy
+IP-CIDR,203.208.50.0/24,Proxy
 IP-CIDR,203.75.84.0/24,Proxy
 IP-CIDR,204.15.20.0/22,Proxy
 IP-CIDR,207.45.72.0/22,Proxy
@@ -41742,6 +41762,9 @@ IP-CIDR,208.75.76.0/22,Proxy
 IP-CIDR,209.237.192.0/19,Proxy
 IP-CIDR,213.180.192.0/19,Proxy
 IP-CIDR,216.73.80.0/20,Proxy
+IP-CIDR,220.181.174.162/32,Proxy
+IP-CIDR,220.181.174.226/32,Proxy
+IP-CIDR,220.181.174.34/32,Proxy
 IP-CIDR,23.160.0.0/24,Proxy
 IP-CIDR,23.246.0.0/18,Proxy
 IP-CIDR,27.0.236.0/22,Proxy
@@ -41795,6 +41818,7 @@ IP-CIDR,69.63.176.0/20,Proxy
 IP-CIDR,69.65.19.160/32,Proxy
 IP-CIDR,72.52.81.22/32,Proxy
 IP-CIDR,74.119.76.0/22,Proxy
+IP-CIDR,74.125.0.0/16,Proxy
 IP-CIDR,74.86.0.0/16,Proxy
 IP-CIDR,75.126.0.0/16,Proxy
 IP-CIDR,77.111.244.0/24,Proxy
