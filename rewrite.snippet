@@ -6,8 +6,9 @@
 #   fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet
 #   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet
 #   Reukix/ukix Script/Spotify.sgmodule
+#   ConnersHua/RuleGo Surge/Module/Block/Advertising.sgmodule（连带 App 精选）
 # RULES: 只留重写规则（... url ...），分流规则不在此文件；YouTube 不在此文件（QX 里单独引用）；银行、券商类 App 不在此文件（见 rewrite-banks.snippet）
-# UPDATED: 2026-12-05 00:35 UTC
+# UPDATED: 2026-12-05 00:47 UTC
 
 # > 12306
 # hostname = ad.12306.cn, mobile.12306.cn
@@ -242,7 +243,7 @@
 ^https?:\/\/truthsocial\.com\/api\/v\d\/truth\/ads url reject
 
 # > 腾讯广告
-# hostname = btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com
+# hostname = btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, ssl.kohsocialapp.qq.com, 4gimg.map.qq.com, vmind.qqvideo.tc.qq.com, r.inews.qq.com, news.ssp.qq.com
 # 作者：fmz200
 ^https?:\/\/btrace\.qq\.com url reject-200
 ^https?:\/\/api2\.helper\.qq\.com\/game\/buttons url reject-img
@@ -261,11 +262,15 @@
 ^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qiantu\/upload\/ url reject-img
 ^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4} url reject-img
 ^https?://bk\.bingo\.qq\.com/bk/crx/data/videoAd.*$ url reject-dict
+# 作者：ConnersHua
+^(?:https?:\/\/ssl\.kohsocialapp\.qq\.com:\d+\/game\/buttons|https?:\/\/4gimg\.map\.qq\.com\/mwaSplash\/|(?i)\bvmind\.qqvideo\.tc\.qq\.com\/[\w\/\.-]+[a-z]\d+\.mp4\?|https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig)|https?:\/\/news\.ssp\.qq\.com\/app) url reject
 
 # > 快手联盟,优量汇,穿山甲「广告联盟」
-# hostname = api-access.pangolin-sdk-toutiao.com, mi.gdt.qq.com, open.e.kuaishou.com
+# hostname = api-access.pangolin-sdk-toutiao.com, mi.gdt.qq.com, open.e.kuaishou.com, msg.umengcloud.com
 # 作者：app2smile
 ^https:\/\/(api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ$|mi\.gdt\.qq\.com\/gdt_mview\.fcg) url script-response-body https://raw.githubusercontent.com/app2smile/rules/master/js/adsense.js
+# 作者：ConnersHua
+^https:\/\/msg\.umengcloud\.com\/admsg\/ url reject
 
 # > 广告平台
 # hostname = video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com
@@ -413,6 +418,76 @@
 (?i)^https://passenger\.t3go\.cn/(solution\-|common\-)?(passenger\-)?(activity\-|app\-)?api/notoken/(trip/)?api/(home/|common/)?(v[1-3]/)?(ad/getNegativescreen|solution/passenger/open/getHomeMenu|leftmenu|getHomeInfoGlobal) url script-response-body https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/T3/T3.js
 (?i)^https://newton\.gumingnc\.com/newton-buyer/newton/buyer/(ump|touch|external/front) url script-response-body https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/ming/ming.js
 
+# > 优酷
+# hostname = *.ott.cibntv.net
+# 作者：ConnersHua
+(?i)\b\.ott\.cibntv\.net\/[\w\/-]+?\.mp4\?sid= url reject
+
+# > UC浏览器
+# hostname = content-understand-strategy.sm.cn
+# 作者：ConnersHua
+^https?:\/\/content-understand-strategy\.sm\.cn\/open_screen url reject
+
+# > 百度网盘
+# hostname = pan.baidu.com, issuecdn.baidupcs.com
+# 作者：ConnersHua
+^(?:https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/ad(x|v)|https?:\/\/pan\.baidu\.com\/act\/api\/activityentry|https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao) url reject
+
+# > 百度地图
+# hostname = newclient.map.baidu.com
+# 作者：ConnersHua
+^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads url reject
+
+# > 哔哩哔哩漫画
+# hostname = manga.bilibili.com
+# 作者：ConnersHua
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(List)?Flash url reject
+
+# > 中国移动
+# hostname = clientaccess.10086.cn, wap.js.10086.cn
+# 作者：ConnersHua
+^(?:https?:\/\/clientaccess\.10086\.cn\/biz-orange\/DN\/init\/startInit|https?:\/\/wap\.js\.10086\.cn\/jsmccClient\/cd\/market_content\/api\/v\d\/market_content\.page\.query) url reject
+
+# > 曹操出行
+# hostname = cap.caocaokeji.cn
+# 作者：ConnersHua
+^https?:\/\/cap\.caocaokeji\.cn\/advert-bss\/ url reject
+
+# > 饿了么
+# hostname = cube.elemecdn.com
+# 作者：ConnersHua
+^(?:https?:\/\/cube\.elemecdn\.com\/[\w\/]+\.jpeg\?x-oss-process=image\/resize,m_fill,w_\d{3},h_\d{4}\/format,webp\/|https?:\/\/cube\.elemecdn\.com\/[\w\/]+\.jpeg\?x-oss-process=image\/resize,m_fill,w_1\d{3},h_2\d{3}\/format,webp\/|https?:\/\/cube\.elemecdn\.com\/[\w\/]+\.jpeg\?x-oss-process=image\/resize,m_fill,w_6\d{2},h_8\d{2}\/format,webp\/|https?:\/\/cube\.elemecdn\.com\/\w\/\w{2}\/\w+mp4\.mp4\?) url reject
+
+# > 穷游
+# hostname = open.qyer.com
+# 作者：ConnersHua
+^https?:\/\/open\.qyer\.com\/qyer\/startpage\/ url reject
+
+# > 微博
+# hostname = weibointl.api.weibo.cn, sdkapp.uve.weibo.com
+# 作者：ConnersHua
+^(?:https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads|https:\/\/sdkapp\.uve\.weibo\.com\/.+&sub_ad_type=splash|https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php$) url reject
+
+# > 首汽约车
+# hostname = gw-passenger.01zhuanche.com
+# 作者：ConnersHua
+^https?:\/\/gw-passenger\.01zhuanche\.com\/gw-passenger\/zhuanche-passengerController\/notk\/passenger\/recommendADs url reject
+
+# > 顺丰速运
+# hostname = shopic.sf-express.com
+# 作者：ConnersHua
+^https?:\/\/shopic\.sf-express\.com\/crm\/mobile\/common\/flashscreen url reject
+
+# > 途牛
+# hostname = m.tuniu.com
+# 作者：ConnersHua
+^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ url reject
+
+# > 小红书
+# hostname = www.xiaohongshu.com
+# 作者：ConnersHua
+^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v\d\/system_service\/splash_config url reject
+
 # > Spotify
 # hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
 # 作者：Reukix
@@ -430,4 +505,4 @@
 # 作者：Lyn（本地）
 ^https?:\/\/(www\.)?(g|google)\.cn url 302 https://www.google.com
 
-hostname = ad.12306.cn, mobile.12306.cn, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, heic.alicdn.com, api.m.jd.com, dns.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, acs.m.goofish.com, g-acs.m.goofish.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.douban.com, erebor.douban.com, frodo.douban.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com, center.amap.com, sns.amap.com, info.amap.com, wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, 114.115.217.129, m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, api.coolapk.com, gw.alicdn.com, img.alicdn.com, api.alipan.com, member.alipan.com, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, flowplus.meituan.net, 59.82.113.10, wmapi.meituan.com, api.wfdata.club, truthsocial.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, api-access.pangolin-sdk-toutiao.com, open.e.kuaishou.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, mp.weixin.qq.com, 3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad.maoyan.com, ad.xiaotucc.com, ads.ishansong.com, alittle-tea.oss-cn-shanghai.aliyuncs.com, api-fouth-mem.huazhu.com, api-marketing.zhinengxiyifang.cn, api.hellobike.com, api.hengdianfilm.com, api.hongyibo.com.cn, api.kuaidihelp.com, api.maoyan.com, api.mcd.cn, api.prod.dj.mstand.cn, api.songguo7.com, api.yonghuivip.com, apiproxy.zuche.com, apis.alenable.com, app.95504.net, app.homeinns.com, applets.jtexpress.com.cn, appuser-static.huolala.cn, as.xiaojukeji.com, capis*.didapinche.com, cappapi.alittle-tea.com, cbd-gateway-service-applets.hualala.com, ccmsupport-sz.tenpay.com, coco-com.e.verystar.net, customer-app.sto.cn, daijia.kuaidadi.com, dock.tenchii.com, dsp.fcbox.com, file.dian.so, flow.dmall.com, fscdn.zto.com, gw-passenger-wap.01zhuanche.com, hdgateway.zto.com, htwkop.xiaojukeji.com, images.qmai.cn, lawsonapi.yorentown.com, mapi.xiaotucc.com, member.lxjchina.com.cn, miniapp.sexytea2013.com, minicap.caocaokeji.cn, minifm.maxxipoint.com, minipro.95504.net, miniprogram.ishansong.com, mkt-gateway.tuhu.cn, mobile-api.imlaidian.com, mxsa.mxbc.net, newton.gumingnc.com, passenger.t3go.cn, passengerapi.saicmobility.com, plt.yorentown.com, qapi.huolala.cn, r2.gzyct.com, res.hongyibo.com.cn, res.pizzahut.com.cn, s.jiediankeji.com, saas-ad.cloudpnr.com, sauron-report.yonghuivip.com, smarket.dian.so, sto-customer-app.oss-cn-shanghai.aliyuncs.com, supplier-api.imdada.cn, suyun-guest.daojia.com, tbgapplet.carlsberg.asia, tm-api.pin-dao.cn, ucmp.sf-express.com, ump.ems.com.cn, vod-movie.maoyan.com, webapi.qmai.cn, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, www.deppon.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, mcsp.cloudpnr.com, api.szbgcx.cn, chong.qq.com, wx.online-cmcc.cn, wx.10086.cn, ne.gdsz.sinopec.com, spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com, www.google.cn
+hostname = ad.12306.cn, mobile.12306.cn, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, heic.alicdn.com, api.m.jd.com, dns.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, acs.m.goofish.com, g-acs.m.goofish.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.douban.com, erebor.douban.com, frodo.douban.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com, center.amap.com, sns.amap.com, info.amap.com, wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, 114.115.217.129, m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, api.coolapk.com, gw.alicdn.com, img.alicdn.com, api.alipan.com, member.alipan.com, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, flowplus.meituan.net, 59.82.113.10, wmapi.meituan.com, api.wfdata.club, truthsocial.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, ssl.kohsocialapp.qq.com, 4gimg.map.qq.com, vmind.qqvideo.tc.qq.com, r.inews.qq.com, news.ssp.qq.com, api-access.pangolin-sdk-toutiao.com, open.e.kuaishou.com, msg.umengcloud.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, mp.weixin.qq.com, 3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad.maoyan.com, ad.xiaotucc.com, ads.ishansong.com, alittle-tea.oss-cn-shanghai.aliyuncs.com, api-fouth-mem.huazhu.com, api-marketing.zhinengxiyifang.cn, api.hellobike.com, api.hengdianfilm.com, api.hongyibo.com.cn, api.kuaidihelp.com, api.maoyan.com, api.mcd.cn, api.prod.dj.mstand.cn, api.songguo7.com, api.yonghuivip.com, apiproxy.zuche.com, apis.alenable.com, app.95504.net, app.homeinns.com, applets.jtexpress.com.cn, appuser-static.huolala.cn, as.xiaojukeji.com, capis*.didapinche.com, cappapi.alittle-tea.com, cbd-gateway-service-applets.hualala.com, ccmsupport-sz.tenpay.com, coco-com.e.verystar.net, customer-app.sto.cn, daijia.kuaidadi.com, dock.tenchii.com, dsp.fcbox.com, file.dian.so, flow.dmall.com, fscdn.zto.com, gw-passenger-wap.01zhuanche.com, hdgateway.zto.com, htwkop.xiaojukeji.com, images.qmai.cn, lawsonapi.yorentown.com, mapi.xiaotucc.com, member.lxjchina.com.cn, miniapp.sexytea2013.com, minicap.caocaokeji.cn, minifm.maxxipoint.com, minipro.95504.net, miniprogram.ishansong.com, mkt-gateway.tuhu.cn, mobile-api.imlaidian.com, mxsa.mxbc.net, newton.gumingnc.com, passenger.t3go.cn, passengerapi.saicmobility.com, plt.yorentown.com, qapi.huolala.cn, r2.gzyct.com, res.hongyibo.com.cn, res.pizzahut.com.cn, s.jiediankeji.com, saas-ad.cloudpnr.com, sauron-report.yonghuivip.com, smarket.dian.so, sto-customer-app.oss-cn-shanghai.aliyuncs.com, supplier-api.imdada.cn, suyun-guest.daojia.com, tbgapplet.carlsberg.asia, tm-api.pin-dao.cn, ucmp.sf-express.com, ump.ems.com.cn, vod-movie.maoyan.com, webapi.qmai.cn, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, www.deppon.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, mcsp.cloudpnr.com, api.szbgcx.cn, chong.qq.com, wx.online-cmcc.cn, wx.10086.cn, ne.gdsz.sinopec.com, *.ott.cibntv.net, content-understand-strategy.sm.cn, pan.baidu.com, issuecdn.baidupcs.com, newclient.map.baidu.com, manga.bilibili.com, clientaccess.10086.cn, wap.js.10086.cn, cap.caocaokeji.cn, cube.elemecdn.com, open.qyer.com, weibointl.api.weibo.cn, sdkapp.uve.weibo.com, gw-passenger.01zhuanche.com, shopic.sf-express.com, m.tuniu.com, www.xiaohongshu.com, spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com, www.google.cn

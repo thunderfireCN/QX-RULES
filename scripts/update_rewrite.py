@@ -10,6 +10,8 @@ Sources:
   - fmz200/wool_scripts QuantumultX/rewrite/rewrite.snippet (main)
   - Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet (complementary only)
   - Reukix/ukix Script/Spotify.sgmodule (Spotify section)
+  - ConnersHua/RuleGo Surge/Module/Block/Advertising.sgmodule
+    (selected related-app rules only, see CONNERSHUA_SELECT)
   (Instagram was REMOVED 2026-11-30: its MITM broke the app — see
   the note at the Instagram removal site below; do not re-add.)
 
@@ -97,6 +99,10 @@ KELEE_BASE = (
     "https://raw.githubusercontent.com/Repcz/Tool/X/"
     "QuantumultX/Rewrite/Kelee/"
 )
+CONNERSHUA_URL = (
+    "https://raw.githubusercontent.com/ConnersHua/RuleGo/master/"
+    "Surge/Module/Block/Advertising.sgmodule"
+)
 SPOTIFY_URL = (
     "https://raw.githubusercontent.com/Reukix/ukix/main/"
     "Script/Spotify.sgmodule"
@@ -133,6 +139,46 @@ LOCAL_SECTIONS = [
      ["^https?:\\/\\/(www\\.)?(g|google)\\.cn url 302 "
       "https://www.google.com"]),
 ]
+
+# ConnersHua Advertising.sgmodule is old and mostly covers apps Lyn
+# does not use, plus generic /ad/ patterns that would need MITM on
+# every host (rejected: privacy + false positives). Absorbed are
+# only related apps that his installed apps / WeChat mini-programs
+# occasionally pull in (Alibaba / Tencent ecosystems, travel,
+# carrier, Baidu, Bilibili, social links) and the Umeng ad SDK.
+# Already-covered sections (Taobao, AMap, JD, Pinduoduo, Douban,
+# ChinaUnicom) and commented-out rules (Zhihu) are not absorbed;
+# Xueqiu is finance-adjacent and stays out (no MITM on brokers).
+# Maps module section -> (app label, MITM hosts or None for the
+# header hosts, rule substrings to keep or None for all).
+CONNERSHUA_SELECT = {
+    "YOUKU": ("优酷", ["*.ott.cibntv.net"], None),
+    "UC": ("UC浏览器", None, None),
+    "eleme": ("饿了么", None, None),
+    "Baidu NetDisk": ("百度网盘", None, None),
+    "Baidu Map": ("百度地图", None, None),
+    "bilibili": ("哔哩哔哩漫画", None, None),
+    "ChinaMobile": ("中国移动",
+                    ["clientaccess.10086.cn", "wap.js.10086.cn"], None),
+    "Caocao": ("曹操出行", None, None),
+    "SF Express": ("顺丰速运", ["shopic.sf-express.com"], None),
+    "Shouqiyueche": ("首汽约车", None, None),
+    "TuNiu": ("途牛", None, None),
+    "QYER": ("穷游", ["open.qyer.com"], ["startpage"]),
+    "Sina Weibo": ("微博",
+                   ["weibointl.api.weibo.cn", "sdkapp.uve.weibo.com"],
+                   None),
+    "Xiaohongshu": ("小红书", None, None),
+    "Tencent Game": ("腾讯广告", ["ssl.kohsocialapp.qq.com"], None),
+    "Tencent Map": ("腾讯广告", ["4gimg.map.qq.com"], None),
+    "Tencent Video": ("腾讯广告",
+                      ["vv.video.qq.com", "vmind.qqvideo.tc.qq.com"],
+                      None),
+    "Tencent News": ("腾讯广告", ["r.inews.qq.com"], None),
+    "Tencent Sports": ("腾讯广告", ["news.ssp.qq.com"], None),
+    "Umeng": ("快手联盟,优量汇,穿山甲「广告联盟」",
+              ["msg.umengcloud.com"], None),
+}
 
 # Kelee files to merge. mode:
 #   "all"     -> include every rewrite rule in the file
@@ -339,6 +385,48 @@ def parse_kelee(text):
     return host, rules
 
 
+def parse_connershua(text):
+    """Return [(label, hostname_comment, [QX rules])] for the
+    selected related-app sections of ConnersHua's Surge module.
+    Surge "- reject" becomes QX "url reject"."""
+    out = []
+    cur = None
+    in_rewrite = False
+    for ln in text.splitlines():
+        s = ln.strip()
+        if s.startswith("["):
+            in_rewrite = s == "[URL Rewrite]"
+            cur = None
+            continue
+        if not in_rewrite:
+            continue
+        if s.startswith("# > "):
+            header = s[4:].strip()
+            name, _, hosts = header.partition(" - ")
+            cur = None
+            if name.strip() in CONNERSHUA_SELECT:
+                label, host_override, keep = CONNERSHUA_SELECT[
+                    name.strip()]
+                host_list = host_override or [
+                    h.strip() for h in hosts.split(",") if h.strip()]
+                cur = {"label": label, "hosts": host_list,
+                       "keep": keep, "rules": []}
+                out.append(cur)
+            continue
+        if cur is None or not s or s.startswith("#"):
+            continue
+        if not s.endswith(" - reject"):
+            continue
+        rule = s[:-len(" - reject")] + " url reject"
+        if cur["keep"] and not any(k in rule for k in cur["keep"]):
+            continue
+        cur["rules"].append(rule)
+    return [(c["label"],
+             "# hostname = " + ", ".join(c["hosts"]) if c["hosts"]
+             else "",
+             c["rules"]) for c in out if c["rules"]]
+
+
 SCRIPT_AUTHORS = [
     ("raw.githubusercontent.com/kokoryh/", "kokoryh"),
     ("raw.githubusercontent.com/ishowshu/", "ishowshu"),
@@ -405,7 +493,11 @@ def dedupe_sections(sections):
                 if any(d in rule for d in DUPLICATE_DROPS):
                     continue
                 pattern, _, action = rule.partition(" url ")
-                key = (normalize_pattern(pattern), action)
+                # Reject-family actions on the same endpoint are
+                # the same efficacy; keep the first author's.
+                key_action = ("reject" if action.startswith("reject")
+                              else action)
+                key = (normalize_pattern(pattern), key_action)
                 if key in seen:
                     continue
                 seen.add(key)
@@ -503,12 +595,37 @@ def merge_same_script(rules):
     return out
 
 
+def merge_reject_alternation(rules):
+    """Merge plain-reject rules into one alternation pattern."""
+    rejects = [r for r in rules if r.endswith(" url reject")]
+    if len(rejects) <= 1:
+        return rules
+    alts = []
+    for r in rejects:
+        pat = r[:-len(" url reject")]
+        alts.append(pat[1:] if pat.startswith("^") else pat)
+    merged = "^(?:" + "|".join(alts) + ") url reject"
+    out = []
+    emitted = False
+    for r in rules:
+        if r.endswith(" url reject"):
+            if not emitted:
+                out.append(merged)
+                emitted = True
+        else:
+            out.append(r)
+    return out
+
+
 def merge_groups(sections):
     for section in sections:
-        section["groups"] = [
-            (author, merge_same_script(merge_jsonjq(rules)))
-            for author, rules in section["groups"]
-        ]
+        groups = []
+        for author, rules in section["groups"]:
+            rules = merge_same_script(merge_jsonjq(rules))
+            if author == "ConnersHua":
+                rules = merge_reject_alternation(rules)
+            groups.append((author, rules))
+        section["groups"] = groups
     return sections
 
 
@@ -661,6 +778,7 @@ def main():
     main_sources += [(f"Kelee-{fname}", KELEE_BASE + fname)
                      for fname, _label, _mode, _words in KELEE]
     main_sources.append(("Spotify", SPOTIFY_URL))
+    main_sources.append(("ConnersHua", CONNERSHUA_URL))
     banks_sources = [("fmz200", FMZ_URL)]
     main_check = check_sources("rewrite.snippet", main_sources, state)
     banks_check = check_sources(
@@ -701,6 +819,8 @@ def main():
             "QuantumultX/rewrite/rewrite.snippet",
             "#   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet",
             "#   Reukix/ukix Script/Spotify.sgmodule",
+            "#   ConnersHua/RuleGo Surge/Module/Block/"
+            "Advertising.sgmodule（连带 App 精选）",
             "# RULES: 只留重写规则（... url ...），分流规则不在此文件；"
             "YouTube 不在此文件（QX 里单独引用）；"
             "银行、券商类 App 不在此文件（见 rewrite-banks.snippet）",
@@ -722,8 +842,14 @@ def main():
                 main_sections.append(section)
             if host:
                 section["hosts"].append(host)
-            section["groups"].extend(
-                split_author_groups(rules, default_author))
+            for author, group_rules in split_author_groups(
+                    rules, default_author):
+                for existing_author, existing_rules in section["groups"]:
+                    if existing_author == author:
+                        existing_rules.extend(group_rules)
+                        break
+                else:
+                    section["groups"].append((author, group_rules))
 
         for sec in KEEP_SECTIONS:
             entry = fmz.get(sec)
@@ -741,6 +867,11 @@ def main():
                 rules = [r for r in rules
                          if any(w in r for w in words)]
             add_section(label, host, rules, "Repcz")
+
+        # ConnersHua related-app rules (selected sections only).
+        for label, host, rules in parse_connershua(
+                fetch(CONNERSHUA_URL, cached_texts)):
+            add_section(label, host, rules, "ConnersHua")
 
         # Spotify (Reukix/ukix): URL rewrites + Map Local + scripts.
         spot_host, spot_rules = parse_spotify(
