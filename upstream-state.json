@@ -20,38 +20,38 @@
   },
   "outputs": {
     "Advertising.list": {
-      "fingerprint": "6a8064cbeed202b4578191a37aff206119abdeee0496a1fd18876158bc34c38c",
-      "output_sha256": "8eb718bff72bd8ea22f27674c2e51f3c24ba22279636107ac2cc0b2da8da02df",
+      "fingerprint": "4bd0c8cf2669a0f65e72152f207c5fc57fb922a031aecbbf79c4e399db403a0f",
+      "output_sha256": "e9acc86c614da9d7be413e89a2066df1ee8e33fc1f6b12000c11ef4cd827f570",
       "sources": {
         "AWAvenue|https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-QuantumultX.list": "etag:\"5cc242d29e8f8ef34c0f4022228947c2b5f6c002a378686fc3849e8329c19aea\"",
-        "AdGuardChinese|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/AdGuardChinese.list": "etag:\"a5c70a5a31f80c95683a276fb70e5e1509161b585f729bc9c8faf4375e721cde\"",
+        "AdGuardChinese|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/AdGuardChinese.list": "etag:\"0a958afe07ef436800e6a2fa8f6637af2649c958188c87df39d6ca363c4c194f\"",
         "Ads_EasyListChina|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_EasyListChina.list": "etag:\"df229e58b4a3821f5de749da0b1698817b41af4241cf27fe232d53da5ed7ec78\"",
         "Ads_EasyListPrivacy|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_EasyListPrivacy.list": "etag:\"7752ce2244b7f6078f382e1cc2e7881eaa64da34354f17c201c978dc540edc4b\"",
-        "Ads_SukkaW|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_SukkaW.list": "etag:\"a97c80e359fa7c719ec5dea1c0fca7f7e10a1ef778e9b088a8f59c272e106f5a\"",
+        "Ads_SukkaW|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_SukkaW.list": "etag:\"271ed7768f9dcde29652c97601835088d36d63ca7f0f3d6ff9efcb794e09bcea\"",
         "Ads_limbopro|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Ads_limbopro.list": "etag:\"deff0681bb3ca1e72ea9bcbea1965a9960d3449e9269d627250ec265c876bd55\"",
         "Advertising|https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Advertising.list": "etag:\"0da93df2360cba0b9fed908c1aa4008c3fe804614c33b4576683630809be00df\"",
-        "Custom-local|local:custom-reject.list": "sha256:c91aefd81edba1fb7d0e34b69e3e94b23ff2e4e5dfbfe2d134293990de9e844e",
+        "Custom-local|local:custom-reject.list": "sha256:dcbc9c3a82a33946696fd3a184f3312142dbdfd1b824d7be3b4ea0662adeec5f",
         "Tracking|https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Extra/Reject/Tracking.list": "etag:\"27d630c51c84598d8f42ea8e49573a045c1e55500b8e2ca6cd439475934ce4a3\"",
         "Twitter|https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/split/partT/Twitter.snippet": "etag:\"f78ff11e1836192a2184c8155e209c020b66c3bceb249e782182a6356b13bcfa\"",
-        "builder|scripts/update_rules.py": "sha256:bdcb865783bb6a399da0e6ebcce8898b9b261de569770c9b3145af1a2ea72c45",
+        "builder|scripts/update_rules.py": "sha256:0b60d4b49c138ba91309c761e64d699d511ecfe80b9ec4691f254711c6770139",
         "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9"
       }
     },
     "China.list": {
-      "fingerprint": "c37d6fca45443c51748dc2e85fa3254ff853d159a903653dd2f6c39abbaf2f0f",
-      "output_sha256": "106e9fa4ca12ba561e320a95da059eb6eaabf91b0e47e8221decf8d120d39e20",
+      "fingerprint": "13cbeba41148a5a5fc3ce0d2596bf249e484630e6932b384f1f90950646fd0ab",
+      "output_sha256": "76dd08e4df2fc422454f5f69908a230e6c775ffcb8cdae9f4b74b57b3574ead6",
       "sources": {
         "ChinaDomain|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ChinaDomain.list": "etag:\"91db70c8041c5e04a52155b03a385ca8f584f8798028e2c5ddf3cb56fd6e4be0\"",
         "ChinaMax-base|https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list": "etag:\"763ce1c7fa5ba483362ee2d7add9adbbea6d18bb7e151836651441aa96bdb244\"",
-        "Custom-local|local:custom-direct.list": "sha256:192dbadd3029a1d184344539d66cad9eb69a67d28b32940dd706af82ed47cb66",
+        "Custom-local|local:custom-direct.list": "sha256:9ab5078d21735b6a2a3635af5441c1e920841a815672f870bd701306b10735d3",
         "GEOIP-CN|local:geoip-cn.list": "sha256:114963b6ecd73018aa738da0b0f3b1cdd311a3fab0a2f226be2b06eda82f6fb5",
-        "builder|scripts/update_rules.py": "sha256:bdcb865783bb6a399da0e6ebcce8898b9b261de569770c9b3145af1a2ea72c45",
+        "builder|scripts/update_rules.py": "sha256:0b60d4b49c138ba91309c761e64d699d511ecfe80b9ec4691f254711c6770139",
         "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9"
       }
     },
     "Proxy.list": {
-      "fingerprint": "6e364cb45668fa0e022233c7da2ab1a2cef88276e177c3c6e6e15e7bd45925d8",
-      "output_sha256": "b19950ce9bba17f4063f8dc81dd97bfddee264906b7a6d1e6dd6f95ce106a60e",
+      "fingerprint": "0b64f8bb6a57a80de22fce920364bfe439404d89b3ad421fb0e2f18829ec0a2b",
+      "output_sha256": "07c18cf56751e413d1e4cd26d1f68a5bf67867f86d43633578160afc533c7abf",
       "sources": {
         "ACL4SSR-DisneyPlus|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/DisneyPlus.list": "etag:\"b0803d5ae3964e020a3dba98b326396397941b3b5c4d6e8b32dff955924e446c\"",
         "ACL4SSR-Microsoft|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list": "etag:\"320f7e6e7f8efb1da13b4905c896e9444bcc219d38d3a06288453458ac9c1685\"",
@@ -67,7 +67,7 @@
         "ProxyGFW|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ProxyGFW.list": "etag:\"a86bd6ec0294b5b09b8aa5dd64a054aaaa70de4cb628f310cf041bde81382c94\"",
         "ProxyMedia|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ProxyMedia.list": "etag:\"e82bcdda490c468d01332fa312fa245302a54828938da4258e2eb6830dccf56b\"",
         "Proxy|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/Proxy.list": "etag:\"62d559ae776a2c005dd2c104c3c403b05bd95460d34879e8b1d5ed2a24e11a6b\"",
-        "builder|scripts/update_rules.py": "sha256:bdcb865783bb6a399da0e6ebcce8898b9b261de569770c9b3145af1a2ea72c45",
+        "builder|scripts/update_rules.py": "sha256:0b60d4b49c138ba91309c761e64d699d511ecfe80b9ec4691f254711c6770139",
         "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9",
         "missuo-ASN-US|https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.US.list": "etag:\"be691357ff983137e41d43fc25fcc13cea82bc0e02112b01042e0e6eb460ba0f\""
       }

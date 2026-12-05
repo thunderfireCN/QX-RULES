@@ -1,19 +1,19 @@
 # NAME: Direct
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + blackmatrix7/ios_rule_script + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-05 00:56:57 UTC
+# UPDATED: 2026-12-05 07:35:22 UTC
 # SOURCE: ChinaDomain (Repcz/Tool); ChinaMax-base (blackmatrix7/ios_rule_script); GEOIP-CN, Custom-local (thunderfireCN/QX-RULES)
 # NOTE: Base: blackmatrix7 ChinaMax_No_IPv6.list (118,802 rules, frozen since 2026-10-28) + Repcz ChinaDomain merged in, deduped + minimized. Enumerated IP-CIDR / IP-ASN rules removed (2026-12-04, Lyn): mainland IPs are matched by the trailing GEOIP,CN only (Loyalsoldier mmdb in QX).
-# HOST: 309
+# HOST: 310
 # HOST-KEYWORD: 14
 # HOST-SUFFIX: 111120
 # HOST-WILDCARD: 1
 # USER-AGENT: 65
 # GEOIP: 1
-# TOTAL: 111510
+# TOTAL: 111511
 # FROM ChinaMax-base: 110097 rules (blackmatrix7/ios_rule_script ChinaMax_No_IPv6.list)
 # FROM GEOIP-CN: 1 rules (thunderfireCN/QX-RULES geoip-cn.list)
-# FROM Custom-local: 46 rules (thunderfireCN/QX-RULES custom-direct.list)
+# FROM Custom-local: 47 rules (thunderfireCN/QX-RULES custom-direct.list)
 
 HOST,1-fss24-s0.streamhoster.com,Direct
 HOST,14033.live.streamtheworld.com,Direct
@@ -291,6 +291,7 @@ HOST,tv.jrsncn.com,Direct
 HOST,tv.nknews.org,Direct
 HOST,uni6rtmp.tulix.tv,Direct
 HOST,update.crashlytics.com,Direct
+HOST,updates.cdn-apple.com,Direct
 HOST,v1.one-tv.com,Direct
 HOST,vip888.kuyun99.com,Direct
 HOST,voa-lh.akamaihd.net,Direct

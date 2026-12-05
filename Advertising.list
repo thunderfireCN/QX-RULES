@@ -1,20 +1,20 @@
 # NAME: Reject
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + ConnersHua/RuleGo + TG-Twilight/AWAvenue-Ads-Rule + fmz200/wool_scripts + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-05 00:36:36 UTC
+# UPDATED: 2026-12-05 07:35:02 UTC
 # SOURCE: Ads_EasyListChina, Ads_EasyListPrivacy, AdGuardChinese, Ads_SukkaW, Ads_limbopro (Repcz/Tool); Tracking, Advertising (ConnersHua/RuleGo); AWAvenue (TG-Twilight/AWAvenue-Ads-Rule); Twitter (fmz200/wool_scripts); Custom-local (thunderfireCN/QX-RULES)
-# HOST: 1420
+# HOST: 1419
 # HOST-KEYWORD: 173
 # HOST-SUFFIX: 151752
 # HOST-WILDCARD: 15
 # IP-CIDR: 64
 # IP6-CIDR: 4
-# TOTAL: 153428
+# TOTAL: 153427
 # FROM Tracking: 68 rules (ConnersHua/RuleGo Tracking.list)
 # FROM Advertising: 870 rules (ConnersHua/RuleGo Advertising.list)
 # FROM AWAvenue: 391 rules (TG-Twilight/AWAvenue-Ads-Rule AWAvenue-Ads-Rule-QuantumultX.list)
 # FROM Twitter: 6 rules (fmz200/wool_scripts Twitter.snippet)
-# FROM Custom-local: 16 rules (thunderfireCN/QX-RULES custom-reject.list)
+# FROM Custom-local: 15 rules (thunderfireCN/QX-RULES custom-reject.list)
 
 HOST,118.89.204.198,Reject
 HOST,1oavsblobprodcus350.blob.core.windows.net,Reject
@@ -1346,7 +1346,6 @@ HOST,up.zpic.biz,Reject
 HOST,update.9mod.com,Reject
 HOST,update.lejiao.tv,Reject
 HOST,updates-http.cdn-apple.com,Reject
-HOST,updates.cdn-apple.com,Reject
 HOST,upgrade-update.hismarttv.com,Reject
 HOST,ups.ksmobile.net,Reject
 HOST,usage-ping.brave.com,Reject

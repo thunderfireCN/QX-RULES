@@ -10,6 +10,9 @@
 # 公开内容、无账号、无位置: App Store 下载、商店/音乐内容、官网、系统证书
 # 敏感的已在 Proxy.list 里, QX 按 Advertising > Proxy > China 顺序, Proxy 先命中, 直连抢不走
 HOST,iosapps.itunes.apple.com
+# 2026-12-05 Lyn 亲定: updates.cdn-apple.com 是 App Store 新 App 下载源,
+# Reject 会让全新 App 等约 30 秒重试; 系统更新检查仍被 mesu/gdmf 等拦死.
+HOST,updates.cdn-apple.com
 HOST-SUFFIX,mzstatic.com
 HOST-SUFFIX,aaplimg.com
 HOST-SUFFIX,itunes.apple.com

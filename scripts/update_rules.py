@@ -360,6 +360,8 @@ AD_ALLOWLIST = {
     # 2026-12-04 Lyn 亲定: HSBC App 依赖这两条, 被 Reject 后经常打不开.
     ("HOST-SUFFIX", "eum-appdynamics.com"),
     ("HOST-SUFFIX", "tealiumiq.com"),
+    # 2026-12-05 Lyn 亲定: App Store 新 App 下载源, Reject 致约 30 秒延迟.
+    ("HOST", "updates.cdn-apple.com"),
 }
 
 # 本地直连优先: custom-direct.list 里点名要直连的 host, 上游的 Proxy
