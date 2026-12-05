@@ -1,7 +1,7 @@
 # NAME: Direct
 # AUTHOR: thunderfireCN (merged from Repcz/Tool + blackmatrix7/ios_rule_script + thunderfireCN/QX-RULES)
 # REPO: https://github.com/thunderfireCN/QX-RULES
-# UPDATED: 2026-12-05 07:35:22 UTC
+# UPDATED: 2026-12-05 07:35:57 UTC
 # SOURCE: ChinaDomain (Repcz/Tool); ChinaMax-base (blackmatrix7/ios_rule_script); GEOIP-CN, Custom-local (thunderfireCN/QX-RULES)
 # NOTE: Base: blackmatrix7 ChinaMax_No_IPv6.list (118,802 rules, frozen since 2026-10-28) + Repcz ChinaDomain merged in, deduped + minimized. Enumerated IP-CIDR / IP-ASN rules removed (2026-12-04, Lyn): mainland IPs are matched by the trailing GEOIP,CN only (Loyalsoldier mmdb in QX).
 # HOST: 310

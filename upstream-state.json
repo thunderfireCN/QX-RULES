@@ -39,7 +39,7 @@
     },
     "China.list": {
       "fingerprint": "13cbeba41148a5a5fc3ce0d2596bf249e484630e6932b384f1f90950646fd0ab",
-      "output_sha256": "76dd08e4df2fc422454f5f69908a230e6c775ffcb8cdae9f4b74b57b3574ead6",
+      "output_sha256": "e68aed18755e16d876ee1222896da9964a85343d156b902c5801efa1752a9111",
       "sources": {
         "ChinaDomain|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/ChinaDomain.list": "etag:\"91db70c8041c5e04a52155b03a385ca8f584f8798028e2c5ddf3cb56fd6e4be0\"",
         "ChinaMax-base|https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list": "etag:\"763ce1c7fa5ba483362ee2d7add9adbbea6d18bb7e151836651441aa96bdb244\"",
@@ -51,7 +51,7 @@
     },
     "Proxy.list": {
       "fingerprint": "0b64f8bb6a57a80de22fce920364bfe439404d89b3ad421fb0e2f18829ec0a2b",
-      "output_sha256": "07c18cf56751e413d1e4cd26d1f68a5bf67867f86d43633578160afc533c7abf",
+      "output_sha256": "d9fdc9fb46600574c720165357cfad0190f805d70cf25e0652c38cfa35cfe50d",
       "sources": {
         "ACL4SSR-DisneyPlus|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/DisneyPlus.list": "etag:\"b0803d5ae3964e020a3dba98b326396397941b3b5c4d6e8b32dff955924e446c\"",
         "ACL4SSR-Microsoft|https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list": "etag:\"320f7e6e7f8efb1da13b4905c896e9444bcc219d38d3a06288453458ac9c1685\"",
