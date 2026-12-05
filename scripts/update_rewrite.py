@@ -36,6 +36,18 @@ Rules of this build (first principles, most refined set):
   - Repcz/Kelee rules are added ONLY where they target an endpoint the
     fmz200 rules for the same app do not cover; same-endpoint rules
     are skipped to avoid two scripts fighting over one response.
+  - Same-app rules live in ONE section, split inside it by author
+    (fmz200 / Repcz / the actual script author where it differs).
+  - Duplicate efficacy is removed (2026-12-05 audit): exact
+    same-endpoint duplicates across authors, rules subsumed by a
+    broader earlier rule, and the duplicated Umetrip JS (fmz200's
+    script-response-body copy is byte-equivalent to Repcz's
+    script-response-header one; the header phase is kept).
+  - Same-pattern jsonjq rules are merged into one expression
+    (delpaths lists are combined; other expressions are piped in
+    order, except def-led expressions, which stay a second rule),
+    and rules pointing at the same script are merged into one
+    alternation pattern.
   - Skipped on purpose: Block_HTTPDNS (targets apps he does not use;
     the rest of it is filter lines), Remove_ads_by_keli (heavy overlap
     with fmz200, personal filter, mostly apps he does not use).
@@ -64,6 +76,8 @@ and does not rewrite the files (the UPDATED line is ignored in the
 comparison).
 """
 
+import fnmatch
+import json
 import os
 import re
 import sys
@@ -128,43 +142,43 @@ LOCAL_SECTIONS = [
 KELEE = [
     # Amap: fmz200 has no rule for the aocs ad-config endpoint; the
     # splash rule is covered by fmz200's broader /ws/valueadded/ reject.
-    ("Amap_remove_ads.snippet", "高德地图（Repcz 补充）",
+    ("Amap_remove_ads.snippet", "高德地图",
      "exclude", ["splash_screen"]),
     # PinDuoDuo: splash endpoint is identical to fmz200's rule.
-    ("PinDuoDuo_remove_ads.snippet", "拼多多（Repcz 补充）",
+    ("PinDuoDuo_remove_ads.snippet", "拼多多",
      "exclude", ["cappuccino/splash"]),
     # Taobao: only the two endpoints fmz200 does not cover
     # (Fliggy splash, heic splash image).
-    ("Taobao_remove_ads.snippet", "淘宝（Repcz 补充）",
+    ("Taobao_remove_ads.snippet", "淘宝",
      "only", ["fliggy", "heic"]),
     # JD: the script rule targets the same functionIds as fmz200's
     # script rule; the reject-dict / jsonjq rules are complementary.
-    ("JD_remove_ads.snippet", "京东（Repcz 补充）",
+    ("JD_remove_ads.snippet", "京东",
      "exclude", ["script-response-body"]),
     # CoolApk: jsonjq rules target the same endpoints as fmz200's
     # scripts; only the hot-search reject is new.
-    ("CoolApk_remove_ads.snippet", "酷安（Repcz 补充）",
+    ("CoolApk_remove_ads.snippet", "酷安",
      "only", ["hotSearch"]),
     # Umetrip: response-header script, fmz200 only has response-body.
-    ("Umetrip_remove_ads.snippet", "航旅纵横（Repcz 补充）",
+    ("Umetrip_remove_ads.snippet", "航旅纵横",
      "all", []),
     # 12306: jsonjq rules hit the same getAdList endpoint as fmz200's
     # script; only the request-header rule is new.
-    ("12306_remove_ads.snippet", "12306（Repcz 补充）",
+    ("12306_remove_ads.snippet", "12306",
      "exclude", ["jsonjq-response-body"]),
     # BlockAdvertisers: Pinduoduo DSP url-reject rules (the ip-cidr
     # line is a filter rule and is dropped by the parser).
-    ("BlockAdvertisers.snippet", "广告平台（Repcz 补充）",
+    ("BlockAdvertisers.snippet", "广告平台",
      "all", []),
     # WeChat official-account articles: fmz200 has no such rules.
     ("Weixin_Official_Accounts_remove_ads.snippet",
-     "微信公众号（Repcz 补充）", "all", []),
+     "微信公众号", "all", []),
     # WeChat mini-programs: 135 rewrite rules for ~100 mini-program
     # hosts (Starbucks, McDonald's, 12306, 携程, 美团, 拼多多...).
     # The 2 bank rules are excluded (banks stay out of the main file;
     # the 招商银行 one already lives in rewrite-banks.snippet).
     ("WexinMiniPrograms_Remove_ads.snippet",
-     "微信小程序（Repcz 补充）", "exclude",
+     "微信小程序", "exclude",
      # 注意：规则里的域名是正则转义过的（bankcomm\\.com），
      # 所以排除词只能用不含点的主体部分，不能写 bankcomm.com。
      ["bankcomm", "cmbchina"]),
@@ -325,6 +339,196 @@ def parse_kelee(text):
     return host, rules
 
 
+SCRIPT_AUTHORS = [
+    ("raw.githubusercontent.com/kokoryh/", "kokoryh"),
+    ("raw.githubusercontent.com/ishowshu/", "ishowshu"),
+    ("raw.githubusercontent.com/zirawell/", "zirawell"),
+    ("raw.githubusercontent.com/app2smile/", "app2smile"),
+    ("raw.githubusercontent.com/Reukix/", "Reukix"),
+]
+
+
+def rule_author(rule, default):
+    for marker, author in SCRIPT_AUTHORS:
+        if marker in rule:
+            return author
+    return default
+
+
+def split_author_groups(rules, default_author):
+    """Group rules by author, first-appearance order."""
+    groups = []
+    by_author = {}
+    for rule in rules:
+        author = rule_author(rule, default_author)
+        if author not in by_author:
+            by_author[author] = []
+            groups.append((author, by_author[author]))
+        by_author[author].append(rule)
+    return groups
+
+
+def normalize_pattern(pattern):
+    return (pattern.replace("(?i)", "")
+            .replace("https?:\\/\\/", "https://")
+            .replace("https?://", "https://")
+            .replace("\\/", "/"))
+
+
+# Rules whose efficacy is already fully covered by another kept rule
+# (2026-12-05 audit). Matched as substrings of the rule line.
+DUPLICATE_DROPS = [
+    # Subset of the earlier \w+\.beacon\.qq\.com reject.
+    "mtteve",
+    # Subset of the Dianping blk_conf reject (prefix match).
+    "blk_conf_73",
+    # The app2smile adsense script handles 优量汇 with a no-fill
+    # response; the plain reject would pre-empt it.
+    "mi\\.gdt\\.qq\\.com\\/gdt_mview\\.fcg url reject",
+    # Byte-equivalent duplicate of Repcz's Umetrip header script.
+    "umetrip/umetrip_ads.js",
+]
+
+
+def dedupe_sections(sections):
+    """Drop duplicate-efficacy rules across all sections, in order.
+
+    sections: list of dicts with "groups": [(author, [rules])].
+    Keeps the first occurrence of each normalized pattern+action.
+    """
+    seen = set()
+    for section in sections:
+        new_groups = []
+        for author, rules in section["groups"]:
+            kept = []
+            for rule in rules:
+                if any(d in rule for d in DUPLICATE_DROPS):
+                    continue
+                pattern, _, action = rule.partition(" url ")
+                key = (normalize_pattern(pattern), action)
+                if key in seen:
+                    continue
+                seen.add(key)
+                # The adsense script must also cover query-less
+                # 优量汇 requests now that the plain reject is gone.
+                rule = rule.replace("gdt_mview\\.fcg\\?",
+                                    "gdt_mview\\.fcg")
+                # Correct the Umetrip pattern's alternation scope:
+                # both hosts, same gateway path.
+                if "Umetrip_remove_ads.js" in rule:
+                    rule = ("^https?://(114\\.115\\.217\\.129|"
+                            "home\\.umetrip\\.com)"
+                            "/gateway/api/umetrip/native$ url "
+                            + action)
+                kept.append(rule)
+            if kept:
+                new_groups.append((author, kept))
+        section["groups"] = new_groups
+    return [s for s in sections if s["groups"]]
+
+
+def merge_jsonjq(rules):
+    """Merge same-pattern jsonjq-response-body rules into one."""
+    out = []
+    by_pattern = {}
+    for rule in rules:
+        pattern, _, action = rule.partition(" url ")
+        if action.startswith("jsonjq-response-body '"):
+            by_pattern.setdefault(pattern, []).append(rule)
+        else:
+            by_pattern.setdefault(None, []).append(rule)
+    emitted = set()
+    for rule in rules:
+        pattern, _, action = rule.partition(" url ")
+        if not action.startswith("jsonjq-response-body '"):
+            out.append(rule)
+            continue
+        if pattern in emitted:
+            continue
+        emitted.add(pattern)
+        group = by_pattern[pattern]
+        if len(group) == 1:
+            out.append(rule)
+            continue
+        exprs = [r.partition(" url jsonjq-response-body '")[2][:-1]
+                 for r in group]
+        del_paths = []
+        others = []
+        for expr in exprs:
+            m = re.fullmatch(r"delpaths\((\[.*\])\)", expr)
+            if m:
+                del_paths.extend(json.loads(m.group(1)))
+            else:
+                others.append(expr)
+        parts = []
+        if del_paths:
+            parts.append("delpaths("
+                         + json.dumps(del_paths, ensure_ascii=False)
+                         + ")")
+        def_led = [e for e in others if e.startswith("def ")]
+        piped = parts + [e for e in others
+                         if not e.startswith("def ")]
+        if piped:
+            out.append(pattern + " url jsonjq-response-body '"
+                       + " | ".join(piped) + "'")
+        for expr in def_led:
+            out.append(pattern + " url jsonjq-response-body '"
+                       + expr + "'")
+    return out
+
+
+def merge_same_script(rules):
+    """Merge rules pointing at the same script into one pattern."""
+    out = []
+    by_action = {}
+    for rule in rules:
+        _pattern, _, action = rule.partition(" url ")
+        if "script-" in action and ".js" in action:
+            by_action.setdefault(action, []).append(rule)
+    emitted = set()
+    for rule in rules:
+        pattern, _, action = rule.partition(" url ")
+        group = by_action.get(action, [])
+        if len(group) <= 1:
+            out.append(rule)
+            continue
+        if action in emitted:
+            continue
+        emitted.add(action)
+        alts = []
+        for r in group:
+            p = r.partition(" url ")[0]
+            alts.append(p[1:] if p.startswith("^") else p)
+        out.append("^(?:" + "|".join(alts) + ") url " + action)
+    return out
+
+
+def merge_groups(sections):
+    for section in sections:
+        section["groups"] = [
+            (author, merge_same_script(merge_jsonjq(rules)))
+            for author, rules in section["groups"]
+        ]
+    return sections
+
+
+def prune_hosts(hosts):
+    """Drop hosts already covered by a label-wise wildcard host."""
+    def covered(host):
+        labels = host.split(".")
+        for pattern in hosts:
+            if pattern == host or "*" not in pattern:
+                continue
+            plabels = pattern.split(".")
+            if len(plabels) != len(labels):
+                continue
+            if all(fnmatch.fnmatchcase(label, plabel)
+                   for label, plabel in zip(labels, plabels)):
+                return True
+        return False
+    return [h for h in hosts if not covered(h)]
+
+
 def hosts_from_comment(comment):
     """Split a '# hostname = a, b, ...' comment into a list of hosts."""
     if not comment:
@@ -401,21 +605,35 @@ def filter_comment(comment, exclude):
 
 
 def build_file(header_lines, sections, collector, exclude=()):
-    """sections: list of (label, hostname_comment, rules)."""
+    """sections: list of {"label", "hosts": [comments],
+    "groups": [(author, [rules])]}. One section per app; inside it,
+    rules are split by author with a "# 作者：X" remark."""
     out = list(header_lines)
     total = 0
-    for label, host, rules in sections:
-        if not rules:
+    for section in sections:
+        groups = [(a, r) for a, r in section["groups"] if r]
+        if not groups:
             continue
-        collector.add_comment(host)
-        collector.add_rules(rules)
-        out.append(f"# > {label}")
-        host = filter_comment(host, exclude)
-        if host:
-            out.append(host)
-        out.extend(rules)
+        hosts = []
+        for comment in section["hosts"]:
+            collector.add_comment(comment)
+            for h in hosts_from_comment(comment):
+                if h not in hosts:
+                    hosts.append(h)
+        for _author, rules in groups:
+            collector.add_rules(rules)
+        out.append(f"# > {section['label']}")
+        host_comment = filter_comment(
+            "# hostname = " + ", ".join(hosts) if hosts else "",
+            exclude)
+        if host_comment:
+            out.append(host_comment)
+        for author, rules in groups:
+            out.append(f"# 作者：{author}")
+            out.extend(rules)
+            total += len(rules)
         out.append("")
-        total += len(rules)
+    collector.hosts = prune_hosts(collector.hosts)
     out.append("hostname = " + ", ".join(collector.hosts))
     return "\n".join(out), total
 
@@ -489,12 +707,29 @@ def main():
             "# UPDATED: " + updated,
             "",
         ]
+        # One section per app; author groups inside it. Kelee
+        # supplements join their app's existing section.
         main_sections = []
+        by_label = {}
+
+        def add_section(label, host, rules, default_author):
+            if not rules:
+                return
+            section = by_label.get(label)
+            if section is None:
+                section = {"label": label, "hosts": [], "groups": []}
+                by_label[label] = section
+                main_sections.append(section)
+            if host:
+                section["hosts"].append(host)
+            section["groups"].extend(
+                split_author_groups(rules, default_author))
+
         for sec in KEEP_SECTIONS:
             entry = fmz.get(sec)
-            if not entry or not entry["rules"]:
-                continue
-            main_sections.append((sec, entry["hostname"], entry["rules"]))
+            if entry:
+                add_section(sec, entry["hostname"], entry["rules"],
+                            "fmz200")
 
         for fname, label, mode, words in KELEE:
             host, rules = parse_kelee(
@@ -505,15 +740,12 @@ def main():
             elif mode == "only":
                 rules = [r for r in rules
                          if any(w in r for w in words)]
-            if not rules:
-                continue
-            main_sections.append((label, host, rules))
+            add_section(label, host, rules, "Repcz")
 
         # Spotify (Reukix/ukix): URL rewrites + Map Local + scripts.
         spot_host, spot_rules = parse_spotify(
             fetch(SPOTIFY_URL, cached_texts))
-        if spot_rules:
-            main_sections.append(("Spotify", spot_host, spot_rules))
+        add_section("Spotify", spot_host, spot_rules, "Reukix")
 
         # Instagram REMOVED 2026-11-30: carlleilzj/Meta_AdBlock_QX
         # broke the Instagram app through MITM cert pinning; do not
@@ -521,8 +753,9 @@ def main():
 
         # Lyn's own local rules (from his QX [rewrite_local]).
         for label, host, rules in LOCAL_SECTIONS:
-            main_sections.append((label, host, rules))
+            add_section(label, host, rules, "Lyn（本地）")
 
+        main_sections = merge_groups(dedupe_sections(main_sections))
         collector = HostCollector(exclude=BANK_HOST_MARKERS)
         main_body, main_total = build_file(
             main_header, main_sections, collector,
@@ -531,7 +764,7 @@ def main():
         print(f"rewrite.snippet: "
               f"{'written' if main_changed else 'unchanged'} "
               f"({main_total} rewrite rules, "
-              f"{len([s for s in main_sections if s[2]])} sections, "
+              f"{len(main_sections)} sections, "
               f"{len(collector.hosts)} MITM hosts)")
         upstream_state.record_output(
             ROOT, state, "rewrite.snippet", main_check[1], main_check[0])
@@ -557,7 +790,12 @@ def main():
             entry = fmz.get(sec)
             if not entry or not entry["rules"]:
                 continue
-            banks_sections.append((sec, entry["hostname"], entry["rules"]))
+            banks_sections.append({
+                "label": sec,
+                "hosts": [entry["hostname"]] if entry["hostname"] else [],
+                "groups": split_author_groups(entry["rules"], "fmz200"),
+            })
+        banks_sections = merge_groups(dedupe_sections(banks_sections))
 
         banks_collector = HostCollector()
         banks_body, banks_total = build_file(
@@ -566,7 +804,7 @@ def main():
         print(f"rewrite-banks.snippet: "
               f"{'written' if banks_changed else 'unchanged'} "
               f"({banks_total} rewrite rules, "
-              f"{len([s for s in banks_sections if s[2]])} sections, "
+              f"{len(banks_sections)} sections, "
               f"{len(banks_collector.hosts)} MITM hosts)")
         upstream_state.record_output(
             ROOT, state, "rewrite-banks.snippet",

@@ -7,14 +7,18 @@
 #   Repcz/Tool QuantumultX/Rewrite/Kelee/*.snippet
 #   Reukix/ukix Script/Spotify.sgmodule
 # RULES: 只留重写规则（... url ...），分流规则不在此文件；YouTube 不在此文件（QX 里单独引用）；银行、券商类 App 不在此文件（见 rewrite-banks.snippet）
-# UPDATED: 2026-11-30 08:25 UTC
+# UPDATED: 2026-12-05 00:35 UTC
 
 # > 12306
-# hostname = ad.12306.cn
+# hostname = ad.12306.cn, mobile.12306.cn
+# 作者：kokoryh
 ^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList url script-analyze-echo-response https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js
+# 作者：Repcz
+(?i)^https://mobile\.12306\.cn/otsmobile/app/mgs/mgw\.htm$ url script-request-header https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/12306/12306_remove_ads.js
 
 # > 淘宝
-# hostname = acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
+# hostname = acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, heic.alicdn.com
+# 作者：fmz200
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv url reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise url reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit url reject-dict
@@ -24,251 +28,29 @@
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome url reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources url reject-dict
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) url reject-dict
-^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js
-^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js
+^(?:https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)|https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js
+# 作者：Repcz
+(?i)^https://acs\.m\.taobao\.com/gw/mtop\.fliggy\.crm\.screen\.(allresource|predict) url reject-dict
+(?i)^https://(?:gw|heic)\.alicdn\.com/imgextra/i\d/\d*/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 url reject-dict
 
 # > 京东
 # hostname = api.m.jd.com, dns.jd.com
+# 作者：fmz200
 ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js
 ^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 url reject
+# 作者：Repcz
+(?i)^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) url reject-dict
+(?i)^https://api\.m\.jd\.com/client\.action\?functionId=basicConfig url jsonjq-response-body 'if (getpath(["data","JDMessage","socketmonitor"]) | has("isSocketEstablishedAhead")) then (setpath(["data","JDMessage","socketmonitor","isSocketEstablishedAhead"]; 0)) else . end | if (getpath(["data","JDMessage","socketmonitor"]) | has("isSocketReport")) then (setpath(["data","JDMessage","socketmonitor","isSocketReport"]; 0)) else . end | if (getpath(["data","JDHttpToolKit","httpdns"]) | has("httpdns")) then (setpath(["data","JDHttpToolKit","httpdns","httpdns"]; 0)) else . end'
 
 # > 拼多多
-# hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com
+# hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
+# 作者：fmz200
 ^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash url reject
 ^https?:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? url reject-dict
 ^https?:\/\/mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list$ url response-body "list":\[.+\] response-body "list":[]
-
-# > 闲鱼
-# hostname = acs.m.goofish.com, g-acs.m.goofish.com
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 url reject-dict
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 url reject-dict
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0 url reject-dict
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0 url reject-dict
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds url reject-dict
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0 url reject
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads url reject-dict
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ url jsonjq-response-body 'del(.data)'
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ url jsonjq-response-body 'del(.data)'
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\/ url jsonjq-response-body '.data.bannerList = []'
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0 url jsonjq-response-body '.data.recommends = [] | .data.items = [] | .data.next = false'
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ url jsonjq-response-body '.data.cardList = []'
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit url jsonjq-response-body '.data.sections = []'
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0 url jsonjq-response-body '.data.bannerList = []'
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0 url jsonjq-response-body '.data.visitedCircleList = []'
-^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/ url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
-^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/ url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/ url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0 url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0 url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
-^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/ url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
-^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
-
-# > 大众点评
-# hostname = 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net
-^https?:\/\/103\.37\.155\.60\/fetch url reject
-^https?:\/\/catdot\.dianping\.com\/broker-service\/hijack url reject
-^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?>indexopsmodules|loadsplashconfig) url reject
-^https?:\/\/mapi\.dianping\.com\/mapi\/intelliindex url reject-dict
-^https?:\/\/mapi\.dianping\.com\/wdrpreload\/userprediction url reject
-^https?:\/\/mapi\.dianping\.com\/adshopping url reject
-^https?:\/\/img\.meituan\.net\/(?>dpmobile|goodsawardpic)\/ url script-response-body https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/dianping.js
-^https?:\/\/p\.meituan\.com\/api\/privacy\/config url reject
-^https?:\/\/rms\.meituan\.com\/api\/v\d\/rmsmina\/c\/queryWechatAdvertisement url reject-dict
-^https?:\/\/www\.dpfile\.com\/app\/fecommonservice-lottie\/ugc-write-done\/media url reject
-^https?:\/\/www\.dpfile\.com\/picasso\/picasso-qa\/src\/AnswerList\/AnswerList-bundle url reject
-^https?:\/\/www\.dpfile\.com\/sc\/indexpromotion url reject
-^https?:\/\/catfront\.dianping\.com\/api\/metric\?v=\d&p=rn_gcbu_mrn-joy-poidetail url reject
-^https?:\/\/awp-assets\.meituan\.net\/hfe\/fep\/\w+\.json url reject
-^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf url reject
-^https?:\/\/p\d\.meituan\.net\/nrpresourcevenus\/\w+\.gif url reject-img
-^https?:\/\/p\d\.meituan\.net\/travelcube\/(?!c129a661)\w+\.gif url reject-img
-^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/(?>ehc|titansx|ddblue|edfu)\/ url reject
-^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/picassovc url script-response-body https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/dianping.js
-
-# > 豆瓣
-# hostname = api.douban.com
-^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ url reject-dict
-^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* url reject-dict
-^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\/ url reject
-^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/banner url reject
-^https?:\/\/erebor\.douban\.com\/count\/\?ad= url reject
-
-# > 高德地图
-# hostname = m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com
-^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? url reject-dict
-^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ url reject
-^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+.gif url reject-200
-^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt url reject
-
-# > 彩云天气
-# hostname = wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn
-^https?:\/\/wrapper\.cyapi\.cn\/v1\/activity\? url echo-response application/json echo-response https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json
-^https?:\/\/api\.caiyunapp\.com\/v1\/activity url reject-dict
-^https:\/\/starplucker\.cyapi\.cn\/v3\/config\/cypage\/(home|home_activity)\/conditions\/local url reject-dict
-
-# > 航旅纵横
-# hostname = home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com
-^https:\/\/oss\.umetrip\.com\/fs\/advert\/polite url reject
-^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native url reject
-^http?:\/\/(114\.115\.217\.129)|(home\.umetrip\.com)\/gateway\/api\/umetrip\/native$ url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/umetrip/umetrip_ads.js
-
-# > 携程
-# hostname = m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com
-^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/[0-9]{5}\/json\/getTimeZoneServerIpList\?__gw_os=IOS url reject-200
-^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif url reject
-^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds url reject-200
-^https?:\/\/mbd\.baidu\.com\/newspage\/api\/getmobads\?page\=landingshare url reject
-
-# > 华住会
-# hostname = appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com
-^https?:\/\/appapi\.huazhu\.com:\d+\/client\/app\/getAppStartPage\/ url reject
-^https?:\/\/hweb-hotel\.huazhu\.com\/home\/queryRecommond url reject-dict
-^https?:\/\/hweb-hotel\.huazhu\.com\/{1,2}home\/(?>queryNewNotice|querySelectHotel|queryHotelBrand|queryMall|huazhuWorld) url reject-200
-^https?:\/\/hweb-manager\.huazhu\.com\/notice\/getAppPopupNotifyAlert url reject-dict
-^https?:\/\/hweb-manager\.huazhu\.com\/bundle\/upgrade\/check url reject-dict
-^https?:\/\/hweb-manager\.huazhu\.com\/hotels\/ad\/ url reject-dict
-
-# > 酷安
-# hostname = api.coolapk.com
-^https?:\/\/api\.coolapk\.com\/v6\/feed\/(detail|replyList)\? url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js
-^https?:\/\/api\.coolapk\.com\/v6\/main\/(dataList|indexV8|init) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js
-^https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\? url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js
-
-# > 钉钉
-# hostname = gw.alicdn.com, img.alicdn.com
-^https?:\/\/(gw|img)\.alicdn\.com\/imgextra\/.+\/[\w!]+\d+-\d+-.+-\b([8-9]\d{2,}|[1-9]\d{3,})\b-\b([5-9]\d{2,}|[1-9]\d{3,})\b url reject-dict
-
-# > 阿里云盘
-# hostname = api.alipan.com, member.alipan.com
-^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders url reject-dict
-^https:\/\/api\.alipan\.com\/apps\/v2\/users\/home\/(news|widgets) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js
-^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js
-^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle url reject-dict
-
-# > 中国联通
-# hostname = m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn
-^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) url reject-img
-^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm url reject-dict
-^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) url reject-img
-^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js) url reject-img
-^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3} url reject-img
-^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= url reject-img
-
-# > 美团 & 美团外卖
-# hostname = img.meituan.net, s3plus.meituan.net, flowplus.meituan.net
-^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? url reject-dict
-^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) url reject-img
-^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg url reject-img
-^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp url reject-img
-^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json url reject-dict
-^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$ url reject-dict
-^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807& url reject-dict
-
-# > 威锋
-# hostname = api.wfdata.club
-^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(infoCenterAd|yesList) url reject
-
-# > TruthSocial
-# hostname = truthsocial.com
-^https?:\/\/truthsocial\.com\/api\/v\d\/truth\/ads url reject
-
-# > 腾讯广告
-# hostname = btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com
-^https?:\/\/btrace\.qq\.com url reject-200
-^https?:\/\/api2\.helper\.qq\.com\/game\/buttons url reject-img
-^https?:\/\/\w+\.beacon\.qq\.com url reject
-^https?:\/\/mi\.gdt\.qq\.com\/gdt_mview\.fcg url reject
-^https?:\/\/lives\.l\.qq\.com\/livemsg\?sdtfrom= url reject-img
-^https?:\/\/imgcache\.qq\.com\/qqlive\/ url reject-img
-^https?:\/\/mtteve\.beacon\.qq\.com\/analytics url reject-img
-^https?:\/\/vv\.video\.qq\.com\/getvmind\? url reject-200
-^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info url reject-200
-^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/app\/activity\/ url reject-200
-^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/splash\/ url reject-200
-^https?:\/\/y\.gtimg\.cn\/music\/.*?_Ad/\d+\.png url reject-img
-^https?:\/\/splashqqlive\.gtimg\.com\/website\/\d{6} url reject-img
-^https?:\/\/qzonestyle\.gtimg\.cn\/qzone\/biz\/gdt\/mob\/sdk\/ios\/v2\/ url reject-img
-^https?:\/\/discuz\.gtimg\.cn\/cloud\/scripts\/discuz_tips\.js url reject-img
-^https?:\/\/bla\.gtimg\.com\/qqlive\/\d{6}.+?\.png url reject-img
-^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qiantu\/upload\/ url reject-img
-^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4} url reject-img
-^https?://bk\.bingo\.qq\.com/bk/crx/data/videoAd.*$ url reject-dict
-
-# > 快手联盟,优量汇,穿山甲「广告联盟」
-# hostname = api-access.pangolin-sdk-toutiao.com, mi.gdt.qq.com, open.e.kuaishou.com
-^https:\/\/(api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ$|mi\.gdt\.qq\.com\/gdt_mview\.fcg\?) url script-response-body https://raw.githubusercontent.com/app2smile/rules/master/js/adsense.js
-
-# > 高德地图（Repcz 补充）
-# hostname = m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","adStatementConfig"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","adCustomerRetainArchitecture"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","adImEntryConfig"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","adVenueConfig"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","adPerfSwitch"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","EndNaviC3AdCard"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","infoCpcReport"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","hotsaleConfig"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","marketing_resource_config"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","coupon_risk_asac"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","commonCouponSceneLog"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","sug_coupon_opt"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","giftEntryConfig"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","splashscreen"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","SplashScreenControl"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","splashview_config"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","feedback_banner"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","TrainOrderBanner"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","nearby_business_popup"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","shortcut_popup_frequency"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","tel_retention_popup"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","hotel_activity"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","taxi_activity"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","hotel_privilege"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","sportsActivityConfig"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","activity_qingke_contry_control"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","920bestwishes"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","custom_consultdata","widget_guide"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","free_ride"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","homepage_resource_config"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","home_message_guide"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","hotel_tipsicon"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","sur_bar"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","nearby_map_entry_guide"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","comment_info"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","small_biz_index"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","small_biz_fun"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","setpagesearch"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data","wallet"]])'
-(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; def keep: IN("enhanceIMQuestions", "platformCustomerCommonModule", "platformCustomerComplianceInfo", "evaluateVO"); def shelf: if type == "array" then map(select(keep)) else . end; def strip_group_banner: (try fromjson catch null) as $o | if (($o | type) == "object") then (if ($o | has("group_banner")) then ($o | del(.group_banner) | tojson) else . end) else . end; on_path(["data", "sportsGroupConfig", "value"]; "string"; strip_group_banner) | on_path(["data", "sportsRouteConfig", "value"]; "string"; strip_group_banner) | .data.his_input_tip.value |= ( . as $raw | (if type == "string" then (try fromjson catch null) else null end) as $o | (if ($o | type) == "object" then ($o | del(.channel_zhitiao) | tojson) else $raw end) as $s | (try ($s | fromjson) catch empty) as $p | if ($p | type) == "object" then ($p | .his_recommend_bangdan = 0 | .nearby_hotword.search_detail = 0 | tojson) else $s end ) | on_path(["data","navi_end","value"]; "string"; . as $raw | (try ($raw | fromjson) catch null) as $inner | (if ($inner | type) == "object" and ($inner | has("operator_btns")) then ($inner | del(.operator_btns) | tojson) else $raw end)) | on_path(["data","engine_render","value"]; "string"; . as $raw | (try ($raw | fromjson) catch null) as $inner | (if ($inner | type) == "object" then ($inner | del(.can_show_advert, .advert_note_num) | tojson) else $raw end)) | .data.detail_config.value |= ( . as $raw | (try {ok: fromjson} catch {failed: true}) as $p | if ($p | has("failed")) then empty elif ($p.ok | type) == "object" then ($p.ok | del(.shelf_coupon_refresh) | .isGoodsShelfPerfV2 = 0 | .NearbySearchOptimization = 0 | .poiDetailScreenCacheConfig.secondScreenAnchorModule = "" | .poiDetailScreenCacheOtherConfig.secondScreenAnchorModule = "" | tojson) else $raw end ) | .data.amap_basemap_config.value as $v | if ($v | type) == "string" and ($v | try fromjson catch null | type) == "object" then .data.amap_basemap_config.value = ( $v | fromjson | del( .splash, .ai_splash, .ipSquare_window_video_config, .usercenter_lottery_switch, .coins_lottery, .coins_wish, .newYearLotteryTips, .mileage_coin_scene, .licheng_coin_mine_entry, .member_grabbing, .vip_checkout_welfare_dialog_config, .task_poi_card_coupon_switch, .jay_act, .pointExchangeCenter, .pointExchangeGoCommentUrl, .batchCheckIn, .batchCheckIn_new, .fireworks, .fireworkFeatureCodes, .setFireworksNightMode, .fireworks_click_change_night, ."2024greetingTofireworks", .greeting_widget_switch, .newYearSystemScreenRecordListenSwitch, .ugcActivityH5, .study_create_url, .asset_space_pilot, .ipSquare_goods_tab_desc, .vip_member_config, .recently_activity, .business_position, .carLogos, .voiceLogos, .increase_product_name_account, .invite_poi_share_pic, .block_increase_product_detail_share_button, .mainIcon, .mainBubble, .blueBar, .presetWord, .homepage_tabguide, .suit_set_popup, .pop_selection, .ipsqure_free_pop_hours, .desk_card_footprint_check_in, .desk_card_searchtool, .arLayerDialogConfig, .geochoBackConfirmDialogConfig, .followGuidePopupConfig, .growth_bubble_guide_config, .bottom_login_guide_config, .frequent_location_login_guide_config, .login_guide_show_rules, .show_landmark_exploration_card, .reachFrequency, .reachTaskFrequency, .msgbox_show_popwindow, .aiqs_pull_up_guide, .new_aiqs_pull_up_guide, .full_screen_guide_video_config, .ai_guideo_video_map, .feature_guide_switch, .geoechoGuideLottieConfig, .level_page_slide, .level_page_tips, .garage_top_button, .ThemeSquareSwiperCanJumpUrlList ) | tojson ) else . end | if (((try .data.navi_cloud.value catch null) | type) == "string") and (((try (.data.navi_cloud.value | fromjson) catch null) | type) == "object") then .data.navi_cloud.value |= ( fromjson | del(.long_trip_service_coupon, .long_trip_service_coupon_enter, .long_trip_service_coupon_links, .QQMusicVipText, .QQMusicMembershipVoice, .ETCGuide, .etc_banner, .music_config, .music_sdk_recommend_title, .music_ai_guide_fatigue, .music_ai_next_login_rate, .music_source, .DownloadQQplayerSDK, .voicePlayground, .route_search_Starbucks, .Starbucksfinish, .H5guidelottie, .route_search_guide_lottie, .via_result_bottomtext, .planHomeGuideConfig, .energy_add_plate_list, .operation_consumer_bubble, .bubble_priority, .desk_card_commute, .consumeAfterPopup_days, .Rescue_popup_service, .smart_drive_tips, .city_drive_tips, .BackCar, .customized_navigation, .TabRecommend, .newTabRecommendSwitch, .ExtremelyRecommendCount, .tab_recommend_filter, .tab_recommend_switch_third_schema, .dropby_scroll, .gas_path_bubble, .carowner, .operation_chat_add_group, .noInternetCardSwitch) | .end_auto_foot_explore = 0 | .ExtremelyRecommendCount = 0 | tojson ) else .data.navi_cloud.value |= ( if (fromjson? | type) == "object" then fromjson | .end_auto_foot_explore = 0 | .ExtremelyRecommendCount = 0 | tojson else . end ) end | .data.taxi.value |= ( (try {parsed: fromjson} catch {failed: true}) as $probe | if ($probe | has("failed")) then empty elif (($probe.parsed) | type) == "object" then ($probe.parsed | del( .denghuo_ad, .banner_picture_url, .carpool_city, .carpool_intercity, .intercity_index_page_header, .skin_show, .hq_112background, .chauffeurBannerSort, .hitch_other_tab, .hitch_other_tab_v2, .dache_toolbox_promo, .dache_toolbox_marketing, .dache_toolbox_remote, .dache_toolbox_carpool, .dache_toolbox_chauffeur, .PaymentOneClickLayerInfo, .s_reward_center_config, .taxi_personal_virtual_gold_url, .student_url, .student_icon, .student_title, .student_describe, .chauffeurTabKingToolConfig_left, .chauffeurTabBubbleText, .discount_bubble, .coupon_traction_bubble_v3, .intercity_entrance_tag, ."long-dis_preferential", .taxi_shortcut_manager, .vip_88_guide_fatigue, ."vip-h5", .taxi_commercialization, .isUseChauffeurNewMarketingSlot, .operation_module_render_new, .retainPopupDiscount, .taxi_coupon_entry_new, .thailandCouponRedirectAimap, .isChauffeurUseNewCouponCenter, .chauffeurComboCouponSwitch, .couponNewStyleV730, .is_favorable_show, .taxi_personal_virtual_gold, .taxi_personal_virtual_gold_title, .student_entry, .unionvip_white_list, .premium_customer_card_config, .chauffeurTabKingToolConfig_alternative, .chauffeurTabKingToolConfig_right, .chauffeur_fatigue_config, .hitch_101_popup_polling, .ChauffeurViaPoisConfig, .driveDiversionCardHitchTab, .pinzhi_daoliu, .CancelRetentionTec, .intercity_atmosphere_config, .carpool_waiting_config ) | .recommend_point_optimization = 0 | .recommend_point_service_overview = 0 | .end_point_optimization = 0 | .hitch_way_point_nav_default = 0 | tojson ) elif $probe.parsed == null then "null" else . end ) | if ((try (.data.poi_folder_modules.value | type) catch null) == "string") then .data.poi_folder_modules.value |= ( . as $raw | (try fromjson catch null) as $src | if ($src | type) == "object" then ($src | (if (.folder_modules | type) == "array" then .folder_modules |= shelf else . end) | (if (.newFolderModules | type) == "array" then .newFolderModules |= shelf else . end) ) as $new | if $new == $src then $raw else ($new | tojson) end else $raw end ) else . end | .data.favorites_info.value |= (if (fromjson? | type) == "object" then (fromjson | .nearby_picture_on = 0 | .nearby_picture_distance = 0 | tojson) else . end) | .data.container_isolation.value |= (if (fromjson? | type) == "object" then (fromjson | .nearby_feed_poi_card_v2_multi_img = 0 | tojson) else . end) | .data.nore_rec.value |= (if (fromjson? | type) == "object" then (fromjson | .recommend = 0 | tojson) else . end) | .data.engine_eyrie.value |= (if (fromjson? | type) == "object" then (fromjson | del(.poi_area_bubble) | tojson) else . end) | if ((try ( .data.WIA.value | type ) catch null) == "string") then .data.WIA.value |= (. as $raw | (try fromjson catch null) as $o | if ($o | type) == "object" and ($o | has("orgGuideVideoConfig")) then ($o | del(.orgGuideVideoConfig) | tojson) else $raw end) else . end'
-(?i)^https://m5\.amap\.com/ws/shield/dsp/profile/index/nodefaasv3\? url jsonjq-response-body 'del(.data.tipData, .data.wallet) | .data.cardList |= map(select(.dataKey == "MineNewFootprintCard" or .dataKey == "MineNewBEntranceCardV4")) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_1) |= map(select(.id == 7 or .id == 8 or .id == 10 or .id == 17)) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_2) |= map(select(.id == 32 or .id == 4 or .id == 9 or .id == 16 or .id == 14))'
-(?i)^https://m5\.amap\.com/ws/shield/scene/recommend\? url jsonjq-response-body 'delpaths([["$","data","shadingWords"]])'
-(?i)^https://m5\.amap\.com/ws/shield/scene/recommend\? url jsonjq-response-body '.data.toolsRecommend.data.default |= map(select(.id == 102 or .id == 103 or .id == 106 or .id == 151))'
-(?i)^https://sns\.amap\.com/ws/opc/tools/list\? url jsonjq-response-body '(if (type == "object") and ((.data | type) == "object") and ((.data.category | type) == "array") then (.data.category[] | select(type == "object") | .tools | select(type == "array") | .[] | select(type == "object")) |= del(.tips) else . end) | (if (type == "object") and ((.data | type) == "object") and ((.data.category | type) == "array") then (.data.category[] | select(type == "object") | .tools | select(type == "array")) |= map(select(if type == "object" then (((.id | type) == "string" and .id == "547") or ((.id | type) == "number" and .id == 547)) | not else true end)) else . end)'
-(?i)^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-assets\? url reject-dict
-(?i)^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-aiqs\? url reject-dict
-(?i)^https://ai\.amap\.com/v1/ai_rec/home_qs\? url reject-dict
-(?i)^https://info\.amap\.com/ws/c3frontend/af-search/search\? url jsonjq-response-body 'if (try (.data.modules.quickLink.data.list | type) catch null) == "array" then .data.modules.quickLink.data.list |= map(if type == "object" and (.badge | type) == "object" and (.badge | has("text")) then .badge.text = "" else . end) else . end'
-(?i)^https://m5-zb\.amap\.com/ws/promotion-web/resource(/home)?\? url reject-dict
-(?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? url jsonjq-response-body 'delpaths([["data","lubanData","skin"]])'
-(?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? url jsonjq-response-body 'delpaths([["data","lubanData","kingToolBoxBubble"]])'
-(?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? url jsonjq-response-body 'delpaths([["data","lubanData","popup"]])'
-(?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? url jsonjq-response-body 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; (on_path(["data","lubanData","kingToolSort","dataList"]; "array"; map(if type == "object" then (if ((try (.biz | type) catch null) == "object" and (.biz | has("kingToolIdList"))) then (.biz.kingToolIdList |= (if type == "array" then map(select(IN("dache_toolbox_GDIntercity","dache_toolbox_hitch","dache_toolbox_chauffeur","dache_toolbox_quality","dache_toolbox_charterCar"))) else . end)) else . end) else . end))) | on_path(["data","lubanData","kingToolBox","dataList"]; "array"; map(select(if type == "object" then ((try (.biz | type) catch null) == "object" and (try (.biz.id | IN("dache_toolbox_GDIntercity","dache_toolbox_hitch","dache_toolbox_chauffeur","dache_toolbox_quality","dache_toolbox_charterCar")) catch false)) else false end)))'
-(?i)^https://m5-zb\.amap\.com/ws/amap/hitch/passenger/content_info\? url jsonjq-response-body 'delpaths([["data","lubanData","banner"]])'
-(?i)^https://m5\.amap\.com/ws/info_bff/rankingCard\? url reject-dict
-(?i)^https://center\.amap\.com/ws/amc/server/conv/raise_list\? url jsonjq-response-body 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; on_path(["data","dataList"]; "array"; map(select(if type == "object" then (has("categoryId") or ((.data | type) == "object" and .data.id == "M_100007")) else false end)))'
-(?i)^https://m5\.amap\.com/ws/shield/scene/recommend\? url jsonjq-response-body '(if (try (.data.shadingWords.data.regions.content | type == "array") catch false) then .data.shadingWords.data.regions.content |= map(select(IN("quickLink","history","searchFind"))) else . end) | (if (try (.data.shadingWords.data.modules | type == "object") catch false) then .data.shadingWords.data.modules |= with_entries(select(.key == "searchFind")) else . end)'
-(?i)^https://info\.amap\.com/ws/shield/search_business/process/middleLayer/sug\? url jsonjq-response-body '.tip_list |= map(select(.tip.task_tag == "common_content_general" or .tip.task_tag == "sp"))'
-(?i)^https://info\.amap\.com/ws/shield/search/poi/detail\? url jsonjq-response-body 'delpaths([["data","modules","combineReviews","data","write_comment","btnRightTag"]])'
-(?i)^https://info\.amap\.com/ws/shield/search/poi/detail\? url jsonjq-response-body 'delpaths([["data","modules","combineReviews","data","write_comment","title"]])'
-(?i)^https://info\.amap\.com/ws/shield/search/poi/detail\? url jsonjq-response-body 'def keep_skeleton: IN( "baseInfo", "poiDetailCommonConfig", "navbarMore", "backToTop", "poiDetailBottomBar", "poiMapModule", "anchor", "reSortContentAndSimilar", "comprehensiveEditEntrance", "functionZone", "poiTipBar", "floatTelButton", "footer_tel_button", "footer_retain_button" ); def keep_ugc: IN( "attractGalleryInfo", "combineReviews", "evaluateVO", "reviews", "inviteReview", "seriousPublicExperience", "societyPublicExperience", "poiDetailRankUpCard", "travelGuideAndQa", "poiDetailAQModule", "AIStreetTips", "expertNote", "recommend_food", "shopNews", "mallNews", "shopBaseCase" ); def keep_intro: IN( "wikiInfo", "wikiInfoBelow", "poiDetailNote", "poiDetailWikiAndLOI" ); def keep_poi_data: IN( "human_traffic", "floorGuideGbf", "houseEvaluationInfo", "residentialOwnersVO", "realtorRealStep", "houseOfficeInfo", "houseOfficeService", "houseOfficeBrandIntroduction", "houseOfficeNotice", "newHouseDetailInfo", "house_apart_info", "scenic_mustplay", "hotelGraphicDetail", "homestayGraphicDetail", "hotelFacilities", "hotelMustRead", "shoppingMallEvent" ); def keep_service: IN( "enhanceIMQuestions", "enhanceCustomerServicePoiModule", "aiAgentFooterBar", "imBottomGuide", "enhanceCustomerServiceFixedBottom", "shopBasePerson", "shopServiceBffvo", "service_process", "shopCourseList", "poiDetailJobList", "jobRec", "shop_vip_card", "shopStdActivity", "privateSphereChannel", "kaShopService", "ka_not_enter", "company1688Info", "thirdparty_info", "expressEntryCard", "poi_intercept", "aiAgentEntry", "commonAiAgent", "poiCardAiAgentEntryV2" ); def keep_guide: IN( "storeDirections", "shopFindWayGuide" ); def keep_compliance: IN( "shopQualifications", "businessQualifications", "legal_document", "home_legal_document", "rec_legal_document", "business_scope", "governmentInformation", "official_account", "merchantSettlement", "shop_settlement" ); def keep_booking: IN( "scenic_ticket", "movieBookingShelf", "hotelRooms", "ktvBookingShelf", "venueBookingShelfModule", "reserveShelf", "DinnerBottomBar", "poiDetailAppointmentRegister" ); def keep_module: keep_skeleton or keep_ugc or keep_intro or keep_poi_data or keep_service or keep_guide or keep_compliance or keep_booking; def keep_ref: (type == "string") and keep_module; def at($keys): reduce $keys[] as $k (.; if type == "object" then .[$k] else null end); def filter_refs: if type == "array" then map(select((type != "string") or keep_module)) else . end; def anchor_item_kept: (type == "object") and ((.anchor | type) == "array") and any(.anchor[]; keep_ref); def panel_item_kept: if (type == "object") and ((.modulesMap | type) == "array") then any(.modulesMap[]; keep_ref) else true end; def trim_detail: if (.data | type) == "object" then (if (.data.regions | type) == "object" then .data.regions |= with_entries(.value |= filter_refs) else . end) | (if (.data.modules | type) == "object" then .data.modules |= with_entries(select(.key | keep_module)) else . end) | (if (at(["data", "meta", "half_hidden_modules"]) | type) == "array" then .data.meta.half_hidden_modules |= filter_refs else . end) | (if (at(["data", "modules", "baseInfo", "data", "user"]) | type) == "object" then .data.modules.baseInfo.data.user |= del(.userLocRgeo, .homeInfo, .companyInfo) else . end) | (if (at(["data", "modules", "anchor", "data", "items"]) | type) == "array" then .data.modules.anchor.data.items |= map(select(anchor_item_kept)) else . end) | (if (at(["data", "modules", "poiDetailCommonConfig", "data", "swipeUpPanelConfig", "swipeUpPanelTextList"]) | type) == "array" then .data.modules.poiDetailCommonConfig.data.swipeUpPanelConfig .swipeUpPanelTextList |= map(select(panel_item_kept)) else . end) else . end; trim_detail'
-(?i)^https://m5\.amap\.com/ws/smartui/near_recommend\? url jsonjq-response-body 'delpaths([["data","operation_activity"]])'
-(?i)^https://m5\.amap\.com/ws/shield/search_business/process/marketingOperationStructured\? url reject-dict
-
-# > 拼多多（Repcz 补充）
-# hostname = api.pinduoduo.com, m.pinduoduo.net
+# 作者：Repcz
 (?i)^https://api\.pinduoduo\.com/api/aristotle/unrated_order_for_unreceived_tab\? url reject-dict
 (?i)^https://api\.pinduoduo\.com/api/aristotle/query_order_list_tabs_element\? url reject-dict
-(?i)^https://api\.pinduoduo\.com/api/aquarius/hungary/global/homepage\? url reject-dict
 (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/order_express_group\? url reject-dict
 (?i)^https://api\.pinduoduo\.com/search_hotquery\? url reject-dict
 (?i)^https://api\.pinduoduo\.com/api/zaire_biz/chat/resource/get_list_data\? url reject-dict
@@ -286,63 +68,222 @@
 (?i)^https://api\.pinduoduo\.com/api/engels/wait/receive/review\? url reject-dict
 (?i)^https://api\.pinduoduo\.com/api/buffon/nasus/recommend\? url reject-dict
 (?i)^https://api\.pinduoduo\.com/api/caterham/v2/query/goods_detail_with_tags\? url reject-dict
-(?i)^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? url jsonjq-response-body 'delpaths([["result","dy_module","irregular_banner_dy"]])'
-(?i)^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? url jsonjq-response-body 'delpaths([["result","icon_set"]])'
-(?i)^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? url jsonjq-response-body 'delpaths([["result","search_bar_hot_query"]])'
-(?i)^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? url jsonjq-response-body '.result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))'
+(?i)^https://api\.pinduoduo\.com/api/alexa/homepage/hub\? url jsonjq-response-body 'delpaths([["result", "dy_module", "irregular_banner_dy"], ["result", "icon_set"], ["result", "search_bar_hot_query"]]) | .result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))'
 (?i)^https://api\.pinduoduo\.com/search\? url jsonjq-response-body 'delpaths([["expansion"]])'
-(?i)^https://api\.pinduoduo\.com/api/philo/personal/hub\? url jsonjq-response-body 'delpaths([["monthly_card_entrance"]])'
-(?i)^https://api\.pinduoduo\.com/api/philo/personal/hub\? url jsonjq-response-body 'delpaths([["personal_center_style_v2_vo"]])'
-(?i)^https://api\.pinduoduo\.com/api/philo/personal/hub\? url jsonjq-response-body 'delpaths([["icon_set","icons"]])'
-(?i)^https://api\.pinduoduo\.com/api/philo/personal/hub\? url jsonjq-response-body 'delpaths([["icon_set","top_personal_icons"]])'
-(?i)^https://api\.pinduoduo\.com/api/philo/personal/hub\? url jsonjq-response-body 'delpaths([["personal_banner"]])'
-(?i)^https://api\.pinduoduo\.com/api/oak/integration/render\? url jsonjq-response-body 'delpaths([["bottom_section_list"]])'
-(?i)^https://api\.pinduoduo\.com/api/oak/integration/render\? url jsonjq-response-body 'delpaths([["ui","bottom_section"]])'
-(?i)^https://api\.pinduoduo\.com/api/oak/integration/render\? url jsonjq-response-body 'delpaths([["ui","live_section","float_info"]])'
+(?i)^https://api\.pinduoduo\.com/api/philo/personal/hub\? url jsonjq-response-body 'delpaths([["monthly_card_entrance"], ["personal_center_style_v2_vo"], ["icon_set", "icons"], ["icon_set", "top_personal_icons"], ["personal_banner"]])'
+(?i)^https://api\.pinduoduo\.com/api/oak/integration/render\? url jsonjq-response-body 'delpaths([["bottom_section_list"], ["ui", "bottom_section"], ["ui", "live_section", "float_info"]])'
 (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/order_detail_group\? url jsonjq-response-body 'delpaths([["data","goods_list"]])'
-(?i)^https://api\.pinduoduo\.com/order/ url jsonjq-response-body 'delpaths([["marketing_banner_vo"]])'
-(?i)^https://api\.pinduoduo\.com/order/ url jsonjq-response-body 'delpaths([["shipping","banner_above_recommend"]])'
+(?i)^https://api\.pinduoduo\.com/order/ url jsonjq-response-body 'delpaths([["marketing_banner_vo"], ["shipping", "banner_above_recommend"]])'
 (?i)^https://api\.pinduoduo\.com/api/aristotle/order_list_v4\? url jsonjq-response-body '.orders |= map(.order_buttons |= map(del(.order_growth_tip)))'
 (?i)^https://m\.pinduoduo\.net/mdkd/package\?from_app_scan url script-response-body https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/PinDuoDuo/PinDuoDuo_remove_ads.js
 
-# > 淘宝（Repcz 补充）
-# hostname = acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
-(?i)^https://acs\.m\.taobao\.com/gw/mtop\.fliggy\.crm\.screen\.(allresource|predict) url reject-dict
-(?i)^https://(?:gw|heic)\.alicdn\.com/imgextra/i\d/\d*/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 url reject-dict
+# > 闲鱼
+# hostname = acs.m.goofish.com, g-acs.m.goofish.com
+# 作者：fmz200
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 url reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 url reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0 url reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0 url reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds url reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0 url reject
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads url reject-dict
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ url jsonjq-response-body 'del(.data)'
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ url jsonjq-response-body 'del(.data)'
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\/ url jsonjq-response-body '.data.bannerList = []'
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0 url jsonjq-response-body '.data.recommends = [] | .data.items = [] | .data.next = false'
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ url jsonjq-response-body '.data.cardList = []'
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit url jsonjq-response-body '.data.sections = []'
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0 url jsonjq-response-body '.data.bannerList = []'
+^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0 url jsonjq-response-body '.data.visitedCircleList = []'
+# 作者：ishowshu
+^(?:https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/|https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/|https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/|https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0|https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0|https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/|https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section) url script-response-body https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js
 
-# > 京东（Repcz 补充）
-# hostname = api.m.jd.com
-(?i)^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) url reject-dict
-(?i)^https://api\.m\.jd\.com/client\.action\?functionId=basicConfig url jsonjq-response-body 'if (getpath(["data","JDMessage","socketmonitor"]) | has("isSocketEstablishedAhead")) then (setpath(["data","JDMessage","socketmonitor","isSocketEstablishedAhead"]; 0)) else . end'
-(?i)^https://api\.m\.jd\.com/client\.action\?functionId=basicConfig url jsonjq-response-body 'if (getpath(["data","JDMessage","socketmonitor"]) | has("isSocketReport")) then (setpath(["data","JDMessage","socketmonitor","isSocketReport"]; 0)) else . end'
-(?i)^https://api\.m\.jd\.com/client\.action\?functionId=basicConfig url jsonjq-response-body 'if (getpath(["data","JDHttpToolKit","httpdns"]) | has("httpdns")) then (setpath(["data","JDHttpToolKit","httpdns","httpdns"]; 0)) else . end'
+# > 大众点评
+# hostname = 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net
+# 作者：fmz200
+^https?:\/\/103\.37\.155\.60\/fetch url reject
+^https?:\/\/catdot\.dianping\.com\/broker-service\/hijack url reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?>indexopsmodules|loadsplashconfig) url reject
+^https?:\/\/mapi\.dianping\.com\/mapi\/intelliindex url reject-dict
+^https?:\/\/mapi\.dianping\.com\/wdrpreload\/userprediction url reject
+^https?:\/\/mapi\.dianping\.com\/adshopping url reject
+^https?:\/\/p\.meituan\.com\/api\/privacy\/config url reject
+^https?:\/\/rms\.meituan\.com\/api\/v\d\/rmsmina\/c\/queryWechatAdvertisement url reject-dict
+^https?:\/\/www\.dpfile\.com\/app\/fecommonservice-lottie\/ugc-write-done\/media url reject
+^https?:\/\/www\.dpfile\.com\/picasso\/picasso-qa\/src\/AnswerList\/AnswerList-bundle url reject
+^https?:\/\/www\.dpfile\.com\/sc\/indexpromotion url reject
+^https?:\/\/catfront\.dianping\.com\/api\/metric\?v=\d&p=rn_gcbu_mrn-joy-poidetail url reject
+^https?:\/\/awp-assets\.meituan\.net\/hfe\/fep\/\w+\.json url reject
+^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf url reject
+^https?:\/\/p\d\.meituan\.net\/nrpresourcevenus\/\w+\.gif url reject-img
+^https?:\/\/p\d\.meituan\.net\/travelcube\/(?!c129a661)\w+\.gif url reject-img
+^https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/(?>ehc|titansx|ddblue|edfu)\/ url reject
+# 作者：zirawell
+^(?:https?:\/\/img\.meituan\.net\/(?>dpmobile|goodsawardpic)\/|https?:\/\/ddplus\.meituan\.net\/v\d\/mss_\w+\/picassovc) url script-response-body https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/dianping.js
 
-# > 酷安（Repcz 补充）
+# > 豆瓣
+# hostname = api.douban.com
+# 作者：fmz200
+^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ url reject-dict
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* url reject-dict
+^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\/ url reject
+^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/banner url reject
+^https?:\/\/erebor\.douban\.com\/count\/\?ad= url reject
+
+# > 高德地图
+# hostname = m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com
+# 作者：fmz200
+^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? url reject-dict
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ url reject
+^https?:\/\/optimus-ads\.amap\.com\/uploadimg\/[a-zA-Z0-9]+.gif url reject-200
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt url reject
+# 作者：Repcz
+(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'delpaths([["data", "adStatementConfig"], ["data", "adCustomerRetainArchitecture"], ["data", "adImEntryConfig"], ["data", "adVenueConfig"], ["data", "adPerfSwitch"], ["data", "EndNaviC3AdCard"], ["data", "infoCpcReport"], ["data", "hotsaleConfig"], ["data", "marketing_resource_config"], ["data", "coupon_risk_asac"], ["data", "commonCouponSceneLog"], ["data", "sug_coupon_opt"], ["data", "giftEntryConfig"], ["data", "splashscreen"], ["data", "SplashScreenControl"], ["data", "splashview_config"], ["data", "feedback_banner"], ["data", "TrainOrderBanner"], ["data", "nearby_business_popup"], ["data", "shortcut_popup_frequency"], ["data", "tel_retention_popup"], ["data", "hotel_activity"], ["data", "taxi_activity"], ["data", "hotel_privilege"], ["data", "sportsActivityConfig"], ["data", "activity_qingke_contry_control"], ["data", "920bestwishes"], ["data", "custom_consultdata", "widget_guide"], ["data", "free_ride"], ["data", "homepage_resource_config"], ["data", "home_message_guide"], ["data", "hotel_tipsicon"], ["data", "sur_bar"], ["data", "nearby_map_entry_guide"], ["data", "comment_info"], ["data", "small_biz_index"], ["data", "small_biz_fun"], ["data", "setpagesearch"], ["data", "wallet"]])'
+(?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\? url jsonjq-response-body 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; def keep: IN("enhanceIMQuestions", "platformCustomerCommonModule", "platformCustomerComplianceInfo", "evaluateVO"); def shelf: if type == "array" then map(select(keep)) else . end; def strip_group_banner: (try fromjson catch null) as $o | if (($o | type) == "object") then (if ($o | has("group_banner")) then ($o | del(.group_banner) | tojson) else . end) else . end; on_path(["data", "sportsGroupConfig", "value"]; "string"; strip_group_banner) | on_path(["data", "sportsRouteConfig", "value"]; "string"; strip_group_banner) | .data.his_input_tip.value |= ( . as $raw | (if type == "string" then (try fromjson catch null) else null end) as $o | (if ($o | type) == "object" then ($o | del(.channel_zhitiao) | tojson) else $raw end) as $s | (try ($s | fromjson) catch empty) as $p | if ($p | type) == "object" then ($p | .his_recommend_bangdan = 0 | .nearby_hotword.search_detail = 0 | tojson) else $s end ) | on_path(["data","navi_end","value"]; "string"; . as $raw | (try ($raw | fromjson) catch null) as $inner | (if ($inner | type) == "object" and ($inner | has("operator_btns")) then ($inner | del(.operator_btns) | tojson) else $raw end)) | on_path(["data","engine_render","value"]; "string"; . as $raw | (try ($raw | fromjson) catch null) as $inner | (if ($inner | type) == "object" then ($inner | del(.can_show_advert, .advert_note_num) | tojson) else $raw end)) | .data.detail_config.value |= ( . as $raw | (try {ok: fromjson} catch {failed: true}) as $p | if ($p | has("failed")) then empty elif ($p.ok | type) == "object" then ($p.ok | del(.shelf_coupon_refresh) | .isGoodsShelfPerfV2 = 0 | .NearbySearchOptimization = 0 | .poiDetailScreenCacheConfig.secondScreenAnchorModule = "" | .poiDetailScreenCacheOtherConfig.secondScreenAnchorModule = "" | tojson) else $raw end ) | .data.amap_basemap_config.value as $v | if ($v | type) == "string" and ($v | try fromjson catch null | type) == "object" then .data.amap_basemap_config.value = ( $v | fromjson | del( .splash, .ai_splash, .ipSquare_window_video_config, .usercenter_lottery_switch, .coins_lottery, .coins_wish, .newYearLotteryTips, .mileage_coin_scene, .licheng_coin_mine_entry, .member_grabbing, .vip_checkout_welfare_dialog_config, .task_poi_card_coupon_switch, .jay_act, .pointExchangeCenter, .pointExchangeGoCommentUrl, .batchCheckIn, .batchCheckIn_new, .fireworks, .fireworkFeatureCodes, .setFireworksNightMode, .fireworks_click_change_night, ."2024greetingTofireworks", .greeting_widget_switch, .newYearSystemScreenRecordListenSwitch, .ugcActivityH5, .study_create_url, .asset_space_pilot, .ipSquare_goods_tab_desc, .vip_member_config, .recently_activity, .business_position, .carLogos, .voiceLogos, .increase_product_name_account, .invite_poi_share_pic, .block_increase_product_detail_share_button, .mainIcon, .mainBubble, .blueBar, .presetWord, .homepage_tabguide, .suit_set_popup, .pop_selection, .ipsqure_free_pop_hours, .desk_card_footprint_check_in, .desk_card_searchtool, .arLayerDialogConfig, .geochoBackConfirmDialogConfig, .followGuidePopupConfig, .growth_bubble_guide_config, .bottom_login_guide_config, .frequent_location_login_guide_config, .login_guide_show_rules, .show_landmark_exploration_card, .reachFrequency, .reachTaskFrequency, .msgbox_show_popwindow, .aiqs_pull_up_guide, .new_aiqs_pull_up_guide, .full_screen_guide_video_config, .ai_guideo_video_map, .feature_guide_switch, .geoechoGuideLottieConfig, .level_page_slide, .level_page_tips, .garage_top_button, .ThemeSquareSwiperCanJumpUrlList ) | tojson ) else . end | if (((try .data.navi_cloud.value catch null) | type) == "string") and (((try (.data.navi_cloud.value | fromjson) catch null) | type) == "object") then .data.navi_cloud.value |= ( fromjson | del(.long_trip_service_coupon, .long_trip_service_coupon_enter, .long_trip_service_coupon_links, .QQMusicVipText, .QQMusicMembershipVoice, .ETCGuide, .etc_banner, .music_config, .music_sdk_recommend_title, .music_ai_guide_fatigue, .music_ai_next_login_rate, .music_source, .DownloadQQplayerSDK, .voicePlayground, .route_search_Starbucks, .Starbucksfinish, .H5guidelottie, .route_search_guide_lottie, .via_result_bottomtext, .planHomeGuideConfig, .energy_add_plate_list, .operation_consumer_bubble, .bubble_priority, .desk_card_commute, .consumeAfterPopup_days, .Rescue_popup_service, .smart_drive_tips, .city_drive_tips, .BackCar, .customized_navigation, .TabRecommend, .newTabRecommendSwitch, .ExtremelyRecommendCount, .tab_recommend_filter, .tab_recommend_switch_third_schema, .dropby_scroll, .gas_path_bubble, .carowner, .operation_chat_add_group, .noInternetCardSwitch) | .end_auto_foot_explore = 0 | .ExtremelyRecommendCount = 0 | tojson ) else .data.navi_cloud.value |= ( if (fromjson? | type) == "object" then fromjson | .end_auto_foot_explore = 0 | .ExtremelyRecommendCount = 0 | tojson else . end ) end | .data.taxi.value |= ( (try {parsed: fromjson} catch {failed: true}) as $probe | if ($probe | has("failed")) then empty elif (($probe.parsed) | type) == "object" then ($probe.parsed | del( .denghuo_ad, .banner_picture_url, .carpool_city, .carpool_intercity, .intercity_index_page_header, .skin_show, .hq_112background, .chauffeurBannerSort, .hitch_other_tab, .hitch_other_tab_v2, .dache_toolbox_promo, .dache_toolbox_marketing, .dache_toolbox_remote, .dache_toolbox_carpool, .dache_toolbox_chauffeur, .PaymentOneClickLayerInfo, .s_reward_center_config, .taxi_personal_virtual_gold_url, .student_url, .student_icon, .student_title, .student_describe, .chauffeurTabKingToolConfig_left, .chauffeurTabBubbleText, .discount_bubble, .coupon_traction_bubble_v3, .intercity_entrance_tag, ."long-dis_preferential", .taxi_shortcut_manager, .vip_88_guide_fatigue, ."vip-h5", .taxi_commercialization, .isUseChauffeurNewMarketingSlot, .operation_module_render_new, .retainPopupDiscount, .taxi_coupon_entry_new, .thailandCouponRedirectAimap, .isChauffeurUseNewCouponCenter, .chauffeurComboCouponSwitch, .couponNewStyleV730, .is_favorable_show, .taxi_personal_virtual_gold, .taxi_personal_virtual_gold_title, .student_entry, .unionvip_white_list, .premium_customer_card_config, .chauffeurTabKingToolConfig_alternative, .chauffeurTabKingToolConfig_right, .chauffeur_fatigue_config, .hitch_101_popup_polling, .ChauffeurViaPoisConfig, .driveDiversionCardHitchTab, .pinzhi_daoliu, .CancelRetentionTec, .intercity_atmosphere_config, .carpool_waiting_config ) | .recommend_point_optimization = 0 | .recommend_point_service_overview = 0 | .end_point_optimization = 0 | .hitch_way_point_nav_default = 0 | tojson ) elif $probe.parsed == null then "null" else . end ) | if ((try (.data.poi_folder_modules.value | type) catch null) == "string") then .data.poi_folder_modules.value |= ( . as $raw | (try fromjson catch null) as $src | if ($src | type) == "object" then ($src | (if (.folder_modules | type) == "array" then .folder_modules |= shelf else . end) | (if (.newFolderModules | type) == "array" then .newFolderModules |= shelf else . end) ) as $new | if $new == $src then $raw else ($new | tojson) end else $raw end ) else . end | .data.favorites_info.value |= (if (fromjson? | type) == "object" then (fromjson | .nearby_picture_on = 0 | .nearby_picture_distance = 0 | tojson) else . end) | .data.container_isolation.value |= (if (fromjson? | type) == "object" then (fromjson | .nearby_feed_poi_card_v2_multi_img = 0 | tojson) else . end) | .data.nore_rec.value |= (if (fromjson? | type) == "object" then (fromjson | .recommend = 0 | tojson) else . end) | .data.engine_eyrie.value |= (if (fromjson? | type) == "object" then (fromjson | del(.poi_area_bubble) | tojson) else . end) | if ((try ( .data.WIA.value | type ) catch null) == "string") then .data.WIA.value |= (. as $raw | (try fromjson catch null) as $o | if ($o | type) == "object" and ($o | has("orgGuideVideoConfig")) then ($o | del(.orgGuideVideoConfig) | tojson) else $raw end) else . end'
+(?i)^https://m5\.amap\.com/ws/shield/dsp/profile/index/nodefaasv3\? url jsonjq-response-body 'del(.data.tipData, .data.wallet) | .data.cardList |= map(select(.dataKey == "MineNewFootprintCard" or .dataKey == "MineNewBEntranceCardV4")) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_1) |= map(select(.id == 7 or .id == 8 or .id == 10 or .id == 17)) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_2) |= map(select(.id == 32 or .id == 4 or .id == 9 or .id == 16 or .id == 14))'
+(?i)^https://m5\.amap\.com/ws/shield/scene/recommend\? url jsonjq-response-body 'delpaths([["$", "data", "shadingWords"]]) | .data.toolsRecommend.data.default |= map(select(.id == 102 or .id == 103 or .id == 106 or .id == 151)) | (if (try (.data.shadingWords.data.regions.content | type == "array") catch false) then .data.shadingWords.data.regions.content |= map(select(IN("quickLink","history","searchFind"))) else . end) | (if (try (.data.shadingWords.data.modules | type == "object") catch false) then .data.shadingWords.data.modules |= with_entries(select(.key == "searchFind")) else . end)'
+(?i)^https://sns\.amap\.com/ws/opc/tools/list\? url jsonjq-response-body '(if (type == "object") and ((.data | type) == "object") and ((.data.category | type) == "array") then (.data.category[] | select(type == "object") | .tools | select(type == "array") | .[] | select(type == "object")) |= del(.tips) else . end) | (if (type == "object") and ((.data | type) == "object") and ((.data.category | type) == "array") then (.data.category[] | select(type == "object") | .tools | select(type == "array")) |= map(select(if type == "object" then (((.id | type) == "string" and .id == "547") or ((.id | type) == "number" and .id == 547)) | not else true end)) else . end)'
+(?i)^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-assets\? url reject-dict
+(?i)^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-aiqs\? url reject-dict
+(?i)^https://ai\.amap\.com/v1/ai_rec/home_qs\? url reject-dict
+(?i)^https://info\.amap\.com/ws/c3frontend/af-search/search\? url jsonjq-response-body 'if (try (.data.modules.quickLink.data.list | type) catch null) == "array" then .data.modules.quickLink.data.list |= map(if type == "object" and (.badge | type) == "object" and (.badge | has("text")) then .badge.text = "" else . end) else . end'
+(?i)^https://m5-zb\.amap\.com/ws/promotion-web/resource(/home)?\? url reject-dict
+(?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? url jsonjq-response-body 'delpaths([["data", "lubanData", "skin"], ["data", "lubanData", "kingToolBoxBubble"], ["data", "lubanData", "popup"]])'
+(?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\? url jsonjq-response-body 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; (on_path(["data","lubanData","kingToolSort","dataList"]; "array"; map(if type == "object" then (if ((try (.biz | type) catch null) == "object" and (.biz | has("kingToolIdList"))) then (.biz.kingToolIdList |= (if type == "array" then map(select(IN("dache_toolbox_GDIntercity","dache_toolbox_hitch","dache_toolbox_chauffeur","dache_toolbox_quality","dache_toolbox_charterCar"))) else . end)) else . end) else . end))) | on_path(["data","lubanData","kingToolBox","dataList"]; "array"; map(select(if type == "object" then ((try (.biz | type) catch null) == "object" and (try (.biz.id | IN("dache_toolbox_GDIntercity","dache_toolbox_hitch","dache_toolbox_chauffeur","dache_toolbox_quality","dache_toolbox_charterCar")) catch false)) else false end)))'
+(?i)^https://m5-zb\.amap\.com/ws/amap/hitch/passenger/content_info\? url jsonjq-response-body 'delpaths([["data","lubanData","banner"]])'
+(?i)^https://m5\.amap\.com/ws/info_bff/rankingCard\? url reject-dict
+(?i)^https://center\.amap\.com/ws/amc/server/conv/raise_list\? url jsonjq-response-body 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; on_path(["data","dataList"]; "array"; map(select(if type == "object" then (has("categoryId") or ((.data | type) == "object" and .data.id == "M_100007")) else false end)))'
+(?i)^https://info\.amap\.com/ws/shield/search_business/process/middleLayer/sug\? url jsonjq-response-body '.tip_list |= map(select(.tip.task_tag == "common_content_general" or .tip.task_tag == "sp"))'
+(?i)^https://info\.amap\.com/ws/shield/search/poi/detail\? url jsonjq-response-body 'delpaths([["data", "modules", "combineReviews", "data", "write_comment", "btnRightTag"], ["data", "modules", "combineReviews", "data", "write_comment", "title"]])'
+(?i)^https://info\.amap\.com/ws/shield/search/poi/detail\? url jsonjq-response-body 'def keep_skeleton: IN( "baseInfo", "poiDetailCommonConfig", "navbarMore", "backToTop", "poiDetailBottomBar", "poiMapModule", "anchor", "reSortContentAndSimilar", "comprehensiveEditEntrance", "functionZone", "poiTipBar", "floatTelButton", "footer_tel_button", "footer_retain_button" ); def keep_ugc: IN( "attractGalleryInfo", "combineReviews", "evaluateVO", "reviews", "inviteReview", "seriousPublicExperience", "societyPublicExperience", "poiDetailRankUpCard", "travelGuideAndQa", "poiDetailAQModule", "AIStreetTips", "expertNote", "recommend_food", "shopNews", "mallNews", "shopBaseCase" ); def keep_intro: IN( "wikiInfo", "wikiInfoBelow", "poiDetailNote", "poiDetailWikiAndLOI" ); def keep_poi_data: IN( "human_traffic", "floorGuideGbf", "houseEvaluationInfo", "residentialOwnersVO", "realtorRealStep", "houseOfficeInfo", "houseOfficeService", "houseOfficeBrandIntroduction", "houseOfficeNotice", "newHouseDetailInfo", "house_apart_info", "scenic_mustplay", "hotelGraphicDetail", "homestayGraphicDetail", "hotelFacilities", "hotelMustRead", "shoppingMallEvent" ); def keep_service: IN( "enhanceIMQuestions", "enhanceCustomerServicePoiModule", "aiAgentFooterBar", "imBottomGuide", "enhanceCustomerServiceFixedBottom", "shopBasePerson", "shopServiceBffvo", "service_process", "shopCourseList", "poiDetailJobList", "jobRec", "shop_vip_card", "shopStdActivity", "privateSphereChannel", "kaShopService", "ka_not_enter", "company1688Info", "thirdparty_info", "expressEntryCard", "poi_intercept", "aiAgentEntry", "commonAiAgent", "poiCardAiAgentEntryV2" ); def keep_guide: IN( "storeDirections", "shopFindWayGuide" ); def keep_compliance: IN( "shopQualifications", "businessQualifications", "legal_document", "home_legal_document", "rec_legal_document", "business_scope", "governmentInformation", "official_account", "merchantSettlement", "shop_settlement" ); def keep_booking: IN( "scenic_ticket", "movieBookingShelf", "hotelRooms", "ktvBookingShelf", "venueBookingShelfModule", "reserveShelf", "DinnerBottomBar", "poiDetailAppointmentRegister" ); def keep_module: keep_skeleton or keep_ugc or keep_intro or keep_poi_data or keep_service or keep_guide or keep_compliance or keep_booking; def keep_ref: (type == "string") and keep_module; def at($keys): reduce $keys[] as $k (.; if type == "object" then .[$k] else null end); def filter_refs: if type == "array" then map(select((type != "string") or keep_module)) else . end; def anchor_item_kept: (type == "object") and ((.anchor | type) == "array") and any(.anchor[]; keep_ref); def panel_item_kept: if (type == "object") and ((.modulesMap | type) == "array") then any(.modulesMap[]; keep_ref) else true end; def trim_detail: if (.data | type) == "object" then (if (.data.regions | type) == "object" then .data.regions |= with_entries(.value |= filter_refs) else . end) | (if (.data.modules | type) == "object" then .data.modules |= with_entries(select(.key | keep_module)) else . end) | (if (at(["data", "meta", "half_hidden_modules"]) | type) == "array" then .data.meta.half_hidden_modules |= filter_refs else . end) | (if (at(["data", "modules", "baseInfo", "data", "user"]) | type) == "object" then .data.modules.baseInfo.data.user |= del(.userLocRgeo, .homeInfo, .companyInfo) else . end) | (if (at(["data", "modules", "anchor", "data", "items"]) | type) == "array" then .data.modules.anchor.data.items |= map(select(anchor_item_kept)) else . end) | (if (at(["data", "modules", "poiDetailCommonConfig", "data", "swipeUpPanelConfig", "swipeUpPanelTextList"]) | type) == "array" then .data.modules.poiDetailCommonConfig.data.swipeUpPanelConfig .swipeUpPanelTextList |= map(select(panel_item_kept)) else . end) else . end; trim_detail'
+(?i)^https://m5\.amap\.com/ws/smartui/near_recommend\? url jsonjq-response-body 'delpaths([["data","operation_activity"]])'
+(?i)^https://m5\.amap\.com/ws/shield/search_business/process/marketingOperationStructured\? url reject-dict
+
+# > 彩云天气
+# hostname = wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn
+# 作者：fmz200
+^https?:\/\/wrapper\.cyapi\.cn\/v1\/activity\? url echo-response application/json echo-response https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json
+^https?:\/\/api\.caiyunapp\.com\/v1\/activity url reject-dict
+^https:\/\/starplucker\.cyapi\.cn\/v3\/config\/cypage\/(home|home_activity)\/conditions\/local url reject-dict
+
+# > 航旅纵横
+# hostname = home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, 114.115.217.129
+# 作者：fmz200
+^https:\/\/oss\.umetrip\.com\/fs\/advert\/polite url reject
+^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native url reject
+# 作者：Repcz
+^https?://(114\.115\.217\.129|home\.umetrip\.com)/gateway/api/umetrip/native$ url script-response-header https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/Umetrip/Umetrip_remove_ads.js
+
+# > 携程
+# hostname = m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com
+# 作者：fmz200
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/[0-9]{5}\/json\/getTimeZoneServerIpList\?__gw_os=IOS url reject-200
+^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif url reject
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds url reject-200
+^https?:\/\/mbd\.baidu\.com\/newspage\/api\/getmobads\?page\=landingshare url reject
+
+# > 华住会
+# hostname = appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com
+# 作者：fmz200
+^https?:\/\/appapi\.huazhu\.com:\d+\/client\/app\/getAppStartPage\/ url reject
+^https?:\/\/hweb-hotel\.huazhu\.com\/home\/queryRecommond url reject-dict
+^https?:\/\/hweb-hotel\.huazhu\.com\/{1,2}home\/(?>queryNewNotice|querySelectHotel|queryHotelBrand|queryMall|huazhuWorld) url reject-200
+^https?:\/\/hweb-manager\.huazhu\.com\/notice\/getAppPopupNotifyAlert url reject-dict
+^https?:\/\/hweb-manager\.huazhu\.com\/bundle\/upgrade\/check url reject-dict
+^https?:\/\/hweb-manager\.huazhu\.com\/hotels\/ad\/ url reject-dict
+
+# > 酷安
 # hostname = api.coolapk.com
+# 作者：fmz200
+^(?:https?:\/\/api\.coolapk\.com\/v6\/feed\/(detail|replyList)\?|https?:\/\/api\.coolapk\.com\/v6\/main\/(dataList|indexV8|init)|https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\?) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js
+# 作者：Repcz
 (?i)^https://api\.coolapk\.com/v6/search\?.*type=hotSearch url reject-dict
 
-# > 航旅纵横（Repcz 补充）
-# hostname = 114.115.217.129, home.umetrip.com
-(?i)^http?://(114\.115\.217\.129)|(home\.umetrip\.com)/gateway/api/umetrip/native$ url script-response-header https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/Umetrip/Umetrip_remove_ads.js
+# > 钉钉
+# hostname = gw.alicdn.com, img.alicdn.com
+# 作者：fmz200
+^https?:\/\/(gw|img)\.alicdn\.com\/imgextra\/.+\/[\w!]+\d+-\d+-.+-\b([8-9]\d{2,}|[1-9]\d{3,})\b-\b([5-9]\d{2,}|[1-9]\d{3,})\b url reject-dict
 
-# > 12306（Repcz 补充）
-# hostname = ad.12306.cn, mobile.12306.cn
-(?i)^https://mobile\.12306\.cn/otsmobile/app/mgs/mgw\.htm$ url script-request-header https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/12306/12306_remove_ads.js
+# > 阿里云盘
+# hostname = api.alipan.com, member.alipan.com
+# 作者：fmz200
+^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders url reject-dict
+^(?:https:\/\/api\.alipan\.com\/apps\/v2\/users\/home\/(news|widgets)|https:\/\/member\.alipan\.com\/v1\/users\/onboard_list) url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/adrive/adrive.js
+^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle url reject-dict
 
-# > 广告平台（Repcz 补充）
+# > 中国联通
+# hostname = m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn
+# 作者：fmz200
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) url reject-img
+^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm url reject-dict
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) url reject-img
+^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js) url reject-img
+^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3} url reject-img
+^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= url reject-img
+
+# > 美团 & 美团外卖
+# hostname = img.meituan.net, s3plus.meituan.net, flowplus.meituan.net
+# 作者：fmz200
+^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? url reject-dict
+^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) url reject-img
+^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg url reject-img
+^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp url reject-img
+^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$ url reject-dict
+^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807& url reject-dict
+
+# > 威锋
+# hostname = api.wfdata.club
+# 作者：fmz200
+^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(infoCenterAd|yesList) url reject
+
+# > TruthSocial
+# hostname = truthsocial.com
+# 作者：fmz200
+^https?:\/\/truthsocial\.com\/api\/v\d\/truth\/ads url reject
+
+# > 腾讯广告
+# hostname = btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com
+# 作者：fmz200
+^https?:\/\/btrace\.qq\.com url reject-200
+^https?:\/\/api2\.helper\.qq\.com\/game\/buttons url reject-img
+^https?:\/\/\w+\.beacon\.qq\.com url reject
+^https?:\/\/lives\.l\.qq\.com\/livemsg\?sdtfrom= url reject-img
+^https?:\/\/imgcache\.qq\.com\/qqlive\/ url reject-img
+^https?:\/\/vv\.video\.qq\.com\/getvmind\? url reject-200
+^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info url reject-200
+^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/app\/activity\/ url reject-200
+^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/splash\/ url reject-200
+^https?:\/\/y\.gtimg\.cn\/music\/.*?_Ad/\d+\.png url reject-img
+^https?:\/\/splashqqlive\.gtimg\.com\/website\/\d{6} url reject-img
+^https?:\/\/qzonestyle\.gtimg\.cn\/qzone\/biz\/gdt\/mob\/sdk\/ios\/v2\/ url reject-img
+^https?:\/\/discuz\.gtimg\.cn\/cloud\/scripts\/discuz_tips\.js url reject-img
+^https?:\/\/bla\.gtimg\.com\/qqlive\/\d{6}.+?\.png url reject-img
+^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qiantu\/upload\/ url reject-img
+^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4} url reject-img
+^https?://bk\.bingo\.qq\.com/bk/crx/data/videoAd.*$ url reject-dict
+
+# > 快手联盟,优量汇,穿山甲「广告联盟」
+# hostname = api-access.pangolin-sdk-toutiao.com, mi.gdt.qq.com, open.e.kuaishou.com
+# 作者：app2smile
+^https:\/\/(api-access\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ$|mi\.gdt\.qq\.com\/gdt_mview\.fcg) url script-response-body https://raw.githubusercontent.com/app2smile/rules/master/js/adsense.js
+
+# > 广告平台
 # hostname = video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com
+# 作者：Repcz
 (?i)^https://video-dsp\.pddpic\.com/market-dsp-video/ url reject
 (?i)^https://t-dsp\.pinduoduo\.com/dspcb/i/mrk_ url reject
 (?i)^https://images\.pinduoduo\.com/mrk/ url reject
 (?i)^https://images\.pinduoduo\.com/marketing_api/ url reject
 
-# > 微信公众号（Repcz 补充）
+# > 微信公众号
 # hostname = mp.weixin.qq.com
+# 作者：Repcz
 (?i)^https://mp\.weixin\.qq\.com/mp/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\? url reject-dict
 (?i)^https://mp\.weixin\.qq\.com/mp/relatedsearchword url reject-dict
 
-# > 微信小程序（Repcz 补充）
+# > 微信小程序
 # hostname = 3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad.maoyan.com, ad.xiaotucc.com, ads.ishansong.com, alittle-tea.oss-cn-shanghai.aliyuncs.com, api-fouth-mem.huazhu.com, api-marketing.zhinengxiyifang.cn, api.hellobike.com, api.hengdianfilm.com, api.hongyibo.com.cn, api.kuaidihelp.com, api.maoyan.com, api.mcd.cn, api.pinduoduo.com, api.prod.dj.mstand.cn, api.songguo7.com, api.yonghuivip.com, apiproxy.zuche.com, apis.alenable.com, app.95504.net, app.homeinns.com, applets.jtexpress.com.cn, appuser-static.huolala.cn, as.xiaojukeji.com, capis*.didapinche.com, cappapi.alittle-tea.com, cbd-gateway-service-applets.hualala.com, ccmsupport-sz.tenpay.com, coco-com.e.verystar.net, customer-app.sto.cn, daijia.kuaidadi.com, dock.tenchii.com, dsp.fcbox.com, file.dian.so, flow.dmall.com, fscdn.zto.com, gw-passenger-wap.01zhuanche.com, hdgateway.zto.com, htwkop.xiaojukeji.com, images.qmai.cn, lawsonapi.yorentown.com, m.ctrip.com, mapi.xiaotucc.com, member.lxjchina.com.cn, miniapp.sexytea2013.com, minicap.caocaokeji.cn, minifm.maxxipoint.com, minipro.95504.net, miniprogram.ishansong.com, mkt-gateway.tuhu.cn, mobile-api.imlaidian.com, mxsa.mxbc.net, newton.gumingnc.com, passenger.t3go.cn, passengerapi.saicmobility.com, plt.yorentown.com, qapi.huolala.cn, r2.gzyct.com, res.hongyibo.com.cn, res.pizzahut.com.cn, s.jiediankeji.com, saas-ad.cloudpnr.com, sauron-report.yonghuivip.com, smarket.dian.so, sto-customer-app.oss-cn-shanghai.aliyuncs.com, supplier-api.imdada.cn, suyun-guest.daojia.com, tbgapplet.carlsberg.asia, tm-api.pin-dao.cn, ucmp.sf-express.com, ump.ems.com.cn, vod-movie.maoyan.com, webapi.qmai.cn, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, www.deppon.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, mcsp.cloudpnr.com, api.szbgcx.cn, rms.meituan.com, chong.qq.com, wx.online-cmcc.cn, wx.10086.cn, ne.gdsz.sinopec.com, mobile.12306.cn
+# 作者：Repcz
 (?i)^https://webapi\.qmai\.cn/web/catering/advertising/ url reject-dict
 (?i)^https://webapi\.qmai\.cn/web/cmk-center/marketing/canvas/advert-reach url reject
 (?i)^https://images\.qmai\.cn/s214925/2023 url reject-dict
@@ -448,9 +389,7 @@
 (?i)^https://as\.xiaojukeji\.com/ep/as/conf\?ns=daijia-front&name= url reject-dict
 (?i)^https://daijia\.kuaidadi\.com/gateway\?api=prado\.cms\.delivery\.batch&apiVe url reject-dict
 (?i)^https://mcsp\.cloudpnr\.com/api/miniapp/popular/T_MINIAPP$ url jsonjq-response-body 'delpaths([["data"]])'
-(?i)^https://saas-ad\.cloudpnr\.com/huifuad-base-api/api/tactics/ad$ url jsonjq-response-body 'delpaths([["data",0]])'
-(?i)^https://saas-ad\.cloudpnr\.com/huifuad-base-api/api/tactics/ad$ url jsonjq-response-body 'delpaths([["data",1]])'
-(?i)^https://saas-ad\.cloudpnr\.com/huifuad-base-api/api/tactics/ad$ url jsonjq-response-body 'delpaths([["data",2]])'
+(?i)^https://saas-ad\.cloudpnr\.com/huifuad-base-api/api/tactics/ad$ url jsonjq-response-body 'delpaths([["data", 0], ["data", 1], ["data", 2]])'
 (?i)^https://api\.szbgcx\.cn/account/adv/ url reject
 (?i)^https://mobile\.12306\.cn/wxxcx/openplatform-inner/miniprogram/wifiapps/appFrontEnd/v2/lounge/open-smooth-common/qrCode/getAdvInfo$ url reject-dict
 (?i)^https://mobile\.12306\.cn/wxxcx/openplatform-inner/miniprogram/wifiapps/tourism/tourismBase/api/scenic/getThemeProduct? url reject-dict
@@ -458,10 +397,7 @@
 (?i)^https://rms\.meituan\.com/api/v1/rmsmina/c/queryShopPortalInfo\? url jsonjq-response-body 'delpaths([["data","popUpWindows"]])'
 (?i)^https://chong\.qq\.com/tws/wxmobile/GetProduct4App\? url jsonjq-response-body 'del(.respInfo.reserveProductList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
 (?i)^https://chong\.qq\.com/tws/wxmobile4app/GetSecondProduct\? url jsonjq-response-body 'del(.respInfo.productList) | .respInfo.shortcut |= map(select(.name != "充流量" and .name != "领话费券"))'
-(?i)^https://chong\.qq\.com/tws/usernumberinfo/GetUserInfo\? url jsonjq-response-body 'delpaths([["data","request","number","markSeat","servicehallOperList"]])'
-(?i)^https://chong\.qq\.com/tws/usernumberinfo/GetUserInfo\? url jsonjq-response-body 'delpaths([["data","request","number","servicehallOperList"]])'
-(?i)^https://chong\.qq\.com/tws/usernumberinfo/GetUserInfo\? url jsonjq-response-body 'delpaths([["data","request","number","markSeat","servicehallFuncList"]])'
-(?i)^https://chong\.qq\.com/tws/usernumberinfo/GetUserInfo\? url jsonjq-response-body 'delpaths([["data","request","number","servicehallFuncList"]])'
+(?i)^https://chong\.qq\.com/tws/usernumberinfo/GetUserInfo\? url jsonjq-response-body 'delpaths([["data", "request", "number", "markSeat", "servicehallOperList"], ["data", "request", "number", "servicehallOperList"], ["data", "request", "number", "markSeat", "servicehallFuncList"], ["data", "request", "number", "servicehallFuncList"]])'
 (?i)^https://wx\.online-cmcc\.cn/contactpoint/customer/api/list\? url reject-dict
 (?i)^https://wx\.10086\.cn/qwhdhub/activity/info url reject-dict
 (?i)^https://webapi\.qmai\.cn/web/catering/design/homePage-Config url script-response-body https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Script/kff/kff.js
@@ -479,20 +415,19 @@
 
 # > Spotify
 # hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
+# 作者：Reukix
 ^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon url reject
 ^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ url reject
 ^https:\/\/.*37i9dQZF1EYkqdzj48dyYq url reject
 ^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service url reject-200
 ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-home.js
 ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-search.js
-^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-lyrics.js
-^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-lyrics.js
-^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-lyrics.js
-^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-lyrics.js
+^(?:https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$|https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$|https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$|https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$) url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-lyrics.js
 ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ url script-response-body https://raw.githubusercontent.com/Reukix/ukix/main/js/Spotify-proto.js
 
 # > Google
 # hostname = www.google.cn
+# 作者：Lyn（本地）
 ^https?:\/\/(www\.)?(g|google)\.cn url 302 https://www.google.com
 
-hostname = ad.12306.cn, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.m.jd.com, dns.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, acs.m.goofish.com, g-acs.m.goofish.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, catdot.dianping.com, catfront.dianping.com, mapi.dianping.com, api.douban.com, erebor.douban.com, frodo.douban.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, m5.amap.com, wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, api.coolapk.com, gw.alicdn.com, img.alicdn.com, api.alipan.com, member.alipan.com, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, flowplus.meituan.net, 59.82.113.10, wmapi.meituan.com, api.wfdata.club, truthsocial.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, api-access.pangolin-sdk-toutiao.com, open.e.kuaishou.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com, m.pinduoduo.net, heic.alicdn.com, 114.115.217.129, mobile.12306.cn, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, mp.weixin.qq.com, 3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad.maoyan.com, ad.xiaotucc.com, ads.ishansong.com, alittle-tea.oss-cn-shanghai.aliyuncs.com, api-fouth-mem.huazhu.com, api-marketing.zhinengxiyifang.cn, api.hellobike.com, api.hengdianfilm.com, api.hongyibo.com.cn, api.kuaidihelp.com, api.maoyan.com, api.mcd.cn, api.prod.dj.mstand.cn, api.songguo7.com, api.yonghuivip.com, apiproxy.zuche.com, apis.alenable.com, app.95504.net, app.homeinns.com, applets.jtexpress.com.cn, appuser-static.huolala.cn, as.xiaojukeji.com, capis*.didapinche.com, cappapi.alittle-tea.com, cbd-gateway-service-applets.hualala.com, ccmsupport-sz.tenpay.com, coco-com.e.verystar.net, customer-app.sto.cn, daijia.kuaidadi.com, dock.tenchii.com, dsp.fcbox.com, file.dian.so, flow.dmall.com, fscdn.zto.com, gw-passenger-wap.01zhuanche.com, hdgateway.zto.com, htwkop.xiaojukeji.com, images.qmai.cn, lawsonapi.yorentown.com, mapi.xiaotucc.com, member.lxjchina.com.cn, miniapp.sexytea2013.com, minicap.caocaokeji.cn, minifm.maxxipoint.com, minipro.95504.net, miniprogram.ishansong.com, mkt-gateway.tuhu.cn, mobile-api.imlaidian.com, mxsa.mxbc.net, newton.gumingnc.com, passenger.t3go.cn, passengerapi.saicmobility.com, plt.yorentown.com, qapi.huolala.cn, r2.gzyct.com, res.hongyibo.com.cn, res.pizzahut.com.cn, s.jiediankeji.com, saas-ad.cloudpnr.com, sauron-report.yonghuivip.com, smarket.dian.so, sto-customer-app.oss-cn-shanghai.aliyuncs.com, supplier-api.imdada.cn, suyun-guest.daojia.com, tbgapplet.carlsberg.asia, tm-api.pin-dao.cn, ucmp.sf-express.com, ump.ems.com.cn, vod-movie.maoyan.com, webapi.qmai.cn, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, www.deppon.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, mcsp.cloudpnr.com, api.szbgcx.cn, chong.qq.com, wx.online-cmcc.cn, wx.10086.cn, ne.gdsz.sinopec.com, spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com, www.google.cn
+hostname = ad.12306.cn, mobile.12306.cn, acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, heic.alicdn.com, api.m.jd.com, dns.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, acs.m.goofish.com, g-acs.m.goofish.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.douban.com, erebor.douban.com, frodo.douban.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com, center.amap.com, sns.amap.com, info.amap.com, wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, 114.115.217.129, m.ctrip.com, ma-adx.ctrip.com, mbd.baidu.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, api.coolapk.com, gw.alicdn.com, img.alicdn.com, api.alipan.com, member.alipan.com, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, flowplus.meituan.net, 59.82.113.10, wmapi.meituan.com, api.wfdata.club, truthsocial.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, api-access.pangolin-sdk-toutiao.com, open.e.kuaishou.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, mp.weixin.qq.com, 3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad.maoyan.com, ad.xiaotucc.com, ads.ishansong.com, alittle-tea.oss-cn-shanghai.aliyuncs.com, api-fouth-mem.huazhu.com, api-marketing.zhinengxiyifang.cn, api.hellobike.com, api.hengdianfilm.com, api.hongyibo.com.cn, api.kuaidihelp.com, api.maoyan.com, api.mcd.cn, api.prod.dj.mstand.cn, api.songguo7.com, api.yonghuivip.com, apiproxy.zuche.com, apis.alenable.com, app.95504.net, app.homeinns.com, applets.jtexpress.com.cn, appuser-static.huolala.cn, as.xiaojukeji.com, capis*.didapinche.com, cappapi.alittle-tea.com, cbd-gateway-service-applets.hualala.com, ccmsupport-sz.tenpay.com, coco-com.e.verystar.net, customer-app.sto.cn, daijia.kuaidadi.com, dock.tenchii.com, dsp.fcbox.com, file.dian.so, flow.dmall.com, fscdn.zto.com, gw-passenger-wap.01zhuanche.com, hdgateway.zto.com, htwkop.xiaojukeji.com, images.qmai.cn, lawsonapi.yorentown.com, mapi.xiaotucc.com, member.lxjchina.com.cn, miniapp.sexytea2013.com, minicap.caocaokeji.cn, minifm.maxxipoint.com, minipro.95504.net, miniprogram.ishansong.com, mkt-gateway.tuhu.cn, mobile-api.imlaidian.com, mxsa.mxbc.net, newton.gumingnc.com, passenger.t3go.cn, passengerapi.saicmobility.com, plt.yorentown.com, qapi.huolala.cn, r2.gzyct.com, res.hongyibo.com.cn, res.pizzahut.com.cn, s.jiediankeji.com, saas-ad.cloudpnr.com, sauron-report.yonghuivip.com, smarket.dian.so, sto-customer-app.oss-cn-shanghai.aliyuncs.com, supplier-api.imdada.cn, suyun-guest.daojia.com, tbgapplet.carlsberg.asia, tm-api.pin-dao.cn, ucmp.sf-express.com, ump.ems.com.cn, vod-movie.maoyan.com, webapi.qmai.cn, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, www.deppon.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, mcsp.cloudpnr.com, api.szbgcx.cn, chong.qq.com, wx.online-cmcc.cn, wx.10086.cn, ne.gdsz.sinopec.com, spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com, www.google.cn

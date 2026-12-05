@@ -73,17 +73,17 @@
       }
     },
     "rewrite-banks.snippet": {
-      "fingerprint": "f0d8d11683c1ea352e6a9ec1c0c6e5b42efe0d2b4fe4c581e6a9042cf2aa0e84",
-      "output_sha256": "8605770f36cc9a9102c16581baf2631b59525c87a43f5800ca51da6905c67f4b",
+      "fingerprint": "49fec2896415133f66d80b28ba37411b428aa348ccc024ffb5dc0a19ee56a65f",
+      "output_sha256": "611ae61a39162f880a1dc447ce65ae5c88ec67d819f052ca2bdd25ea8d768971",
       "sources": {
-        "builder|scripts/update_rewrite.py": "sha256:00cfad656172dd26ad44fd0a1e794a1a84b9fea86a892f9f695fa860e08c8201",
+        "builder|scripts/update_rewrite.py": "sha256:42d8a4235cf9cbde405b8e268b7dce160b94821c5ef3db90dafacfe14bdde59b",
         "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9",
         "fmz200|https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet": "etag:\"8d1f6c7cb1686f98eadbd09425df3aca14c8704ff6585f4aef25baad76f05e3e\""
       }
     },
     "rewrite.snippet": {
-      "fingerprint": "f704456b9ea56a44d237dfd2d9ad204650b831c469c96c22671203812b5153cf",
-      "output_sha256": "bf72fdfe70a9bc6d7f57d14cc803c66df1abe83afdc28bef3438a5aadb64231d",
+      "fingerprint": "b8ce2e8f041edc09bacbe4764120451777820d6f7bc41babd3788a8306fa7036",
+      "output_sha256": "c9efb845408b29afc9f28f97c33fdbec83d12a456d721c751fa9d419bb66fcc9",
       "sources": {
         "Kelee-12306_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/12306_remove_ads.snippet": "etag:\"dddec2a5ccb0b74949aac79d27ff7376f94a3c55d7c189a604e90400fbbf15dd\"",
         "Kelee-Amap_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/Amap_remove_ads.snippet": "etag:\"4bc8f38ef0a4008c7874bfdb859f6a470d83576436125fa3d5cf6ac60650705a\"",
@@ -96,7 +96,7 @@
         "Kelee-Weixin_Official_Accounts_remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/Weixin_Official_Accounts_remove_ads.snippet": "etag:\"0f31174f37ffa4f369600f36525ed16e929ec8cd225c466ccdbf5e23dba92086\"",
         "Kelee-WexinMiniPrograms_Remove_ads.snippet|https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rewrite/Kelee/WexinMiniPrograms_Remove_ads.snippet": "etag:\"8ac990fadcc2b0b4428db4d175d914a9a71214ea6e104505c14112a07d986308\"",
         "Spotify|https://raw.githubusercontent.com/Reukix/ukix/main/Script/Spotify.sgmodule": "etag:\"d02c3e89c42159ff7862c1b399c7fbd43c1eed0b62c67c38cb2c2de6a9d03ffc\"",
-        "builder|scripts/update_rewrite.py": "sha256:00cfad656172dd26ad44fd0a1e794a1a84b9fea86a892f9f695fa860e08c8201",
+        "builder|scripts/update_rewrite.py": "sha256:42d8a4235cf9cbde405b8e268b7dce160b94821c5ef3db90dafacfe14bdde59b",
         "builder|scripts/upstream_state.py": "sha256:6364cdea7fe58e07ab8d0e3c45c6f1cd9b0fedae9aab94ecfbda1866b59147f9",
         "fmz200|https://raw.githubusercontent.com/fmz200/wool_scripts/main/QuantumultX/rewrite/rewrite.snippet": "etag:\"8d1f6c7cb1686f98eadbd09425df3aca14c8704ff6585f4aef25baad76f05e3e\""
       }
