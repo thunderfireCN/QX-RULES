@@ -99,8 +99,13 @@ KELEE_BASE = (
     "https://raw.githubusercontent.com/Repcz/Tool/X/"
     "QuantumultX/Rewrite/Kelee/"
 )
+# Pinned to a fixed commit: the module is years old and absorbed
+# as a frozen snapshot, not a live upstream. Its hash therefore
+# never changes and never triggers a rebuild on its own; if
+# ConnersHua ever revives it, re-pin manually after review.
 CONNERSHUA_URL = (
-    "https://raw.githubusercontent.com/ConnersHua/RuleGo/master/"
+    "https://raw.githubusercontent.com/ConnersHua/RuleGo/"
+    "b45a40cac308018f2ae221d506a58f3d594d6e8a/"
     "Surge/Module/Block/Advertising.sgmodule"
 )
 SPOTIFY_URL = (
