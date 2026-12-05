@@ -478,6 +478,78 @@ DUPLICATE_DROPS = [
 ]
 
 
+# Mini-program rules for a brand that also has an app section move
+# into that app's section (same app, one section); mini-only brands
+# stay in the 微信小程序 section. Maps rule-host substring -> app
+# label. Hosts move with their rules.
+MINI_TO_APP = [
+    ("mobile\\.12306\\.cn", "12306"),
+    ("api\\.pinduoduo\\.com", "拼多多"),
+    ("huazhu\\.com", "华住会"),
+    ("homeinns\\.com", "华住会"),
+    ("bestwehotel\\.com", "华住会"),
+    ("bthhotels\\.com", "华住会"),
+    ("m\\.ctrip\\.com", "携程"),
+    ("rms\\.meituan\\.com", "美团 & 美团外卖"),
+    ("minicap\\.caocaokeji\\.cn", "曹操出行"),
+    ("gw-passenger-wap\\.01zhuanche\\.com", "首汽约车"),
+    ("ucmp\\.sf-express\\.com", "顺丰速运"),
+    ("wx\\.10086\\.cn", "中国移动"),
+    ("wx\\.online-cmcc\\.cn", "中国移动"),
+]
+
+
+def _hosts_of(section):
+    hosts = []
+    for comment in section["hosts"]:
+        if comment.startswith("# hostname = "):
+            hosts.extend(h.strip() for h in
+                         comment[len("# hostname = "):].split(",")
+                         if h.strip())
+    return hosts
+
+
+def _set_hosts(section, hosts):
+    section["hosts"] = (["# hostname = " + ", ".join(hosts)]
+                        if hosts else [])
+
+
+def redistribute_mini(sections):
+    by_label = {s["label"]: s for s in sections}
+    mini = by_label.get("微信小程序")
+    if mini is None:
+        return sections
+    mini_hosts = _hosts_of(mini)
+    moved_hosts = set()
+    for author, rules in mini["groups"]:
+        kept = []
+        for rule in rules:
+            target = None
+            for needle, label in MINI_TO_APP:
+                if needle in rule and label in by_label:
+                    target = by_label[label]
+                    break
+            if target is None:
+                kept.append(rule)
+                continue
+            for g_author, g_rules in target["groups"]:
+                if g_author == author:
+                    g_rules.append(rule)
+                    break
+            else:
+                target["groups"].append((author, [rule]))
+            host = needle.replace("\\.", ".")
+            if host in mini_hosts:
+                moved_hosts.add(host)
+                t_hosts = _hosts_of(target)
+                if host not in t_hosts:
+                    t_hosts.append(host)
+                    _set_hosts(target, t_hosts)
+        rules[:] = kept
+    _set_hosts(mini, [h for h in mini_hosts if h not in moved_hosts])
+    return sections
+
+
 def dedupe_sections(sections):
     """Drop duplicate-efficacy rules across all sections, in order.
 
@@ -886,7 +958,8 @@ def main():
         for label, host, rules in LOCAL_SECTIONS:
             add_section(label, host, rules, "Lyn（本地）")
 
-        main_sections = merge_groups(dedupe_sections(main_sections))
+        main_sections = merge_groups(
+            dedupe_sections(redistribute_mini(main_sections)))
         collector = HostCollector(exclude=BANK_HOST_MARKERS)
         main_body, main_total = build_file(
             main_header, main_sections, collector,
