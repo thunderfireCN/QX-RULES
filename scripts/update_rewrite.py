@@ -126,7 +126,38 @@ KEEP_SECTIONS = [
 ]
 
 # Bank / brokerage sections: separate opt-in file, NOT in the main one.
-BANK_SECTIONS = ["光大银行", "招商银行"]
+# Label -> fmz200 section names. Covers every bank / brokerage /
+# payment app in Lyn's full app screenshot (2026-11-29), including
+# ones with no upstream rules yet （支付宝 / AlipayHK / IBKR /
+# Reward+ / 云闪付 currently have none): if upstream later adds a
+# section under any of these names, it is picked up automatically
+# into rewrite-banks.snippet (Lyn 2026-12-05).
+BANK_SECTIONS = {
+    "光大银行": ["光大银行", "光大银行 阳光惠生活"],
+    "招商银行": ["招商银行"],
+    "汇丰银行": ["汇丰汇选", "汇丰银行", "汇丰香港", "HSBC"],
+    "IBKR": ["IBKR", "盈透证券"],
+    "支付宝": ["支付宝", "Alipay"],
+    "AlipayHK": ["AlipayHK"],
+    "云闪付": ["云闪付"],
+    "Reward+": ["Reward+", "Reward"],
+}
+
+# Watchlist: Lyn's other apps from the same full screenshot that
+# have no rewrite rules upstream yet. Exact section-name match
+# only; if fmz200 later adds a section under one of these names
+# with active rewrite rules, it joins the main file automatically
+# (Lyn 2026-12-05). Instagram stays excluded (MITM cert pinning,
+# 2026-11-30) and YouTube stays separate, so neither is watched.
+WATCH_SECTIONS = [
+    "AdGuard Pro", "AppHunt", "bilibili", "哔哩哔哩", "布丁扫描",
+    "ChatGPT", "橙讯", "词光", "Claude", "CloudN", "D2R Mobile",
+    "Fitdays", "GitHub", "Hoops", "iPadn", "Kindle", "LiveContainer",
+    "LocalSend", "MOJi阅读", "Muse", "Noir", "Picsew", "Piiico",
+    "QQ", "ReLoc", "Search It", "圣经", "SideStore", "Stone Grid",
+    "Telegram", "Threads", "Twitter", "X", "Voice", "完美计算器",
+    "微信", "我的南京", "有道翻译官", "友费控",
+]
 
 # Static LOCAL rules: Lyn's own [rewrite_local] entries that live in
 # his QX config, merged here so they are managed in one place (he can
@@ -234,7 +265,10 @@ KELEE = [
 ]
 
 # Bank host substrings: never in the MAIN file's MITM line.
-BANK_HOST_MARKERS = ("bankcomm.com", "cmbchina.com", "cebbank.com")
+BANK_HOST_MARKERS = (
+    "bankcomm.com", "cmbchina.com", "cebbank.com", "hsbc",
+    "alipay", "95516.com", "interactivebrokers", "ibkr",
+)
 
 OUT_PATH = os.path.join(ROOT, "rewrite.snippet")
 BANKS_OUT_PATH = os.path.join(ROOT, "rewrite-banks.snippet")
@@ -932,6 +966,14 @@ def main():
                 add_section(sec, entry["hostname"], entry["rules"],
                             "fmz200")
 
+        # Watchlist apps: included automatically once upstream
+        # gives them active rewrite rules.
+        for sec in WATCH_SECTIONS:
+            entry = fmz.get(sec)
+            if entry and entry["rules"]:
+                add_section(sec, entry["hostname"], entry["rules"],
+                            "fmz200")
+
         for fname, label, mode, words in KELEE:
             host, rules = parse_kelee(
                 fetch(KELEE_BASE + fname, cached_texts))
@@ -993,14 +1035,22 @@ def main():
             "",
         ]
         banks_sections = []
-        for sec in BANK_SECTIONS:
-            entry = fmz.get(sec)
-            if not entry or not entry["rules"]:
+        for label, sec_names in BANK_SECTIONS.items():
+            hosts = []
+            rules = []
+            for sec in sec_names:
+                entry = fmz.get(sec)
+                if not entry or not entry["rules"]:
+                    continue
+                if entry["hostname"]:
+                    hosts.append(entry["hostname"])
+                rules.extend(entry["rules"])
+            if not rules:
                 continue
             banks_sections.append({
-                "label": sec,
-                "hosts": [entry["hostname"]] if entry["hostname"] else [],
-                "groups": split_author_groups(entry["rules"], "fmz200"),
+                "label": label,
+                "hosts": hosts,
+                "groups": split_author_groups(rules, "fmz200"),
             })
         banks_sections = merge_groups(dedupe_sections(banks_sections))
 
